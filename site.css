@@ -1,65 +1,121 @@
-/* Paani Doot website. System fonts only: fast on slow networks and already carry Devanagari, Kannada and Telugu. */
+/* Paani Doot website: one story, from "is my water safe?" (deep water, then murky) to clear water and the app.
+   System fonts only: fast on slow networks and already carry Devanagari, Kannada and Telugu. */
 :root{
-  --deep:#0a4d8c;   /* brand blue: headings, the can */
-  --tap:#0e6fc4;    /* links, can cap */
-  --mist:#f7fbfe;   /* page */
-  --water:#e3f0fa;  /* the water band behind the rate list */
-  --leaf:#1e8e4a;   /* savings, WhatsApp */
+  --abyss:#062a4d;  /* night water: hero and download band */
+  --deep:#0a4d8c;   /* brand blue */
+  --tap:#0e6fc4;    /* links */
+  --sky:#cfe3f5;    /* body text on dark water */
+  --murk:#dcdbc8;   /* the questions: water you are not sure about */
+  --silt:#3a3722;   /* text on murk */
+  --clear:#f2fafe;  /* the answer: clear water */
+  --water:#e3f0fa;  /* the rate list band */
+  --leaf:#1e8e4a;   /* price sticker, WhatsApp */
   --ink:#10263d;
   --mute:#4f6579;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);background:var(--mist);
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);background:#fff;
   font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada","Noto Sans Telugu","Nirmala UI",sans-serif}
 :lang(hi) body,:lang(mr) body,:lang(kn) body,:lang(te) body{line-height:1.7}
 a{color:var(--tap)}
-a:focus-visible,summary:focus-visible{outline:3px solid #e0a100;outline-offset:3px;border-radius:6px}
+a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid #e0a100;outline-offset:3px;border-radius:6px}
 img{max-width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-h1,h2,h3{color:var(--deep);line-height:1.2}
-:lang(en) h1,:lang(en) h2{letter-spacing:-.015em}
-h2{font-size:clamp(24px,4.4vw,32px);margin:0 0 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2}
+:lang(en) h1,:lang(en) h2{letter-spacing:-.018em}
+:lang(hi) h1,:lang(mr) h1,:lang(kn) h1,:lang(te) h1,:lang(hi) h2,:lang(mr) h2,:lang(kn) h2,:lang(te) h2{line-height:1.38}
+h2{font-size:clamp(25px,4.6vw,36px);margin:0 0 22px;color:var(--deep)}
+.note{font-size:15px;margin:14px 0 0;color:var(--mute)}
 
-/* header */
-.top{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font-weight:800;font-size:20px}
-.langs{display:flex;flex-wrap:wrap;gap:2px}
-.langs a{padding:5px 11px;border-radius:999px;text-decoration:none;color:var(--deep);font-size:15px}
-.langs a[aria-current]{background:var(--deep);color:#fff}
-
-/* hero: the pitch, and the 20 L can as a price tag */
-.hero{padding:22px 0 64px;position:relative}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--water);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 34' preserveAspectRatio='none'%3E%3Cpath d='M0 18 Q20 4 40 16 T80 16 T120 16 T160 16 V34 H0Z'/%3E%3C/svg%3E") 0 0/160px 34px repeat-x;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 34' preserveAspectRatio='none'%3E%3Cpath d='M0 18 Q20 4 40 16 T80 16 T120 16 T160 16 V34 H0Z'/%3E%3C/svg%3E") 0 0/160px 34px repeat-x}
-.hero .wrap{display:grid;gap:40px;align-items:center}
-h1{font-size:clamp(31px,6.6vw,50px);font-weight:800;margin:0 0 14px;max-width:15em}
-.lead{font-size:18px;max-width:34em;margin:0 0 22px;color:#223b52}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:11px 20px;border-radius:14px;
+/* buttons */
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:11px 22px;border-radius:14px;
   border:2px solid transparent;font-weight:700;font-size:17px;text-decoration:none;line-height:1.25}
 .btn svg{width:22px;height:22px;flex:none}
 .btn.dl{background:var(--deep);color:#fff}
 .btn.wa{background:var(--leaf);color:#fff}
 .btn.call{background:#fff;color:var(--deep);border-color:var(--deep)}
-.btn:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
-.note{color:var(--mute);font-size:15px;margin:12px 0 0}
 
-.can{position:relative;justify-self:center;width:min(100%,272px);min-height:370px;margin-top:26px;padding:30px 24px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
-  background:linear-gradient(180deg,#0e5ea8 0,var(--deep) 58%,#083f73 100%);border-radius:34px 34px 26px 26px;text-align:center}
-.can::before{content:"";position:absolute;top:-20px;left:50%;width:92px;height:24px;margin-left:-46px;background:var(--tap);border-radius:12px 12px 4px 4px}
-.can::after{content:"";position:absolute;left:14px;right:14px;top:18px;height:2px;border-radius:2px;background:rgba(255,255,255,.22);box-shadow:0 10px 0 rgba(255,255,255,.12)}
-.can .nm{margin:22px 0 6px;font-weight:700;font-size:18px}
-.can .pr{margin:0;line-height:1}
-.can .pr s{display:block;font-size:22px;opacity:.72;margin-bottom:6px}
-.can .pr b{font-size:76px;font-weight:800;letter-spacing:-.03em}
-.can .per{margin:8px 0 14px;opacity:.85}
-.save{display:inline-block;padding:5px 14px;border-radius:999px;background:#e5f6ec;color:#11602f;font-weight:800;font-size:16px}
+/* 1. deep water: the question, and a real-looking 20 L can */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(90% 60% at 80% 8%,rgba(64,160,230,.55),rgba(64,160,230,0) 70%),linear-gradient(180deg,#0b5596 0,var(--abyss) 78%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background:repeating-linear-gradient(104deg,rgba(255,255,255,.06) 0 16px,rgba(255,255,255,0) 16px 64px);
+  -webkit-mask:linear-gradient(180deg,#000,transparent 72%);mask:linear-gradient(180deg,#000,transparent 72%)}
+.top{position:relative;max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:20px}
+.brand img{border-radius:10px;background:#fff}
+.langs{display:flex;flex-wrap:wrap;gap:2px}
+.langs a{padding:5px 11px;border-radius:999px;text-decoration:none;color:#d7e9f8;font-size:15px}
+.langs a[aria-current]{background:#fff;color:var(--deep);font-weight:700}
+.open{position:relative;padding:18px 0 60px}
+.open .wrap{display:grid;gap:26px;align-items:center}
+h1{font-size:clamp(34px,7.4vw,62px);font-weight:800;margin:0 0 16px;max-width:13em;color:#fff;line-height:1.08}
+.hero .lead{font-size:19px;max-width:30em;margin:0 0 24px;color:var(--sky)}
+.hero .btn.dl{background:#fff;color:var(--deep)}
+.ask{color:#bfe3ff;font-weight:700;text-underline-offset:4px;padding:12px 2px}
+.hero .note{color:#9fc0dd}
+.jarbox{position:relative;margin:0;justify-self:center;width:min(64vw,300px)}
+.jar{display:block;width:100%;height:auto}
+.tag{margin:0;display:grid;place-content:center;text-align:center;line-height:1.05;border-radius:50%;background:var(--leaf);color:#fff}
+.tag s{font-size:15px;opacity:.8}
+.tag b{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.tag .u{font-size:12px;opacity:.9}
+.jarbox .tag{position:absolute;right:-14px;top:24%;width:104px;height:104px;transform:rotate(-9deg);box-shadow:0 8px 22px rgba(0,10,25,.45)}
 
-/* the rate list, set in the water band */
-.rates{background:var(--water);padding:30px 0 52px}
+/* 2. murky water: four questions about yours */
+.qs{position:relative;background:var(--murk);color:var(--silt);padding:52px 0 60px}
+.qs::before{content:"";position:absolute;left:0;right:0;top:-1px;height:30px;background:var(--abyss);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H160V12Q140 26 120 14T80 14T40 14T0 14Z'/%3E%3C/svg%3E") 0 0/160px 30px repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H160V12Q140 26 120 14T80 14T40 14T0 14Z'/%3E%3C/svg%3E") 0 0/160px 30px repeat-x}
+.qs .wrap{display:grid;gap:10px}
+.qs .side{display:flex;justify-content:center}
+.qs .glass{width:128px}
+.qs h2{color:#2e2b17}
+.qlist{list-style:none;margin:0;padding:0}
+.qlist li{padding:20px 0 22px;border-top:1px solid rgba(58,55,34,.22)}
+.qlist h3{margin:0 0 6px;font-size:clamp(24px,4.8vw,34px);font-weight:800;color:#2a2714}
+.qlist p{margin:0;max-width:36em;color:#4b4731}
+.qend{margin:20px 0 0;font-size:20px;font-weight:700;color:#2a2714}
+
+/* 3. clear water: why it matters */
+.clear{background:var(--clear);padding:56px 0}
+.clear .head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}
+.clear .head h2{margin:0;max-width:14em}
+.clear .glass{width:104px;flex:none}
+.facts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:22px 48px}
+.facts li{border-left:3px solid var(--tap);padding:2px 0 2px 16px}
+.facts h3,.ways h3,.more h3{margin:0 0 4px;font-size:20px;color:var(--deep)}
+.facts p,.ways p,.more p{margin:0;color:#2a4258}
+
+/* the glass: cloudy until it clears */
+.glass{display:block;height:auto}
+.glass .murk,.glass .pt{transition:opacity 1.8s ease,transform 2.2s ease}
+.glass .bub{opacity:0;transition:opacity 1.2s ease 1.2s}
+.glass.clr .murk{opacity:0}
+.glass.clr .pt{opacity:0;transform:translateY(26px)}
+.glass.clr .bub{opacity:.8}
+.glass .pt{transform-box:fill-box}
+
+/* 4. how Paani Doot does it */
+.way{padding:56px 0}
+.ways{list-style:none;margin:0;padding:0;display:grid;gap:30px 48px}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.code small{flex-basis:100%;font-size:13px;color:var(--mute)}
+.code span{width:44px;height:54px;border-radius:10px;border:2px solid var(--deep);background:#fff;display:grid;place-items:center;
+  font-size:28px;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums}
+.notif{display:flex;gap:10px;align-items:flex-start;max-width:360px;margin-top:12px;padding:10px 12px;border-radius:16px;background:#fff;
+  border:1px solid #d6e6f2;box-shadow:0 6px 20px rgba(10,77,140,.12)}
+.notif img{border-radius:9px;flex:none}
+.notif p{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.notif b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+
+/* prices (the search words live here) */
+.rates{background:var(--water);padding:52px 0 56px}
+.rates .intro{max-width:40em;margin:-8px 0 18px;color:#223b52}
 .rate{list-style:none;margin:0;padding:0;max-width:760px}
 .rate li{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px solid #c5dbee;font-size:18px}
 .rate .n{min-width:0}
@@ -68,24 +124,36 @@ h1{font-size:clamp(31px,6.6vw,50px);font-weight:800;margin:0 0 14px;max-width:15
 .rate .p s{font-weight:500;color:var(--mute);margin-right:4px}
 .rate .u{font-weight:500;font-size:14px;color:var(--mute)}
 .rate .top-pick .n{font-weight:700}
-.rates .note{max-width:44em}
+.more{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:20px 48px;max-width:900px}
 
-section.why,section.how,section.faq{padding:56px 0 8px}
-.feats{list-style:none;margin:0;padding:0;display:grid;gap:26px 40px}
-.feat{display:grid;grid-template-columns:52px 1fr;column-gap:16px}
-.feat .ic{grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--water);display:grid;place-items:center;font-size:25px}
-.feat h3{margin:2px 0 4px;font-size:19px}
-.feat p{margin:0;color:#2a4258}
+/* 5. download: the strongest moment */
+.get{background:linear-gradient(180deg,var(--deep),var(--abyss));color:#fff;padding:60px 0 64px}
+.get .wrap{display:grid;gap:36px}
+.get h2,.get h3{color:#fff}
+.get h2{font-size:clamp(30px,6vw,48px)}
+.get .lead{font-size:19px;max-width:30em;margin:0 0 24px;color:var(--sky)}
+.get .btn.dl{background:#fff;color:var(--deep)}
+.get .btn.call{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.get .note{color:#9fc0dd}
+.order h3{font-size:20px;margin:0 0 14px}
+.tag.big{width:132px;height:132px;margin:0 0 26px;transform:rotate(-6deg)}
+.tag.big b{font-size:44px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:14px;max-width:560px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--deep);font-weight:800;font-size:18px;display:grid;place-items:center}
+.steps p{margin:6px 0 0;color:#e2eef9}
 
-.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:18px;max-width:720px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:start}
-.steps li::before{content:counter(s);width:46px;height:46px;border-radius:50%;background:var(--deep);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
-.steps p{margin:9px 0 0}
-
+.faq{padding:56px 0 8px}
 .faq details{max-width:760px;border-top:1px solid #d3e3f1;padding:14px 0}
 .faq details:last-of-type{border-bottom:1px solid #d3e3f1}
 .faq summary{cursor:pointer;font-weight:700;font-size:18px;color:var(--deep)}
 .faq details p{margin:8px 0 0;max-width:42em}
+
+.about{padding:52px 0 0}
+.about p{max-width:40em;margin:0}
+.about .ceo{margin-top:18px;display:flex;flex-direction:column;padding-left:16px;border-left:3px solid var(--leaf)}
+.about .ceo b{font-size:22px;color:var(--deep)}
+.about .ceo span{color:var(--mute)}
 
 footer{margin-top:56px;background:var(--deep);color:#d6e6f5;padding:30px 0 34px;font-size:16px}
 footer a{color:#fff}
@@ -104,11 +172,19 @@ footer .cp{opacity:.75;font-size:14px;margin-top:14px}
 body{padding-bottom:76px}
 .bar.off{transform:translateY(110%);visibility:hidden}
 @media (prefers-reduced-motion:no-preference){.bar{transition:transform .2s ease,visibility .2s}}
+@media (prefers-reduced-motion:reduce){.glass .murk,.glass .pt,.glass .bub{transition:none}}
 
 @media (min-width:820px){
-  .hero{padding:40px 0 84px}
-  .hero .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-  .feats{grid-template-columns:1fr 1fr}
+  .open{padding:34px 0 92px}
+  .open .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+  .jarbox{width:min(100%,320px)}
+  .qs{padding:72px 0 80px}
+  .qs .wrap{grid-template-columns:220px minmax(0,1fr);gap:48px}
+  .qs .side{position:sticky;top:40px;align-self:start;padding-top:70px}
+  .qs .glass{width:190px}
+  .clear .glass{width:150px}
+  .facts,.ways,.more{grid-template-columns:1fr 1fr}
+  .get .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}
   .bar{display:none}
   body{padding-bottom:0}
 }
@@ -116,4 +192,6 @@ body{padding-bottom:76px}
   .rate li{flex-wrap:wrap;row-gap:2px}
   .rate .dots{display:none}
   .rate .p{margin-left:auto}
+  .jarbox .tag{right:-8px;width:92px;height:92px}
+  .jarbox .tag b{font-size:30px}
 }

@@ -13,7 +13,8 @@
 <tr><th>Information</th><th>Why we need it</th></tr>
 <tr><td>Name, email address and phone number (when you create an account)</td><td>To create your account, let you log in, and contact you about your order.</td></tr>
 <tr><td>Password</td><td>To protect your account. Your password is handled by Google Firebase Authentication. We cannot see it.</td></tr>
-<tr><td>Delivery address and the map location you choose</td><td>To deliver your order to the right place. Your precise location is only read when you tap "Use my current location" or choose a point on the map.</td></tr>
+<tr><td>Delivery address, the map location you choose, and your area</td><td>To deliver your order to the right place. Your location is only read when you tap "Use my current location" or choose a point on the map, and, if you allowed location when the App first started, when the App opens, to show your area (for example "Thane") at the top and pre-fill your address. The area and address found are kept only on your phone. You always confirm the exact delivery point on the map before an order is sent.</td></tr>
+<tr><td>Saved addresses (optional): the label you choose (Home, Work, Parents or your own name), flat / house number, address, landmark and map point</td><td>So you can pick a delivery address quickly, including a different address such as your parents' home. Up to 10 are kept on your phone and, when you are logged in, in your account (section 2) so they are there on a new phone. You can edit or delete each one at any time.</td></tr>
 <tr><td>Order details (items, quantities, event type, date)</td><td>To prepare and deliver your order or bulk enquiry.</td></tr>
 <tr><td>Feedback you choose to send (star rating and comment)</td><td>To improve our service. It is sent to us through WhatsApp only when you press send.</td></tr>
 </table>
@@ -48,16 +49,17 @@
 <ul>
 <li><b>Google Firebase Authentication</b> (Google LLC) stores your email, name and a protected form of your password so you can log in and reset your password by email. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
 <li><b>OpenStreetMap</b> map tiles and the <b>Leaflet</b> map library are loaded when you open the map picker. Their servers can see your IP address and the area of the map you view.</li>
+<li><b>Address lookup</b>: to turn a point (latitude and longitude) into a street address and area name, the App sends only that point to your phone&#39;s built-in address service (Android Geocoder; on most phones this is provided by Google). If that gives no answer after you chose a point yourself, the point is sent to the OpenStreetMap Foundation&#39;s Nominatim service instead. These services can see your IP address and the point; they are not sent your name, phone number or anything else. You can always type the address yourself instead.</li>
 <li><b>Google Maps</b> links are used so we can open your delivery point in Google Maps.</li>
 <li><b>WhatsApp</b> (Meta) is used to send your order to us, as described above.</li>
 <li><b>Anthropic</b> (Claude AI) receives today's health summary only when the optional AI card is used, as described above.</li>
-<li><b>Google Firebase Cloud Firestore</b> (Google LLC) stores your orders and delivery codes (section 2), and the shared day and links only if you use family sharing (section 3c).</li>
+<li><b>Google Firebase Cloud Firestore</b> (Google LLC) stores your orders and delivery codes (section 2), your saved addresses when you are logged in (visible only to you), and the shared day and links only if you use family sharing (section 3c).</li>
 <li><b>GitHub</b> (GitHub, Inc.): when the App starts it reads a small version file from GitHub to tell you if a new version is available. GitHub can see your IP address; nothing about you is sent.</li>
 </ul>
 
 <h2>5. Permissions</h2>
 <ul>
-<li><b>Location</b> (optional): used only to fill in your delivery point when you ask. You can still order by choosing a point on the map.</li>
+<li><b>Location</b> (optional): asked once when the App first starts, and you can choose "Not now". Used to show your area, fill in your delivery address, and for delivery staff to check they are at the address. You can still order by choosing a point on the map.</li>
 <li><b>Notifications</b> (optional): used only to show the drink-water and tablet reminders you set in the Health tab. You can turn them off in the App or in your phone settings.</li>
 <li><b>Health Connect: steps and hydration</b> (optional, read only): used only to show today's steps and water from other apps, as described in section 3a.</li>
 <li><b>Run at startup</b>: lets the App set your reminder alarms again after your phone restarts or the App is updated. It does not collect any information.</li>
@@ -65,7 +67,7 @@
 </ul>
 
 <h2>6. How long we keep information</h2>
-<p>Account information is kept until you delete your account. Family sharing information is kept while you share and is removed when you stop sharing or delete your account; each day's status replaces the previous day's. Order messages and saved orders (including the delivery details) are kept by us only as long as needed to deliver your order, handle complaints and meet legal and accounting requirements, even if you delete your account; you can ask us to delete them when they are no longer needed for these purposes.</p>
+<p>Account information and saved addresses are kept until you delete them or your account; deleting your account deletes your saved addresses too. Family sharing information is kept while you share and is removed when you stop sharing or delete your account; each day's status replaces the previous day's. Order messages and saved orders (including the delivery details) are kept by us only as long as needed to deliver your order, handle complaints and meet legal and accounting requirements, even if you delete your account; you can ask us to delete them when they are no longer needed for these purposes.</p>
 
 <h2>7. Your choices and deleting your account</h2>
 <p>You can delete your account at any time inside the App: open <b>Home</b>, tap <b>Delete account</b>, and enter your password. You can also ask us to delete it, see <a href="delete-account.html">how to delete your account</a>. You may also ask us to correct or delete other information we hold about you.</p>
