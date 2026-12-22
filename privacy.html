@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy - Paani Doot</title><link rel="stylesheet" href="style.css"><link rel="icon" type="image/png" href="img/icon.png"></head>
+<body>
+<p class="m"><a href="./">Paani Doot home</a></p>
+<h1>Privacy Policy</h1>
+<p class="m">Paani Doot (the "App"), operated by Hindustan Enterprises · Last updated: 23 December 2026</p>
+
+<p>Paani Doot, a brand of Hindustan Enterprises, sells packaged drinking water (bottles, 20 litre cans and water tankers) and takes bulk orders for weddings and functions. This policy explains what information the App collects, why, and the choices you have. By using the App you agree to this policy.</p>
+
+<h2>1. Information we collect</h2>
+<table>
+<tr><th>Information</th><th>Why we need it</th></tr>
+<tr><td>Name, email address and phone number (when you create an account)</td><td>To create your account, let you log in, and contact you about your order.</td></tr>
+<tr><td>Password</td><td>To protect your account. Your password is handled by Google Firebase Authentication. We cannot see it.</td></tr>
+<tr><td>Delivery address and the map location you choose</td><td>To deliver your order to the right place. Your precise location is only read when you tap "Use my current location" or choose a point on the map.</td></tr>
+<tr><td>Order details (items, quantities, event type, date)</td><td>To prepare and deliver your order or bulk enquiry.</td></tr>
+<tr><td>Feedback you choose to send (star rating and comment)</td><td>To improve our service. It is sent to us through WhatsApp only when you press send.</td></tr>
+</table>
+<p>We do not collect your contacts, photos, files, microphone or camera data. We do not show advertisements and we do not sell your information.</p>
+
+<h2>2. How orders are sent</h2>
+<p>When you place an order or send a bulk enquiry, the App opens WhatsApp with a ready message containing your name, phone number, address, Google Maps location link, account email and the items you chose. The message is only sent when you press send in WhatsApp. It goes to our business number and is then subject to WhatsApp's own privacy policy.</p>
+<p><b>Orders and delivery code.</b> When you are logged in, each order (not bulk enquiries) is also saved in <b>Google Firebase Cloud Firestore</b> (Google LLC) with your name, phone number, address, the map location you chose, the items and total, and a random 4-digit delivery code. Your orders and the code are visible only to you; the order (but not the code) is also visible to our delivery staff so they can deliver it. When your water arrives you tell the code to the delivery person; their app sends it with the location of their phone at that moment, and the order is marked delivered only if the code matches and they are near your address. The time of delivery, the delivery person's account and that location are saved with the order. No SMS is sent.</p>
+
+<h2>3. Information stored on your phone</h2>
+<p>The App keeps your shopping cart, language choice, phone number and your order history (the orders you sent, when you sent them, when they were delivered, and any feedback you gave) on your device so you do not have to enter them again. Orders placed while logged in are also saved online as described in section 2; your feedback stays on your phone unless you send it to us on WhatsApp.</p>
+<p><b>Water tracker.</b> The Health tab stores, on your phone only, the amounts of water you add each day, your daily goal, and (only if you choose to enter it) your weight, activity level and hot-weather choice used to suggest a goal. Your reminder times and reminder text are also stored on your phone. We do not receive, upload or share any of this, unless you turn on family sharing (section 3c). You can remove entries and reminder times inside the App, delete your account to remove your water log, or clear the App's storage in your phone settings.</p>
+<p><b>Reminder sound and voice.</b> If you leave the voice on, the App says your reminders aloud with the name you enter in the Health tab (or your account name), for example "Asha, it's time to drink water". The name and your sound choices are stored on your phone only. The words are spoken by your phone's own text-to-speech service; the App does not send them to us or to anyone else.</p>
+<p><b>Tablets and food log.</b> The Health tab stores, on your phone only, the tablet names and times you add (to remind you), which tablets you ticked as taken each day, and the meals and calories you enter. We do not receive, upload or share any of this, unless you turn on family sharing (section 3c). You can remove any entry inside the App, delete your account to remove your ticks and meals, or clear the App's storage in your phone settings.</p>
+
+<p><b>Meal reminders.</b> The meal times you add in the Health tab are stored on your phone only, like water and tablet reminder times.</p>
+
+<p>On first start the App asks for your language and whether you are a customer or a delivery person, and remembers both on your phone. To protect accounts, it also counts wrong passwords on your phone: after 3 wrong tries, login on that phone waits 10 minutes. Delivery accounts are made by us; when a delivery person logs in, the App checks with Cloud Firestore that the account is on our delivery staff list.</p>
+<h2>3a. Health Connect</h2>
+<p>If you tap <b>Connect Health Connect</b> and allow it, the App reads two kinds of data from Android Health Connect: your <b>step count</b> and the <b>water (hydration)</b> logged by other apps, both for the current day only. The App shows them in the Health tab. It does not write anything to Health Connect, does not store this data, and does not upload, sell or share it, or use it for advertising. The only exception is the optional AI feature described below. You can withdraw access at any time in Health Connect settings. The App's use of information received from Health Connect follows the Health Connect Permissions policy, including its Limited Use requirements.</p>
+
+<h2>3b. Optional AI tips (Claude by Anthropic)</h2>
+<p>The "Analyze my day with AI" card is off unless an Anthropic API key is entered on the phone. When you tap it, the App sends a short text summary of today (time of day, water drunk and goal, steps and Health Connect water if connected, tablet names and whether taken, and meals with calories) to <b>Anthropic</b>, which runs the Claude AI model, and shows the tips it returns. Nothing is sent unless you tap the button. The API key is kept in the App's private storage on the phone and is sent only to Anthropic. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's Privacy Policy</a>. AI tips are general wellness suggestions, not medical advice.</p>
+
+<h2>3c. Family sharing (optional)</h2>
+<p>Family sharing is off unless you turn it on. It lets a family member you choose (for example your son or daughter, using Paani Doot on their own phone) see your day and set your reminder times. It needs a login, and before anything is shared you must tick a box to agree.</p>
+<p>When you start sharing, the App stores the following in <b>Google Firebase Cloud Firestore</b> (Google LLC): the name you use in the App; today's water total and goal and the time of your last drink; the names and times of your tablets and which ones you ticked as taken today; the times of the meals you logged today (not what you ate or the calories); and your water, tablet and meal reminder times. It is updated while you use the App. Only you and the family members you linked with a one-time code (valid for 15 minutes) can read it. A linked family member can change your reminder times, and their phone checks about every 15 minutes in the background to warn them if a tablet, water or a meal was missed.</p>
+<p>If you follow a family member, the App stores the list of people you follow, and your name is shown to the person you follow. To link, the App also stores the one-time code with your name until it expires or is replaced.</p>
+<p>You can remove a family member, unlink, or stop sharing at any time in the Health tab; stopping removes your shared day and the links from Firestore. Deleting your account also removes them. We do not use this information for advertising, and we do not sell it or share it with anyone else.</p>
+
+<h2>4. Services we use</h2>
+<ul>
+<li><b>Google Firebase Authentication</b> (Google LLC) stores your email, name and a protected form of your password so you can log in and reset your password by email. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
+<li><b>OpenStreetMap</b> map tiles and the <b>Leaflet</b> map library are loaded when you open the map picker. Their servers can see your IP address and the area of the map you view.</li>
+<li><b>Google Maps</b> links are used so we can open your delivery point in Google Maps.</li>
+<li><b>WhatsApp</b> (Meta) is used to send your order to us, as described above.</li>
+<li><b>Anthropic</b> (Claude AI) receives today's health summary only when the optional AI card is used, as described above.</li>
+<li><b>Google Firebase Cloud Firestore</b> (Google LLC) stores your orders and delivery codes (section 2), and the shared day and links only if you use family sharing (section 3c).</li>
+<li><b>GitHub</b> (GitHub, Inc.): when the App starts it reads a small version file from GitHub to tell you if a new version is available. GitHub can see your IP address; nothing about you is sent.</li>
+</ul>
+
+<h2>5. Permissions</h2>
+<ul>
+<li><b>Location</b> (optional): used only to fill in your delivery point when you ask. You can still order by choosing a point on the map.</li>
+<li><b>Notifications</b> (optional): used only to show the drink-water and tablet reminders you set in the Health tab. You can turn them off in the App or in your phone settings.</li>
+<li><b>Health Connect: steps and hydration</b> (optional, read only): used only to show today's steps and water from other apps, as described in section 3a.</li>
+<li><b>Run at startup</b>: lets the App set your reminder alarms again after your phone restarts or the App is updated. It does not collect any information.</li>
+<li><b>Internet</b>: needed for login, the map, password reset emails and the optional AI tips.</li>
+</ul>
+
+<h2>6. How long we keep information</h2>
+<p>Account information is kept until you delete your account. Family sharing information is kept while you share and is removed when you stop sharing or delete your account; each day's status replaces the previous day's. Order messages and saved orders (including the delivery details) are kept by us only as long as needed to deliver your order, handle complaints and meet legal and accounting requirements, even if you delete your account; you can ask us to delete them when they are no longer needed for these purposes.</p>
+
+<h2>7. Your choices and deleting your account</h2>
+<p>You can delete your account at any time inside the App: open <b>Home</b>, tap <b>Delete account</b>, and enter your password. You can also ask us to delete it, see <a href="delete-account.html">how to delete your account</a>. You may also ask us to correct or delete other information we hold about you.</p>
+
+<h2>8. Security</h2>
+<p>Login is handled by Google Firebase, passwords are never stored by us, the App communicates over encrypted (HTTPS) connections only, and the App does not back up its data to the cloud. No method of storage is perfectly secure, so please use a strong password and do not share it.</p>
+
+<h2>9. Children</h2>
+<p>The App is intended for people aged 18 and over. We do not knowingly collect information from children. If you believe a child has given us information, contact us and we will delete it.</p>
+
+<h2>10. Changes to this policy</h2>
+<p>We may update this policy. The date at the top shows when it was last changed.</p>
+
+<h2>11. Contact us</h2>
+<p>Hindustan Enterprises (Paani Doot)<br>Phone / WhatsApp: +91 70301 74017<br>Phone: +91 95183 11845</p>
+</body></html>
