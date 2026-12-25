@@ -151,7 +151,9 @@ h1{font-size:clamp(34px,7.4vw,62px);font-weight:800;margin:0 0 16px;max-width:13
 
 .about{padding:52px 0 0}
 .about p{max-width:40em;margin:0}
-.about .ceo{margin-top:18px;display:flex;flex-direction:column;padding-left:16px;border-left:3px solid var(--leaf)}
+.about .ceo{margin-top:22px;display:flex;align-items:center;gap:18px}
+.about .ceo img{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 3px var(--leaf),0 4px 14px rgba(10,77,140,.18)}
+.about .ceo p{display:flex;flex-direction:column}
 .about .ceo b{font-size:22px;color:var(--deep)}
 .about .ceo span{color:var(--mute)}
 
