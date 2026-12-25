@@ -204,5 +204,5 @@ body{padding-bottom:76px}
 .rate .n small{display:block;font-size:14px;font-weight:600;color:var(--leaf)}
 .rate .n em{font-style:normal;font-size:13px;font-weight:700;color:var(--leaf);background:#dff3e6;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
 .rate .p a{font-weight:700}
-.about .logo{display:block;width:min(100%,260px);height:auto;margin:0 0 20px;border-radius:16px;box-shadow:0 2px 12px rgba(10,77,140,.14)}
+.about .logo{display:block;width:min(100%,260px);height:auto;margin:0 0 20px;border-radius:18px;box-shadow:0 2px 12px rgba(10,77,140,.14)}
 @media (max-width:420px){.jarbox .tag .inc{max-width:76px;font-size:9.5px}}
