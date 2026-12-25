@@ -1,4 +1,4 @@
-/* Paani Doot website: one story, from "is my water safe?" (deep water, then murky) to clear water and the app.
+/* Hindustan Jal website: one story, from "is my water safe?" (deep water, then murky) to clear water and the app.
    System fonts only: fast on slow networks and already carry Devanagari, Kannada and Telugu. */
 :root{
   --abyss:#062a4d;  /* night water: hero and download band */
@@ -100,7 +100,7 @@ h1{font-size:clamp(34px,7.4vw,62px);font-weight:800;margin:0 0 16px;max-width:13
 .glass.clr .bub{opacity:.8}
 .glass .pt{transform-box:fill-box}
 
-/* 4. how Paani Doot does it */
+/* 4. how Hindustan Jal does it */
 .way{padding:56px 0}
 .ways{list-style:none;margin:0;padding:0;display:grid;gap:30px 48px}
 .code{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
@@ -195,3 +195,14 @@ body{padding-bottom:76px}
   .jarbox .tag{right:-8px;width:92px;height:92px}
   .jarbox .tag b{font-size:30px}
 }
+
+/* Hindustan Jal (1.9): name in the header, the jar sticker, the full price list, logo in "Who we are" */
+.brand b{color:#ffd23f;font-weight:800}
+.tag .inc{display:block;max-width:84px;margin:4px auto 0;font-size:10.5px;line-height:1.15;opacity:.95}
+.tag.big .inc{max-width:104px;font-size:12.5px}
+.pban{max-width:760px;margin:0 0 8px;padding:10px 14px;border-radius:12px;background:#ffd23f;color:#3a2c00;font-weight:700;line-height:1.35}
+.rate .n small{display:block;font-size:14px;font-weight:600;color:var(--leaf)}
+.rate .n em{font-style:normal;font-size:13px;font-weight:700;color:var(--leaf);background:#dff3e6;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.rate .p a{font-weight:700}
+.about .logo{display:block;width:min(100%,260px);height:auto;margin:0 0 20px;border-radius:16px;box-shadow:0 2px 12px rgba(10,77,140,.14)}
+@media (max-width:420px){.jarbox .tag .inc{max-width:76px;font-size:9.5px}}
