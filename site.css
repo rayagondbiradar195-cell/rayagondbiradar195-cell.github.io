@@ -209,3 +209,137 @@ body{padding-bottom:76px}
 .rate .p a{font-weight:700}
 .about .logo{display:block;width:min(100%,260px);height:auto;margin:0 0 20px;border-radius:18px;box-shadow:0 2px 12px rgba(10,77,140,.14)}
 @media (max-width:420px){.jarbox .tag .inc{max-width:76px;font-size:9.5px}}
+
+/* Hindustan Jal (2.0): hygiene promise, monthly plans and deposit, offices and societies, areas and the shop, CEO message */
+/* the red dot on the i of Hindustan, as in the logo */
+.idot{position:relative;display:inline-block}
+.idot::after{content:"";position:absolute;left:50%;top:.06em;width:.27em;height:.27em;margin-left:-.135em;border-radius:50%;background:#e3262d}
+
+/* hygiene promise: a green "seal" frame */
+.hyg{padding:0 0 56px}
+.promise{border:2px solid var(--leaf);border-radius:22px;padding:26px 22px 6px;background:linear-gradient(180deg,#eef9f2,#fff 70%)}
+.promise h2{color:#145c32}
+.seals{list-style:none;margin:0;padding:0;display:grid;gap:0 40px}
+.seals li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;padding-bottom:20px}
+.seals svg{width:40px;height:40px;color:var(--leaf)}
+.seals h3{margin:2px 0 4px;font-size:19px;color:#145c32}
+.seals p{margin:0;color:#2a4258}
+
+/* plans and the deposit, in the price band */
+.rates .sub{margin:38px 0 6px;font-size:24px;color:var(--deep)}
+.rates .sub + .intro{margin:0 0 10px}
+.rate .n .pj{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+.depo{max-width:760px;margin:26px 0 0;padding:14px 18px;border-radius:14px;background:#fff;border-left:5px solid var(--deep)}
+.depo h3{margin:0 0 4px;font-size:19px;color:var(--deep)}
+.depo p{margin:0;color:#2a4258}
+.cta.quote{margin-top:26px}
+
+/* offices, societies, schools and shops */
+.biz{padding:56px 0}
+.biz .intro{max-width:40em;margin:-8px 0 24px;color:#223b52}
+
+/* the download QR: only where a phone can scan it */
+.qr{display:none}
+
+/* areas and the shop */
+.where{background:var(--clear);padding:56px 0 60px}
+.where .wrap{display:grid;gap:36px}
+.where p{margin:0 0 12px;max-width:34em}
+.areas{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.areas li{padding:7px 15px;border-radius:999px;background:#fff;border:1.5px solid #bcd6ec;color:var(--deep);font-weight:700;font-size:16px}
+.find h3{margin:0 0 12px;font-size:24px;color:var(--deep)}
+.map{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#e3efe5;border:1px solid #c9ddd0;display:grid;place-items:end center;padding-bottom:16px}
+.map > svg{position:absolute;inset:0;width:100%;height:100%}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .show{position:relative;min-height:46px;padding:8px 18px;box-shadow:0 6px 18px rgba(10,77,140,.22)}
+.find .addr{margin:14px 0}
+.find .addr b{display:block;color:var(--deep)}
+.where .note{margin-top:14px}
+
+/* the CEO's message */
+.about p + p{margin-top:12px}
+.about h3{margin:30px 0 12px;font-size:22px;color:var(--deep)}
+.msg{margin:0;max-width:44em}
+.msg blockquote{margin:0;padding:2px 0 2px 20px;border-left:4px solid var(--leaf)}
+.msg blockquote p{font-size:19px;color:#1c3550}
+.msg blockquote p+p{margin-top:14px}
+.msg .ceo{margin-top:18px}
+
+/* gallery: appears once real photos are in docs/img/gallery */
+.gal{padding:48px 0 0}
+.photos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+
+footer .links{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer .links a+a{margin-left:0}
+
+@media (min-width:820px){
+  .seals{grid-template-columns:1fr 1fr}
+  .promise{padding:34px 36px 12px}
+  .qr{display:flex;align-items:center;gap:16px;margin-top:24px;max-width:30em}
+  .qr svg{width:118px;height:118px;flex:none;border-radius:10px}
+  .qr p{margin:0;color:#cfe3f5;font-size:15px}
+  .where .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+}
+
+/* the menu under the logo, on both pages */
+.menu{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 22px;padding-top:2px}
+.menu a{color:#d7e9f8;text-decoration:none;font-size:15px;padding:7px 0 5px;border-bottom:2px solid transparent}
+.menu a:hover{color:#fff}
+.menu a[aria-current]{color:#fff;font-weight:700;border-bottom-color:#ffd23f}
+
+/* Every Drop Matters: a photo of the walk for water, the reality, the contrast, then gratitude and a pledge */
+.edh{position:relative;display:flex;align-items:flex-end;min-height:min(88vh,560px);color:#fff;background:#13212e;overflow:hidden}
+.edh img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.edh::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 22%,rgba(0,0,0,.78) 78%)}
+.edh .wrap{position:relative;z-index:1;width:100%;padding-top:40px;padding-bottom:34px}
+.edh h1{font-size:clamp(30px,6.4vw,44px);max-width:15em;line-height:1.15;margin:0 0 14px;text-shadow:0 3px 12px rgba(0,0,0,.4)}
+.edh p{font-size:18px;max-width:30em;margin:0;color:#eef4fa;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.edr{padding:50px 0 54px}
+.edr h2{margin-bottom:8px}
+.edr .sub{color:#4a5a70;margin:0 0 24px}
+.stat{display:grid;gap:4px;margin:0 0 26px;padding:16px 20px;border-left:5px solid #c2410c;background:#fff6ef;border-radius:0 14px 14px 0;max-width:46em}
+.stat b{font-size:clamp(28px,6vw,40px);line-height:1.1;color:#c2410c}
+.stat small{font-size:13px;color:#6b5a4c}
+.stat a{color:#9a3412}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.cards li{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(11,77,162,.12)}
+.cards img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.cards div{padding:14px 18px 18px}
+.cards h3{margin:0;font-size:28px;color:#c2410c}
+.cards p{margin:4px 0 0;font-size:15px;color:#33435a;line-height:1.5}
+.credit{font-size:13px;color:#7a8799;margin:14px 0 34px}
+.credit a{color:inherit}
+.vs{display:grid;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.13)}
+.vs>div{padding:28px 26px;color:#fff}
+.vs .far{background:linear-gradient(160deg,#a8622a,#6b3a17)}
+.vs .near{background:linear-gradient(160deg,#1e88e5,#0b4da2)}
+.vs h3{margin:0 0 10px;font-size:23px}
+.vs ul{margin:0;padding-left:22px}
+.vs li{margin:6px 0}
+.vs .btn{margin-top:18px;background:#fff;color:#0b4da2}
+.edg{text-align:center;background:linear-gradient(180deg,#e9f6ff,#cfeaff);padding:52px 0 56px}
+.edg .drop{margin:0 0 6px;font-size:clamp(38px,8vw,60px);font-weight:900;color:#0b4da2;line-height:1.15}
+:lang(en) .edg .drop{font-family:Georgia,"Times New Roman",serif;font-style:italic}
+.edg h2{margin-bottom:10px}
+.edg .say{font-size:18px;max-width:46em;margin:0 auto;color:#21324d}
+.tips{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tips li{background:#fff;border-radius:16px;padding:16px 14px;box-shadow:0 5px 16px rgba(11,77,162,.1);font-size:15px;line-height:1.4}
+.tips span{display:block;font-size:30px;margin-bottom:6px}
+.pledge{display:inline-block;margin-top:30px;background:#e5261f;color:#fff;font-weight:800;padding:15px 30px;border-radius:40px;font-size:18px;
+  text-decoration:none;box-shadow:0 6px 16px rgba(229,38,31,.33)}
+.pledge:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
+.edg .note{margin-top:10px}
+.edg .sig{font-size:15px;margin:22px 0 0;color:#4a5a70}
+.ed footer{margin-top:0}
+@media (min-width:820px){
+  .edh{align-items:center;min-height:460px}
+  .edh::after{background:linear-gradient(90deg,rgba(0,0,0,.73) 0,rgba(0,0,0,.5) 45%,rgba(0,0,0,0) 75%)}
+  .edh .wrap{padding-top:60px;padding-bottom:60px}
+  .edh h1{max-width:640px;font-size:42px}
+  .edh p{max-width:540px}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .vs{grid-template-columns:1fr 1fr}
+  .vs>div{padding:34px}
+  .tips{grid-template-columns:repeat(4,1fr)}
+}
