@@ -343,3 +343,8 @@ footer .links a+a{margin-left:0}
   .vs>div{padding:34px}
   .tips{grid-template-columns:repeat(4,1fr)}
 }
+
+/* the app on the website: "Log in" in the menu and the "Order on the website" links */
+.menu a.login{margin-left:auto;padding:5px 16px;border:2px solid rgba(255,255,255,.8);border-radius:999px;color:#fff;font-weight:700}
+.menu a.login:hover{background:#fff;color:var(--deep)}
+.hero .note a,.get .note a{color:#fff;font-weight:700;text-underline-offset:3px}
