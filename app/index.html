@@ -485,6 +485,7 @@ button.rub{background:none;border:1px solid var(--line);border-radius:10px;paddi
 .ocf{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:#fff}.ocf select,.ocf input{width:100%;margin:6px 0}
 .occh{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.occh button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-size:13px;color:inherit;cursor:pointer}
 .occh button[aria-pressed="true"]{background:#fdecea;border-color:#c0392b;color:#8e2418;font-weight:700}
+.depw{margin:8px 0}.deptop{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.deptop>span{flex:1 1 140px}.depok{font-weight:700;color:#1b6e3a}.deplog{margin-top:4px}
 .bapick,.barm{margin-top:10px}
 .bapick p,.barm p{margin:0 0 6px}
 .barow{display:flex;gap:8px;margin-top:8px}
@@ -938,6 +939,7 @@ a.btn.full{display:flex}
     <div id="cartForm" hidden>
       <div class="tot"><span data-t="total"></span><span id="cartTotal"></span></div>
       <p class="note" id="brandNote" hidden data-t="brand_note"></p>
+      <p class="note" id="depNote" hidden></p>
       <label data-t="name"></label><input id="cName" autocomplete="name">
       <label data-t="phone"></label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel">
       <div class="dto" id="cDto"></div>
@@ -1201,6 +1203,7 @@ function renderCart(){
   }
   $("cartTotal").textContent="₹"+total+(hasBrand?" +":"");
   $("brandNote").hidden=!hasBrand;
+  depNoteDraw(ids.map(function(k){return cart[k]}));
   var bd=$("badge");bd.hidden=!n;bd.textContent=n;
 }
 
@@ -1409,6 +1412,7 @@ function ordStop(){
   if($("dueBan"))$("dueBan").hidden=true;
   if(ru){ru={open:false,list:null,busy:false,err:false,q:""};if($("owUsers"))$("owUsers").textContent=""}
   if(oc)oc={acc:null,accWho:"",can:null,cust:null,staff:null};
+  depC={};depW={};depOpen={};
   extraStop();renderStaff();ownOpenStop();stOwn=null;stMine=null;stWho="";stAll=false;stF={y:0,m:0,d:0};if($("owStmt")){$("owStmt").textContent="";$("myStmt").textContent="";$("stFilt").textContent="";$("stFilt").hidden=true}ordRole={s:0,o:0};ordNative(true);
 }
 function ordStart(){
@@ -1707,7 +1711,7 @@ function acctMine(a){
   $("acctWrap").hidden=isStaff;
   var L=acLocal(a);
   acTop(box,L,mySub,"mine",null);
-  jarMineEl(box);   // 1.0-49
+  jarMineEl(box);depMineEl(box);   // 1.0-49
 }
 // since: the first time, so the owner's report can count new customers
 function custSave(nm,ph,ad){
@@ -1914,8 +1918,9 @@ function ruL(){return RU_L[lang]||RU_L.en}
 function ruLoad(){   // read when opened (one read per user), so the dashboard costs nothing extra until then
   if(!fdb||!isOwner)return;
   ru.busy=true;ru.err=false;ruRender();
-  fdb.collection("people").get().then(function(q){
-    ru.list=q.docs.map(function(d){var x=d.data()||{};return {uid:d.id,email:String(x.email||""),name:String(x.name||""),t:+x.t||0}});
+  Promise.all([fdb.collection("people").get(),fdb.collection("deps").get().catch(function(){return null})]).then(function(r){
+    ru.list=r[0].docs.map(function(d){var x=d.data()||{};return {uid:d.id,email:String(x.email||""),name:String(x.name||""),t:+x.t||0}});
+    ru.dep={};if(r[1])r[1].docs.forEach(function(d){var h=Math.round(+(d.data()||{}).held||0);if(h>0)ru.dep[d.id]=h});
     ru.busy=false;ruRender();
   },function(){ru.busy=false;ru.err=true;ruRender()});
 }
@@ -1932,6 +1937,8 @@ function ruRender(){
   var nNew=all.filter(function(x){return x.t&&monKey(x.t)===cur}).length,nOrd=all.filter(function(x){return by[x.uid]}).length;
   box.appendChild(mk("div","rusum",L[3].replace("{n}",all.length).replace("{m}",nNew).replace("{o}",stOwn?nOrd:"…")));
   box.appendChild(mk("p","note",L[4]));
+  var DP=ru.dep||{},dk=Object.keys(DP);
+  if(dk.length)box.appendChild(mk("div","rusum",depL()[16].replace("{a}",rs2(dk.reduce(function(s,k){return s+DP[k]},0))).replace("{n}",dk.length)));
   var q=mk("input");q.id="ruQ";q.type="search";q.autocomplete="off";q.placeholder=L[5];q.setAttribute("aria-label",L[5]);q.value=ru.q;
   var res=mk("div");box.appendChild(q);box.appendChild(res);
   q.oninput=function(){ru.q=q.value;draw()};
@@ -1943,7 +1950,7 @@ function ruRender(){
       var O=by[x.uid]||[],ph=stLast(O,"phone"),role=x.uid===me?L[9]:(x.uid in staff)?L[10]:"";
       var w=mk("span","bawho");w.appendChild(mk("b",null,"👤 "+(x.name||stLast(O,"name")||"-")+(role?" · "+role:"")));
       w.appendChild(mk("small",null,x.email));
-      var meta=(x.t?L[6].replace("{d}",stDay(new Date(x.t))):"")+(ph?" · 📞 "+ph:"");if(meta)w.appendChild(mk("small",null,meta));
+      var meta=(x.t?L[6].replace("{d}",stDay(new Date(x.t))):"")+(ph?" · 📞 "+ph:"")+((ru.dep||{})[x.uid]?" · 🔒 "+rs2(ru.dep[x.uid])+" "+depL()[17]:"");if(meta)w.appendChild(mk("small",null,meta));
       var right;
       if(O.length){
         var due=stSum(O).due;right=mk("button","rub");right.type="button";
@@ -2152,7 +2159,7 @@ function stSubCard(s){
   h.appendChild(mk("b",null,"🗓️ "+t("s_plan")+(s.pname?" · "+s.pname:"")));h.appendChild(mk("span",null,s.slot==="e"?"🌇 "+t("pl_e"):"🌅 "+t("pl_m")));d.appendChild(h);
   d.appendChild(mk("div",null,"👤 "+(s.name||"-")));
   d.appendChild(mk("div","meta","📍 "+(s.addr||"-")));
-  sdActs(d,s,locOf(s));jarLine(d,s.uid);   // 1.0-49
+  sdActs(d,s,locOf(s));jarLine(d,s.uid);depEl(d,s.uid,false);   // 1.0-49
   var pr=(planOf(s.plan)||{}).price;
   d.appendChild(mk("div","meta","🫙 "+tf("pl_jars",{n:s.jars})+(priceOk(pr)?" · "+tf("pl_pj",{p:pr}):"")));
   var at={lat:+s.lat,lng:+s.lng},has=isFinite(at.lat)&&isFinite(at.lng)&&!(at.lat===0&&at.lng===0);
@@ -2514,7 +2521,7 @@ function renderCust(){
   if(c.busy){box.appendChild(mk("div","note",t("ow_loading")));return}
   if(c.err||!c.L){box.appendChild(mk("div","note",t("ow_err")));return}
   acTop(box,c.L,c.sub,"owner",c.who);
-  jarOwnEl(box,c.uid);   // 1.0-49
+  jarOwnEl(box,c.uid);depEl(box,c.uid,true);   // 1.0-49
   var rb=mk("button","btn o full","📊 "+t("rp_btn"));rb.type="button";rb.style.marginBottom="10px";
   rb.onclick=function(){openRep("cust",{L:c.L,sub:c.sub,who:c.who})};box.appendChild(rb);
   dash.mon=monFill($("owMon"),c.L,dash.mon);
@@ -3351,7 +3358,7 @@ function stOrderHead(d,r){
   var ul=mk("ul");(Array.isArray(o.items)?o.items:[]).forEach(function(it){ul.appendChild(mk("li",null,(+it.qty||0)+" × "+prodName(it)))});d.appendChild(ul);
   var ot=mk("div","ot");ot.appendChild(mk("span",null,t("total")));ot.appendChild(mk("span",null,"₹"+(+o.total||0)+(o.brand?" +":"")));d.appendChild(ot);
   var at={lat:+o.lat,lng:+o.lng},has=isFinite(at.lat)&&isFinite(at.lng)&&!(at.lat===0&&at.lng===0);
-  sdActs(d,o,has?at:null);if(o.uid)jarLine(d,o.uid);   // 1.0-49: call, navigate, distance, jars
+  sdActs(d,o,has?at:null);if(o.uid){jarLine(d,o.uid);depEl(d,o.uid,false)}   // 1.0-49: call, navigate, distance, jars
   return {at:at,has:has};
 }
 function stNewCard(r){
@@ -4468,6 +4475,106 @@ function jarOwnEl(box,uid){
   };
   w.appendChild(mk("span","meta","🫙 …"));
   delete jarC[uid];jarGet(uid,draw);
+}
+// ----- refundable jar deposit (deps/{uid}): each amount received or returned, and what is held now -----
+// the delivery boys and the owner record what they receive; only the owner records a return
+var DEP_L={en:["Deposit held: {a}","No deposit received yet","Deposit per jar: {a}","➕ Deposit received","↩️ Deposit returned","Amount (₹)","Cash","UPI","Save","Close","received","returned","Enter the amount in whole rupees","This is more than the deposit held","Deposit paid: {a}. You get it back when you return the jars.","A refundable deposit of {a} per 20 litre jar is collected with your first delivery.","🔒 Deposits held: {a} from {n} customers","deposit"],
+ hi:["डिपॉज़िट जमा: {a}","अभी कोई डिपॉज़िट नहीं मिला","प्रति जार डिपॉज़िट: {a}","➕ डिपॉज़िट मिला","↩️ डिपॉज़िट लौटाया","राशि (₹)","नकद","UPI","सेव करें","बंद करें","मिला","लौटाया","पूरे रुपये में राशि लिखें","यह जमा डिपॉज़िट से ज़्यादा है","डिपॉज़िट दिया: {a}। जार लौटाने पर यह वापस मिलेगा।","पहली डिलीवरी पर हर 20 लीटर जार के लिए {a} का वापसी योग्य डिपॉज़िट लिया जाता है।","🔒 डिपॉज़िट जमा: {n} ग्राहकों से {a}","डिपॉज़िट"],
+ kn:["ಠೇವಣಿ ಇದೆ: {a}","ಇನ್ನೂ ಠೇವಣಿ ಪಡೆದಿಲ್ಲ","ಪ್ರತಿ ಜಾರ್ ಠೇವಣಿ: {a}","➕ ಠೇವಣಿ ಪಡೆಯಲಾಗಿದೆ","↩️ ಠೇವಣಿ ಹಿಂದಿರುಗಿಸಲಾಗಿದೆ","ಮೊತ್ತ (₹)","ನಗದು","UPI","ಉಳಿಸಿ","ಮುಚ್ಚಿ","ಪಡೆಯಲಾಗಿದೆ","ಹಿಂದಿರುಗಿಸಲಾಗಿದೆ","ಪೂರ್ಣ ರೂಪಾಯಿಗಳಲ್ಲಿ ಮೊತ್ತ ಬರೆಯಿರಿ","ಇದು ಇರುವ ಠೇವಣಿಗಿಂತ ಹೆಚ್ಚು","ಠೇವಣಿ ಪಾವತಿಸಲಾಗಿದೆ: {a}. ಜಾರ್‌ಗಳನ್ನು ಹಿಂದಿರುಗಿಸಿದಾಗ ಇದು ವಾಪಸ್ ಸಿಗುತ್ತದೆ.","ಮೊದಲ ಡೆಲಿವರಿಯಲ್ಲಿ ಪ್ರತಿ 20 ಲೀಟರ್ ಜಾರ್‌ಗೆ {a} ಮರುಪಾವತಿಸಬಹುದಾದ ಠೇವಣಿ ಪಡೆಯಲಾಗುತ್ತದೆ.","🔒 ಠೇವಣಿ: {n} ಗ್ರಾಹಕರಿಂದ {a}","ಠೇವಣಿ"],
+ te:["డిపాజిట్ ఉంది: {a}","ఇంకా డిపాజిట్ అందలేదు","ఒక్కో జార్‌కు డిపాజిట్: {a}","➕ డిపాజిట్ అందింది","↩️ డిపాజిట్ తిరిగి ఇచ్చాం","మొత్తం (₹)","నగదు","UPI","సేవ్ చేయి","మూసివేయి","అందింది","తిరిగి ఇచ్చాం","పూర్తి రూపాయల్లో మొత్తం రాయండి","ఇది ఉన్న డిపాజిట్ కంటే ఎక్కువ","డిపాజిట్ చెల్లించారు: {a}. జార్లు తిరిగి ఇచ్చినప్పుడు ఇది వెనక్కి వస్తుంది.","మొదటి డెలివరీలో ఒక్కో 20 లీటర్ జార్‌కు {a} తిరిగి ఇచ్చే డిపాజిట్ తీసుకుంటాం.","🔒 డిపాజిట్లు: {n} కస్టమర్ల నుండి {a}","డిపాజిట్"],
+ mr:["डिपॉझिट जमा: {a}","अजून डिपॉझिट मिळाले नाही","प्रति जार डिपॉझिट: {a}","➕ डिपॉझिट मिळाले","↩️ डिपॉझिट परत केले","रक्कम (₹)","रोख","UPI","सेव्ह करा","बंद करा","मिळाले","परत केले","पूर्ण रुपयांत रक्कम लिहा","हे जमा डिपॉझिटपेक्षा जास्त आहे","डिपॉझिट भरले: {a}. जार परत केल्यावर ते परत मिळेल.","पहिल्या डिलिव्हरीला प्रत्येक 20 लिटर जारसाठी {a} परत मिळणारे डिपॉझिट घेतले जाते.","🔒 डिपॉझिट जमा: {n} ग्राहकांकडून {a}","डिपॉझिट"]};
+var depC={},depW={},depOpen={};
+function depL(){var M=DEP_L||{};return M[lang]||M.en}
+function depPer(){return priceOk(pcfg.dep)?+pcfg.dep:0}
+function depGet(uid,cb){   // {held, log} or null when nothing is recorded; read once and kept
+  if(depC[uid]!==undefined){cb(depC[uid]);return}
+  if(!fdb){cb(null);return}
+  (depW[uid]=depW[uid]||[]).push(cb);if(depW[uid].length>1)return;
+  var fire=function(D){var L=depW[uid]||[];delete depW[uid];L.forEach(function(f){f(D)})};
+  fdb.collection("deps").doc(uid).get().then(function(s){
+    var x=s.exists?(s.data()||{}):null;
+    depC[uid]=x?{held:Math.round(+x.held||0),log:Array.isArray(x.log)?x.log:[]}:null;fire(depC[uid]);
+  },function(){fire(false)});   // false = could not be read (offline): not kept, and not shown as "no deposit"
+}
+function depSave(uid,k,a,m,b,done){
+  if(!fdb||!curUser)return;b.disabled=true;
+  var ref=fdb.collection("deps").doc(uid);
+  fdb.runTransaction(function(tx){return tx.get(ref).then(function(s){
+    var x=s.exists?(s.data()||{}):{},log=Array.isArray(x.log)?x.log.slice():[],held=s.exists?Math.round(+x.held||0):0;
+    var nh=k==="in"?held+a:held-a;if(nh<0)throw new Error("more than held");
+    log.push({k:k,a:a,m:m,t:Date.now(),by:curUser.uid});
+    tx.set(ref,{held:nh,log:log,at:fsNow()});
+    return {held:nh,log:log};
+  })}).then(function(D){depC[uid]=D;toast(t("ow_saved"));done(D)},function(){b.disabled=false;toast(t("pl_err"))});
+}
+// st = {k: "in"|"out", a, m}: kept outside, so the delivery boy's list redrawing keeps what he typed
+function depForm(w,uid,st,held,close){
+  var L=depL(),f=mk("div","ocf");
+  f.appendChild(mk("b",null,(st.k==="out"?L[4]:L[3]).replace(/^\S+\s/,"")));
+  var a=mk("input");a.type="number";a.inputMode="numeric";a.min="1";a.step="1";a.value=st.a||"";a.placeholder=L[5];a.setAttribute("aria-label",L[5]);
+  a.oninput=function(){st.a=a.value};f.appendChild(a);
+  var mr=mk("div","occh");
+  [["cash",L[6]],["upi",L[7]]].forEach(function(x){
+    var c=mk("button",null,x[1]);c.type="button";c.setAttribute("aria-pressed",st.m===x[0]?"true":"false");
+    c.onclick=function(){st.m=x[0];[].forEach.call(mr.children,function(e){e.setAttribute("aria-pressed",e===c?"true":"false")})};
+    mr.appendChild(c);
+  });
+  f.appendChild(mr);
+  var row=mk("div","btn2"),sv=mk("button","btn p sm",L[8]),cl=mk("button","btn o sm",L[9]);sv.type=cl.type="button";
+  cl.onclick=function(){close()};
+  sv.onclick=function(){
+    var v=String(a.value).trim();
+    if(!/^\d{1,6}$/.test(v)||+v<1||+v>100000){toast(L[12]);a.focus();return}
+    if(st.k==="out"&&+v>held){toast(L[13]);a.focus();return}
+    depSave(uid,st.k,+v,st.m==="upi"?"upi":"cash",sv,function(D){close(D)});
+  };
+  row.appendChild(sv);row.appendChild(cl);f.appendChild(row);w.appendChild(f);
+}
+// the deposit line with its buttons: the owner's customer page (own: also returns and the history) and the delivery boy's cards
+function depEl(box,uid,own){
+  if(!box||!uid||!fdb||!curUser)return;
+  var w=mk("div","depw");box.appendChild(w);w.appendChild(mk("span","meta","🔒 …"));
+  var draw=function(D){
+    if(D===false){w.textContent="";return}
+    var L=depL(),held=D?D.held:0,per=depPer(),st=depOpen[uid];w.textContent="";
+    var top=mk("div","deptop");
+    top.appendChild(mk("span",held>0?"depok":"meta","🔒 "+(held>0?L[0].replace("{a}",rs2(held)):L[1])));
+    var bi=mk("button","btn g sm",L[3]);bi.type="button";bi.setAttribute("aria-expanded",st&&st.k==="in"?"true":"false");
+    bi.onclick=function(){depOpen[uid]=st&&st.k==="in"?null:{k:"in",a:per?String(per):"",m:"cash"};draw(D)};top.appendChild(bi);
+    if(own&&held>0){
+      var bo=mk("button","btn o sm",L[4]);bo.type="button";bo.setAttribute("aria-expanded",st&&st.k==="out"?"true":"false");
+      bo.onclick=function(){depOpen[uid]=st&&st.k==="out"?null:{k:"out",a:String(held),m:"cash"};draw(D)};top.appendChild(bo);
+    }
+    w.appendChild(top);
+    if(per>0)w.appendChild(mk("div","note",L[2].replace("{a}",rs2(per))));
+    if(st&&(st.k==="in"||own))depForm(w,uid,st,held,function(nD){depOpen[uid]=null;draw(nD||D)});
+    if(own&&D&&D.log.length){
+      var h=mk("div","deplog");
+      D.log.slice(-5).reverse().forEach(function(e){
+        h.appendChild(mk("div","meta",stDay(new Date(+e.t||0))+" · "+(e.k==="out"?"↩️ "+L[11]:"➕ "+L[10])+" "+rs2(+e.a||0)+" · "+(e.m==="upi"?L[7]:L[6])));
+      });
+      w.appendChild(h);
+    }
+  };
+  if(own)delete depC[uid];   // the owner's page always reads it fresh
+  depGet(uid,draw);
+}
+function depMineEl(box){   // the customer's own account
+  if(!fdb||!curUser||isStaff||isOwner||!box)return;
+  var s=mk("div","meta depl");box.appendChild(s);
+  depGet(curUser.uid,function(D){
+    if(D===false){s.textContent="";return}
+    var L=depL(),per=depPer();
+    s.textContent=D&&D.held>0?"🔒 "+L[14].replace("{a}",rs2(D.held)):per>0?"🔒 "+L[15].replace("{a}",rs2(per)):"";
+  });
+}
+function depNoteDraw(items){   // the cart: tell a new customer about the deposit before the first jar order
+  var p=$("depNote");if(!p)return;
+  var per=depPer(),L=depL();
+  if(!per||isOwner||isStaff||!jar20Qty(items)){p.hidden=true;return}
+  var show=function(){p.textContent="🔒 "+L[15].replace("{a}",rs2(per));p.hidden=false};
+  if(!curUser||!fdb){show();return}
+  depGet(curUser.uid,function(D){if(D===false||(D&&D.held>0))p.hidden=true;else show()});
 }
 // a problem with an order, sent to the owner
 function probBtn(r){
@@ -6551,6 +6658,7 @@ function go(v){
   if(v==="plan"){dtoAuto("s");planRender()}
   if(v==="owner"){if(!rep.keep){dash.cust=null;dash.boy=null}rep.keep=false;renderDash();if(!dash.data)dashLoad()}
   if(v==="report")renderRep();
+  if(v==="orders"&&curUser)delete depC[curUser.uid];   // the customer's deposit, fresh on each visit
   if(v==="owner")stmtOwner();if(v==="orders")stmtMine();
   if(v==="perf")perfOpen();if(v==="sacct"){dutyLoad();renderSacct()}if(v==="home")renderRevHome();
   if(v==="cart"&&$("cNote")&&!$("cNote").value)$("cNote").value=lsGet("ha_cnote")||"";
