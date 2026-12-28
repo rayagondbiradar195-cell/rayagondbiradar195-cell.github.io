@@ -479,6 +479,12 @@ html[lang="en"] .dbox h5{letter-spacing:1px}
 #baQ{width:100%}
 .bawho{display:flex;flex-direction:column;min-width:0}
 .bawho small{color:#5b6b7b;word-break:break-all}
+.rusum{font-weight:700;margin:4px 0 2px}#ruQ{width:100%;margin:4px 0 2px}#owUsers .lrow{align-items:flex-start}
+button.rub{background:none;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;font-size:12.5px;color:inherit;display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap;cursor:pointer}
+.rnone{color:var(--mute);font-size:12px;white-space:nowrap}
+.ocf{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:#fff}.ocf select,.ocf input{width:100%;margin:6px 0}
+.occh{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.occh button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 10px;font:inherit;font-size:13px;color:inherit;cursor:pointer}
+.occh button[aria-pressed="true"]{background:#fdecea;border-color:#c0392b;color:#8e2418;font-weight:700}
 .bapick,.barm{margin-top:10px}
 .bapick p,.barm p{margin:0 0 6px}
 .barow{display:flex;gap:8px;margin-top:8px}
@@ -612,6 +618,7 @@ a.btn.full{display:flex}
     <a class="btn g full" style="margin-top:10px" id="waA"></a>
     <p class="shopad" id="shopAd"></p>
     <button type="button" class="btn o full" style="margin-top:10px" id="fbHome"><span>★ </span><span data-t="fb_btn"></span></button>
+    <button type="button" class="btn g full" style="margin-top:10px" id="shareApp"></button>
     <div id="acct" class="acct" hidden><span id="acctTxt"></span> <button type="button" class="btn o" id="logoutBtn"><span data-t="logout"></span></button> <button type="button" class="lnk" id="delBtn" style="width:auto;padding:6px"><span data-t="del_acct"></span></button></div>
     <div id="revHome" class="revh"></div>
     <div class="ceoc"><img src="img/ceo.webp" width="320" height="320" alt=""><p data-t="brand_of"></p></div>
@@ -660,6 +667,7 @@ a.btn.full{display:flex}
       <h3 style="margin-top:4px" data-t="ac_title"></h3>
       <div id="acctBox"></div>
       <button type="button" class="btn o full" id="acRep" style="margin-bottom:6px">📊 <span data-t="rp_mine"></span></button>
+      <button type="button" class="btn g full" id="shareApp2" style="margin-bottom:6px"></button>
     </div>
     <div id="stFilt" hidden></div>
     <div id="myStmt"></div>
@@ -696,7 +704,9 @@ a.btn.full{display:flex}
   </section>
 
   <section class="view" id="v-owner">
+    <div class="pnl" id="nowPnl"><b data-t="ow_now"></b><div id="owNow"></div></div>
     <div id="owStmt"></div>
+    <div class="pnl" id="ruPnl"><b id="ruTitle"></b><div id="owUsers"></div></div>
     <button type="button" class="btn o full" id="owMore" style="margin:10px 0"></button>
     <div id="owAll" hidden>
     <div id="owMain">
@@ -705,7 +715,6 @@ a.btn.full{display:flex}
       <p class="note" id="owState" aria-live="polite"></p>
       <div class="tiles" id="owTiles"></div>
       <div class="minis"><span id="owSubs"></span></div>
-      <div class="pnl"><b data-t="ow_now"></b><div id="owNow"></div></div>
       <div class="pnl"><b data-t="pb_title"></b><div id="owProb"></div></div>
       <div class="pnl"><b data-t="ow_chart"></b><div id="owChart"></div></div>
       <div class="pnl"><b data-t="ow_prod"></b><div id="owProd"></div></div>
@@ -1225,6 +1234,7 @@ function renderOrders(){
       d.appendChild(mk("div","meta","🕒 "+t("ord_time")+": "+fmt(o.t)));
     }
     d.appendChild(mk("div","meta","📦 "+t("dlv_time")+": "+(o.dt?fmt(o.dt):st==="cancelled"?t("st_can"):t("dlv_wait"))));
+    if(st==="cancelled"&&o.cby)d.appendChild(mk("div","meta tred",ocWho(o)));
     if(o.acName&&!o.dt&&st!=="cancelled")d.appendChild(mk("div","pill grn","✅ "+tf(o.eta?"ac_cust":"ac_cust0",{name:o.acName,time:o.eta?etaTxt(o.eta):""})));
     if(o.type==="bulk"){
       d.appendChild(mk("div","meta",t("event")+": "+(o.event||"-")));
@@ -1397,6 +1407,8 @@ function ordStop(){
   [ordUnsub,staffUnsub].forEach(function(f){if(f){try{f()}catch(e){}}});
   ordUnsub=staffUnsub=null;ordOnline=null;ordFresh=false;ordOk={};ordCodeAsk={};isStaff=false;staffOrders=[];staffHere=null;staffTries={};staffTyped={};staffName="";
   if($("dueBan"))$("dueBan").hidden=true;
+  if(ru){ru={open:false,list:null,busy:false,err:false,q:""};if($("owUsers"))$("owUsers").textContent=""}
+  if(oc)oc={acc:null,accWho:"",can:null,cust:null,staff:null};
   extraStop();renderStaff();ownOpenStop();stOwn=null;stMine=null;stWho="";stAll=false;stF={y:0,m:0,d:0};if($("owStmt")){$("owStmt").textContent="";$("myStmt").textContent="";$("stFilt").textContent="";$("stFilt").hidden=true}ordRole={s:0,o:0};ordNative(true);
 }
 function ordStart(){
@@ -1420,7 +1432,7 @@ function ordStart(){
   },function(){ordRole.s=1;ordNative()});
 }
 function ordSync(o,x){
-  var f=function(){return JSON.stringify([o.st,o.pay,o.jb,o.kind,o.dt,o.paid,o.pays,o.claim,o.claimAt,o.payAt,o.mail,o.mailP,o.name,o.phone,o.acName,o.eta,o.ph])},b=f();
+  var f=function(){return JSON.stringify([o.st,o.pay,o.jb,o.kind,o.dt,o.paid,o.pays,o.claim,o.claimAt,o.payAt,o.mail,o.mailP,o.name,o.phone,o.acName,o.eta,o.ph,o.cby,o.cr,o.crx])},b=f();
   o.st=x.status||"open";
   if(x.status==="delivered"){
     if(!o.dt)o.dt=tsMs(x.dt)||+x.t||Date.now();o.pay=x.pay||"";o.jb=+x.jb||0;o.paid=+x.paid||0;
@@ -1430,6 +1442,7 @@ function ordSync(o,x){
   if(x.kind)o.kind=String(x.kind);
   o.mail=x.mail||"";o.mailP=x.mailP||"";
   o.acName=x.acBy?(String(x.acName||"").slice(0,40)||"✓"):"";o.eta=x.acBy?+x.eta||0:0;
+  o.cby=x.cby?1:0;o.cr=x.cr?String(x.cr).slice(0,10):"";o.crx=x.crx?String(x.crx).slice(0,100):"";
   if(!o.name&&x.name)o.name=String(x.name).slice(0,80);if(!o.phone&&x.phone)o.phone=String(x.phone).slice(0,20);
   return f()!==b;
 }
@@ -1563,7 +1576,7 @@ function acDb(id,x){
   return {t:+x.t||0,type:"order",items:Array.isArray(x.items)?x.items:[],total:+x.total||0,brand:!!x.brand,st:x.status||"open",
     pay:x.pay||"",jb:+x.jb||0,kind:x.kind||"",dt:tsMs(x.dt)||0,id:id,addr:x.addr||"",name:x.name||"",phone:x.phone||"",uid:x.uid||"",by:x.by||"",
     paid:+x.paid||0,pays:Array.isArray(x.pays)?x.pays:null,claim:x.claim||"",claimAt:tsMs(x.claimAt)||0,payAt:tsMs(x.payAt)||0,
-    mail:x.mail||"",mailP:x.mailP||""};
+    mail:x.mail||"",mailP:x.mailP||"",cby:x.cby?1:0,cr:x.cr?String(x.cr).slice(0,10):"",crx:x.crx?String(x.crx).slice(0,100):""};
 }
 function acStats(L,sub){
   var s={n:0,jars:0,paid:0,pend:0,back:0,mx:0,my:sub?+sub.jars||0:0,mdue:0,dueL:[],claimed:0,claim:"",claimAt:0},cur=monKey(Date.now());
@@ -1861,6 +1874,7 @@ function stLast(L,k){for(var i=L.length-1;i>=0;i--)if(L[i][k])return String(L[i]
 function stDueLine(due){var H=stL();return mk("div","stdue"+(due?" stred":""),H[9]+": ₹"+due)}
 function stmtOwnerDraw(){
   var box=$("owStmt"),H=stL();if(!box)return;box.textContent="";
+  if($("ruPnl"))$("ruPnl").hidden=!!stWho;if($("nowPnl"))$("nowPnl").hidden=!!stWho;
   $("owMore").textContent=H[1]+(stAll?" ▴":" ▾");$("owAll").hidden=!stAll;
   $("owMore").onclick=function(){stAll=!stAll;stmtOwnerDraw()};
   if(!stOwn){box.appendChild(mk("div","note",stOwn===false?H[14]:t("ow_loading")));return}
@@ -1879,9 +1893,72 @@ function stmtOwnerDraw(){
     b.appendChild(mk("span",due?"stred":null,due?"₹"+due:"›"));b.onclick=function(){stWho=k;stF={y:0,m:0,d:0};stmtOwnerDraw();window.scrollTo(0,0)};box.appendChild(b);
   });
 }
+// ----- owner: registered users (everyone who has signed in to the app: the people list), with their orders -----
+var RU_L={en:["👥 Registered users","Show registered users","Hide the list","{n} registered · {m} new this month · {o} have ordered",
+  "Everyone who has signed in to the app, newest first. Tap a customer's orders to see their statement.","Search name, email or phone",
+  "Joined {d}","Orders: {n}","pending","Owner","Delivery boy","No one found","+{n} more: search to find them","No orders yet"],
+ hi:["👥 पंजीकृत उपयोगकर्ता","पंजीकृत उपयोगकर्ता दिखाएँ","सूची छिपाएँ","{n} पंजीकृत · इस महीने {m} नए · {o} ने ऑर्डर किया",
+  "ऐप में साइन इन करने वाले सभी लोग, नए पहले। विवरण देखने के लिए ग्राहक के ऑर्डर पर टैप करें।","नाम, ईमेल या फ़ोन खोजें",
+  "जुड़े {d}","ऑर्डर: {n}","बाकी","मालिक","डिलीवरी बॉय","कोई नहीं मिला","+{n} और: उन्हें खोजें","अभी कोई ऑर्डर नहीं"],
+ kn:["👥 ನೋಂದಾಯಿತ ಬಳಕೆದಾರರು","ನೋಂದಾಯಿತ ಬಳಕೆದಾರರನ್ನು ತೋರಿಸಿ","ಪಟ್ಟಿ ಮರೆಮಾಡಿ","{n} ನೋಂದಾಯಿತ · ಈ ತಿಂಗಳು {m} ಹೊಸ · {o} ಆರ್ಡರ್ ಮಾಡಿದ್ದಾರೆ",
+  "ಆಪ್‌ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿದ ಎಲ್ಲರೂ, ಹೊಸಬರು ಮೊದಲು. ವಿವರ ನೋಡಲು ಗ್ರಾಹಕರ ಆರ್ಡರ್‌ಗಳ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.","ಹೆಸರು, ಇಮೇಲ್ ಅಥವಾ ಫೋನ್ ಹುಡುಕಿ",
+  "ಸೇರಿದ್ದು {d}","ಆರ್ಡರ್: {n}","ಬಾಕಿ","ಮಾಲೀಕರು","ಡೆಲಿವರಿ ಬಾಯ್","ಯಾರೂ ಸಿಗಲಿಲ್ಲ","+{n} ಇನ್ನಷ್ಟು: ಹುಡುಕಿ","ಇನ್ನೂ ಆರ್ಡರ್ ಇಲ್ಲ"],
+ te:["👥 నమోదైన వినియోగదారులు","నమోదైన వినియోగదారులను చూపించు","జాబితా దాచు","{n} నమోదు · ఈ నెల {m} కొత్త · {o} ఆర్డర్ చేశారు",
+  "యాప్‌లో సైన్ ఇన్ చేసిన అందరూ, కొత్తవారు ముందు. వివరాలు చూడటానికి కస్టమర్ ఆర్డర్లపై నొక్కండి.","పేరు, ఇమెయిల్ లేదా ఫోన్ వెతకండి",
+  "చేరింది {d}","ఆర్డర్లు: {n}","బాకీ","యజమాని","డెలివరీ బాయ్","ఎవరూ దొరకలేదు","+{n} మరిన్ని: వెతకండి","ఇంకా ఆర్డర్లు లేవు"],
+ mr:["👥 नोंदणीकृत वापरकर्ते","नोंदणीकृत वापरकर्ते दाखवा","यादी लपवा","{n} नोंदणीकृत · या महिन्यात {m} नवीन · {o} जणांनी ऑर्डर केली",
+  "ॲपमध्ये साइन इन केलेले सर्वजण, नवीन आधी. तपशील पाहण्यासाठी ग्राहकाच्या ऑर्डरवर टॅप करा.","नाव, ईमेल किंवा फोन शोधा",
+  "सामील {d}","ऑर्डर: {n}","बाकी","मालक","डिलिव्हरी बॉय","कोणी सापडले नाही","+{n} अधिक: शोधा","अजून ऑर्डर नाही"]};
+var ru={open:false,list:null,busy:false,err:false,q:""};
+function ruL(){return RU_L[lang]||RU_L.en}
+function ruLoad(){   // read when opened (one read per user), so the dashboard costs nothing extra until then
+  if(!fdb||!isOwner)return;
+  ru.busy=true;ru.err=false;ruRender();
+  fdb.collection("people").get().then(function(q){
+    ru.list=q.docs.map(function(d){var x=d.data()||{};return {uid:d.id,email:String(x.email||""),name:String(x.name||""),t:+x.t||0}});
+    ru.busy=false;ruRender();
+  },function(){ru.busy=false;ru.err=true;ruRender()});
+}
+function ruRender(){
+  var box=$("owUsers");if(!box||!ru)return;
+  var L=ruL();$("ruTitle").textContent=L[0];box.textContent="";
+  var tg=mk("button","btn o full",ru.open?L[2]:L[1]);tg.type="button";
+  tg.onclick=function(){ru.open=!ru.open;if(ru.open)ruLoad();else ruRender()};
+  if(!ru.open){box.appendChild(tg);return}
+  if(!ru.list){box.appendChild(mk("div","note",ru.err?t("ow_err"):t("ow_loading")));box.appendChild(tg);return}
+  var by={};(stOwn||[]).forEach(function(o){if(o.uid)(by[o.uid]||(by[o.uid]=[])).push(o)});
+  var staff=(dash.data&&dash.data.staff)||{},me=curUser&&curUser.uid,cur=monKey(Date.now());
+  var all=ru.list.slice().sort(function(a,b){return b.t-a.t});
+  var nNew=all.filter(function(x){return x.t&&monKey(x.t)===cur}).length,nOrd=all.filter(function(x){return by[x.uid]}).length;
+  box.appendChild(mk("div","rusum",L[3].replace("{n}",all.length).replace("{m}",nNew).replace("{o}",stOwn?nOrd:"…")));
+  box.appendChild(mk("p","note",L[4]));
+  var q=mk("input");q.id="ruQ";q.type="search";q.autocomplete="off";q.placeholder=L[5];q.setAttribute("aria-label",L[5]);q.value=ru.q;
+  var res=mk("div");box.appendChild(q);box.appendChild(res);
+  q.oninput=function(){ru.q=q.value;draw()};
+  function draw(){
+    res.textContent="";var k=ru.q.trim().toLowerCase();
+    var F=all.filter(function(x){var O=by[x.uid]||[];return !k||(x.name+" "+x.email+" "+stLast(O,"name")+" "+stLast(O,"phone")).toLowerCase().indexOf(k)>=0});
+    if(!F.length){res.appendChild(mk("div","note",L[11]));return}
+    F.slice(0,100).forEach(function(x){
+      var O=by[x.uid]||[],ph=stLast(O,"phone"),role=x.uid===me?L[9]:(x.uid in staff)?L[10]:"";
+      var w=mk("span","bawho");w.appendChild(mk("b",null,"👤 "+(x.name||stLast(O,"name")||"-")+(role?" · "+role:"")));
+      w.appendChild(mk("small",null,x.email));
+      var meta=(x.t?L[6].replace("{d}",stDay(new Date(x.t))):"")+(ph?" · 📞 "+ph:"");if(meta)w.appendChild(mk("small",null,meta));
+      var right;
+      if(O.length){
+        var due=stSum(O).due;right=mk("button","rub");right.type="button";
+        right.appendChild(mk("span",null,L[7].replace("{n}",O.length)+" ›"));if(due)right.appendChild(mk("span","stred",rs2(due)+" "+L[8]));
+        right.onclick=function(){stWho=x.uid;stF={y:0,m:0,d:0};stmtOwnerDraw();window.scrollTo(0,0)};
+      }else right=mk("small","rnone",L[13]);
+      res.appendChild(rowEl(w,right));
+    });
+    if(F.length>100)res.appendChild(mk("div","note",L[12].replace("{n}",F.length-100)));
+  }
+  draw();box.appendChild(tg);
+}
 function stmtOwner(){
-  if(!isOwner||!fdb)return;stWho="";stmtOwnerDraw();
-  fdb.collection("orders").get().then(function(q){stOwn=stList(q);stmtOwnerDraw()},function(){if(!stOwn){stOwn=false;stmtOwnerDraw()}});
+  if(!isOwner||!fdb)return;stWho="";stmtOwnerDraw();ruRender();
+  fdb.collection("orders").get().then(function(q){stOwn=stList(q);stmtOwnerDraw();if(ru.open)ruRender()},function(){if(!stOwn){stOwn=false;stmtOwnerDraw()}});
 }
 // the customer's statement is drawn from the same live order list as the boxes above it and My orders,
 // so a delivery shows in all three at once (before 1.0-62 it was read once and could fall behind)
@@ -2449,6 +2526,7 @@ function renderCust(){
     h.appendChild(mk("b",null,rs2(o.total)+(o.brand?" +":"")));d.appendChild(h);
     d.appendChild(mk("div","meta",o.items.map(function(it){return (+it.qty||0)+" × "+prodName(it)}).join(", ")));
     d.appendChild(acChips(o,true));
+    if(o.st==="cancelled")d.appendChild(mk("div","meta tred",ocWho(o)));
     if(o.mail||o.mailP)d.appendChild(mk("div","meta","✉️ "+t((o.mailP||o.mail)==="sent"?"bl_mail_sent":"bl_mail_fail")));
     var row=mk("div","btn2");row.style.marginTop="6px";
     var bb=mk("button","btn o sm","🧾 "+t("bl_view"));bb.type="button";bb.onclick=function(){openBill(o,whoPlan(c.who,c.sub),false,c.L)};row.appendChild(bb);
@@ -2461,10 +2539,10 @@ function renderCust(){
     if(open&&due>0)rcvForm(d,due,o.claim,function(a,m,b){ownRecv([{o:o,a:a}],m,b)});
     if(o.st==="open"||o.st==="out"){
       var cb=mk("button","btn o red2 sm","✕ "+t("o_cancel"));cb.type="button";cb.style.marginTop="8px";
-      cb.onclick=function(){tap2(cb,"c"+o.id,function(){
-        fdb.collection("orders").doc(o.id).update({status:"cancelled",ct:fsNow(),cby:curUser.uid}).then(function(){toast(t("o_cancelled"));openCust(c.uid,c.who)},function(){toast(t("pl_err"))});
-      })};
+      var co=!!(oc.cust&&oc.cust.id===o.id);cb.setAttribute("aria-expanded",co?"true":"false");
+      cb.onclick=function(){oc.cust=co?null:{id:o.id,pick:"",note:""};renderCust()};
       d.appendChild(cb);
+      if(co)ocCanForm(o,d,oc.cust,function(){oc.cust=null;renderCust()},function(){oc.cust=null;openCust(c.uid,c.who)});
     }
     list.appendChild(d);
   });
@@ -3412,6 +3490,7 @@ function ordNative(signedOut){   // signedOut: only the sign-out itself clears t
     var owe=role==="cust"&&dueMine()>0;if(role==="cust")cfg.due=owe?1:0;
     if(role!=="cust"||watch.length||owe){cfg.rt=curUser.refreshToken||"";cfg.key=FIREBASE_CONFIG.apiKey;cfg.proj=FIREBASE_CONFIG.projectId}
     cfg.tx={};["n_o_new","n_o_new_n","n_o_wait","n_o_late","n_o_acc","n_o_eta","n_o_dlv"].forEach(function(k){cfg.tx[k]=t(k)});
+    var C=ocL();cfg.tx.n_o_can=C.t[13];cfg.tx.n_o_give=C.t[15];OC_R.forEach(function(k){cfg.tx["cr_"+k]=C.r[k]});
     var D=dueL();cfg.dtx={due_t:D[0],due_b:D[4],due_ot:D[5],due_ob:D[6]};
   }
   var key=JSON.stringify([cfg.uid,cfg.role,cfg.watch,cfg.seen,!!cfg.rt,lang,cfg.due]);
@@ -3431,7 +3510,91 @@ function ownOpenListen(){
 function ownOpenStop(){if(ownOpenUnsub){try{ownOpenUnsub()}catch(e){}}ownOpenUnsub=null;ownOpen=null}
 function ownFree(id,b){
   var D=firebase.firestore.FieldValue.delete();b.disabled=true;
-  fdb.collection("orders").doc(id).update({acBy:D,acName:D,acAt:D,eta:D,etaAt:D}).then(function(){toast(t("ac_freed"))},function(){b.disabled=false;toast(t("pl_err"))});
+  fdb.collection("orders").doc(id).update({acBy:D,acName:D,acAt:D,eta:D,etaAt:D,asBy:D}).then(function(){toast(t("ac_freed"))},function(){b.disabled=false;toast(t("pl_err"))});
+}
+// ----- owner: accept a waiting order (a delivery boy or himself, with the time); cancel with a reason the customer sees -----
+var OC_L={en:{t:["✓ Accept","✕ Cancel","Who will deliver?","Myself","Delivery time","Why are you cancelling?","Note for the customer (optional)","✕ Cancel this order","Keep the order","Write the reason in the note","✕ Cancelled by Hindustan Jal","✓ Accepted: {name}, delivery by {time}","","✕ Your order was cancelled","✕ Cancelled by the customer","🛵 Hindustan Jal gave you order {id}"],
+  r:{stock:"Out of stock",area:"Outside our delivery area",reach:"Could not reach the customer on the phone",asked:"Customer asked to cancel",today:"Cannot deliver today",other:"Other reason"}},
+ hi:{t:["✓ स्वीकार करें","✕ रद्द करें","कौन डिलीवर करेगा?","मैं खुद","डिलीवरी का समय","रद्द करने का कारण?","ग्राहक के लिए नोट (वैकल्पिक)","✕ यह ऑर्डर रद्द करें","ऑर्डर रहने दें","नोट में कारण लिखें","✕ Hindustan Jal ने रद्द किया","✓ स्वीकार: {name}, डिलीवरी {time} तक","","✕ आपका ऑर्डर रद्द हो गया","✕ ग्राहक ने रद्द किया","🛵 Hindustan Jal ने आपको ऑर्डर {id} दिया"],
+  r:{stock:"स्टॉक खत्म",area:"हमारे डिलीवरी क्षेत्र से बाहर",reach:"ग्राहक से फ़ोन पर संपर्क नहीं हो सका",asked:"ग्राहक ने रद्द करने को कहा",today:"आज डिलीवरी संभव नहीं",other:"अन्य कारण"}},
+ kn:{t:["✓ ಸ್ವೀಕರಿಸಿ","✕ ರದ್ದು ಮಾಡಿ","ಯಾರು ಡೆಲಿವರಿ ಮಾಡುತ್ತಾರೆ?","ನಾನೇ","ಡೆಲಿವರಿ ಸಮಯ","ರದ್ದು ಮಾಡಲು ಕಾರಣ?","ಗ್ರಾಹಕರಿಗೆ ಸೂಚನೆ (ಐಚ್ಛಿಕ)","✕ ಈ ಆರ್ಡರ್ ರದ್ದು ಮಾಡಿ","ಆರ್ಡರ್ ಉಳಿಸಿ","ಸೂಚನೆಯಲ್ಲಿ ಕಾರಣ ಬರೆಯಿರಿ","✕ Hindustan Jal ರದ್ದು ಮಾಡಿದೆ","✓ ಸ್ವೀಕರಿಸಲಾಗಿದೆ: {name}, {time} ಒಳಗೆ ಡೆಲಿವರಿ","","✕ ನಿಮ್ಮ ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ","✕ ಗ್ರಾಹಕರು ರದ್ದು ಮಾಡಿದರು","🛵 Hindustan Jal ನಿಮಗೆ ಆರ್ಡರ್ {id} ನೀಡಿದೆ"],
+  r:{stock:"ಸ್ಟಾಕ್ ಇಲ್ಲ",area:"ನಮ್ಮ ಡೆಲಿವರಿ ಪ್ರದೇಶದ ಹೊರಗೆ",reach:"ಗ್ರಾಹಕರನ್ನು ಫೋನ್‌ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ",asked:"ಗ್ರಾಹಕರು ರದ್ದು ಮಾಡಲು ಹೇಳಿದರು",today:"ಇಂದು ಡೆಲಿವರಿ ಸಾಧ್ಯವಿಲ್ಲ",other:"ಬೇರೆ ಕಾರಣ"}},
+ te:{t:["✓ స్వీకరించు","✕ రద్దు చేయి","ఎవరు డెలివరీ చేస్తారు?","నేనే","డెలివరీ సమయం","రద్దు చేయడానికి కారణం?","కస్టమర్‌కు గమనిక (ఐచ్ఛికం)","✕ ఈ ఆర్డర్ రద్దు చేయి","ఆర్డర్ ఉంచు","గమనికలో కారణం రాయండి","✕ Hindustan Jal రద్దు చేసింది","✓ స్వీకరించారు: {name}, {time} లోపు డెలివరీ","","✕ మీ ఆర్డర్ రద్దయింది","✕ కస్టమర్ రద్దు చేశారు","🛵 Hindustan Jal మీకు ఆర్డర్ {id} ఇచ్చింది"],
+  r:{stock:"స్టాక్ లేదు",area:"మా డెలివరీ ప్రాంతం బయట",reach:"కస్టమర్‌ను ఫోన్‌లో సంప్రదించలేకపోయాం",asked:"కస్టమర్ రద్దు చేయమన్నారు",today:"ఈరోజు డెలివరీ సాధ్యం కాదు",other:"ఇతర కారణం"}},
+ mr:{t:["✓ स्वीकारा","✕ रद्द करा","कोण डिलिव्हर करेल?","मी स्वतः","डिलिव्हरीची वेळ","रद्द करण्याचे कारण?","ग्राहकासाठी टीप (ऐच्छिक)","✕ ही ऑर्डर रद्द करा","ऑर्डर राहू द्या","टीपमध्ये कारण लिहा","✕ Hindustan Jal ने रद्द केली","✓ स्वीकारली: {name}, {time} पर्यंत डिलिव्हरी","","✕ तुमची ऑर्डर रद्द झाली","✕ ग्राहकाने रद्द केली","🛵 Hindustan Jal ने तुम्हाला ऑर्डर {id} दिली"],
+  r:{stock:"स्टॉक संपला",area:"आमच्या डिलिव्हरी क्षेत्राबाहेर",reach:"ग्राहकाशी फोनवर संपर्क झाला नाही",asked:"ग्राहकाने रद्द करायला सांगितले",today:"आज डिलिव्हरी शक्य नाही",other:"इतर कारण"}}};
+var OC_SELF="Hindustan Jal",OC_R=["stock","area","reach","asked","today","other"];
+var oc={acc:null,accWho:"",can:null,cust:null,staff:null};
+function ocL(){var M=OC_L||{};return M[lang]||M.en}
+function ocWho(o){   // who cancelled, and why, in the reader's language
+  var L=ocL();if(!o.cby)return L.t[14];
+  var w=o.cr?(L.r[o.cr]||L.r.other):"";if(o.crx)w=w?w+" — "+o.crx:o.crx;
+  return L.t[10]+(w?": "+w:"");
+}
+function ocStaff(cb){   // delivery boys {uid: name}: from the dashboard, or read once
+  var s=dash.data&&dash.data.staff;if(s){cb(s);return}
+  if(oc.staff){cb(oc.staff);return}
+  if(!fdb){cb({});return}
+  fdb.collection("staff").get().then(function(q){var m={};q.docs.forEach(function(d){m[d.id]=String((d.data()||{}).name||"")});oc.staff=m;cb(m)},function(){cb({})});
+}
+function ocAccForm(o,box){
+  var L=ocL(),w=mk("div","ocf"),sel=mk("select");
+  var lb=mk("label",null,L.t[2]);sel.id="ocWho";lb.htmlFor="ocWho";w.appendChild(lb);
+  var me=mk("option",null,"🙋 "+L.t[3]+" ("+OC_SELF+")");me.value="";sel.appendChild(me);w.appendChild(sel);
+  sel.onchange=function(){oc.accWho=sel.value};
+  ocStaff(function(S){
+    Object.keys(S).forEach(function(uid){if(!S[uid])return;var op=mk("option",null,"🛵 "+S[uid]);op.value=uid;sel.appendChild(op)});
+    sel.value=oc.accWho&&S[oc.accWho]?oc.accWho:"";
+  });
+  etaPick(w,L.t[4],function(eta,b){ocAccept(o,sel.value,eta,b)});
+  box.appendChild(w);
+}
+function ocAccept(o,who,eta,b){
+  if(!fdb||!curUser)return;
+  var L=ocL(),S=(dash.data&&dash.data.staff)||oc.staff||{},name=who?String(S[who]||""):OC_SELF;
+  if(!name){toast(t("pl_err"));return}
+  b.disabled=true;
+  fdb.collection("orders").doc(o.id).update({acBy:who||curUser.uid,acName:name,acAt:fsNow(),eta:eta,asBy:curUser.uid}).then(function(){
+    oc.acc=null;toast(L.t[11].replace("{name}",name).replace("{time}",etaTxt(eta)));ownNowRender();
+  },function(){b.disabled=false;toast(t("pl_err"))});
+}
+// st = {id, pick, note}: kept outside the form, so a redraw (a new order arriving) keeps what the owner chose
+function ocCanForm(o,box,st,onClose,onDone){
+  var L=ocL(),w=mk("div","ocf");
+  w.appendChild(mk("b",null,L.t[5]));
+  var row=mk("div","occh");
+  OC_R.forEach(function(k){
+    var c=mk("button",null,L.r[k]);c.type="button";c.setAttribute("aria-pressed",st.pick===k?"true":"false");
+    c.onclick=function(){st.pick=k;[].forEach.call(row.children,function(e){e.setAttribute("aria-pressed",e===c?"true":"false")})};
+    row.appendChild(c);
+  });
+  w.appendChild(row);
+  var nt=mk("input");nt.maxLength=100;nt.autocomplete="off";nt.placeholder=L.t[6];nt.setAttribute("aria-label",L.t[6]);nt.value=st.note||"";
+  nt.oninput=function(){st.note=nt.value};w.appendChild(nt);
+  var bt=mk("div","btn2"),go_=mk("button","btn o red2 sm",L.t[7]),keep=mk("button","btn o sm",L.t[8]);go_.type=keep.type="button";
+  keep.onclick=onClose;
+  go_.onclick=function(){
+    var note=String(st.note||"").trim().replace(/\s+/g," ").slice(0,100);
+    if(!st.pick){toast(L.t[5]);return}
+    if(st.pick==="other"&&!note){toast(L.t[9]);nt.focus();return}
+    if(!fdb||!curUser)return;go_.disabled=true;
+    fdb.collection("orders").doc(o.id).update({status:"cancelled",ct:fsNow(),cby:curUser.uid,cr:st.pick,crx:note}).then(function(){toast(t("o_cancelled"));onDone()},
+      function(){go_.disabled=false;toast(t("pl_err"))});
+  };
+  bt.appendChild(go_);bt.appendChild(keep);w.appendChild(bt);box.appendChild(w);
+}
+function ocRow(o,r,acc,extra){   // the buttons under an order in "Orders right now"
+  var L=ocL(),row=mk("div","btn2");row.style.marginTop="6px";
+  if(extra){extra.style.marginTop="";row.appendChild(extra)}
+  if(acc&&o.status==="open"){
+    var a=mk("button","btn g sm",L.t[0]);a.type="button";a.setAttribute("aria-expanded",oc.acc===o.id?"true":"false");
+    a.onclick=function(){oc.acc=oc.acc===o.id?null:o.id;oc.can=null;ownNowRender()};row.appendChild(a);
+  }
+  var open=!!(oc.can&&oc.can.id===o.id),x=mk("button","btn o red2 sm",L.t[1]);x.type="button";x.setAttribute("aria-expanded",open?"true":"false");
+  x.onclick=function(){oc.can=open?null:{id:o.id,pick:"",note:""};oc.acc=null;ownNowRender()};row.appendChild(x);
+  r.appendChild(row);
+  if(oc.acc===o.id)ocAccForm(o,r);
+  if(open)ocCanForm(o,r,oc.can,function(){oc.can=null;ownNowRender()},function(){oc.can=null;ownNowRender()});
 }
 function ownNowRender(){
   var box=$("owNow");if(!box)return;box.textContent="";
@@ -3450,6 +3613,7 @@ function ownNowRender(){
     r.appendChild(mk("b",null,"🔖 "+ordShort(o.id)+" · "+(o.name||"-")));
     r.appendChild(mk("div","meta",itemsTxt(o)+" · ₹"+(+o.total||0)+" · "+areaOf(o.addr)));
     r.appendChild(mk("div","meta "+(age>WAIT_WARN?"tred":""),"⏳ "+tf("ow_now_nobody",{t:minsTxt(age)})));
+    ocRow(o,r,true);
     box.appendChild(r);
   });
   took.forEach(function(o){
@@ -3458,13 +3622,13 @@ function ownNowRender(){
     r.appendChild(mk("div","meta",itemsTxt(o)+" · ₹"+(+o.total||0)+" · "+areaOf(o.addr)));
     r.appendChild(mk("div","meta "+(lt?"tred":""),"🧑 "+(o.acName||t("ow_staff"))+" · "+(lt?"⚠️ "+tf("ac_late",{t:minsTxt(Date.now()-o.eta),time:etaTxt(o.eta)}):"⏰ "+tf("ac_by",{time:etaTxt(o.eta)}))+(o.status==="out"?" · 🚚 "+t("st_out"):"")));
     var fb=mk("button","btn o sm","↩️ "+t("ow_free"));fb.type="button";fb.style.marginTop="6px";
-    fb.onclick=function(){tap2(fb,"free"+o.id,function(){ownFree(o.id,fb)})};r.appendChild(fb);
+    fb.onclick=function(){tap2(fb,"free"+o.id,function(){ownFree(o.id,fb)})};ocRow(o,r,false,fb);
     box.appendChild(r);
   });
 }
 setInterval(function(){   // "waiting 16 min", "late" and the ring move on with the clock
   if(isStaff&&$("v-orders")&&$("v-orders").classList.contains("on")&&!document.activeElement.matches("input"))renderStaff();
-  if(isOwner&&ownOpen)ownNowRender();
+  if(isOwner&&ownOpen&&!oc.acc&&!oc.can)ownNowRender();   // not while he is filling in a form
 },60e3);
 
 // ----- products: the owner adds his own (products/{id}), hides any, and sets the order (config/prices pos) -----
@@ -6394,6 +6558,21 @@ function go(v){
   window.scrollTo(0,0);
 }
 
+// ----- share the app with friends: the website (works on any phone) and the Android app download -----
+var SH_SITE="https://rayagondbiradar195-cell.github.io/",SH_APK="https://github.com/rayagondbiradar195-cell/paanidoot-download/releases/latest/download/PaaniDoot.apk";
+var SH_L={en:["📤 Share the app with friends","Order drinking water from Hindustan Jal: 20 litre jars and bottles delivered to your door in Thane. Order in a minute with the app:","Website","Android app"],
+ hi:["📤 दोस्तों के साथ ऐप शेयर करें","Hindustan Jal से पीने का पानी मँगाइए: ठाणे में 20 लीटर जार और बोतलें सीधे घर तक। ऐप से एक मिनट में ऑर्डर करें:","वेबसाइट","Android ऐप"],
+ kn:["📤 ಸ್ನೇಹಿತರೊಂದಿಗೆ ಆಪ್ ಹಂಚಿಕೊಳ್ಳಿ","Hindustan Jal ನಿಂದ ಕುಡಿಯುವ ನೀರು ತರಿಸಿ: ಠಾಣೆಯಲ್ಲಿ 20 ಲೀಟರ್ ಜಾರ್ ಮತ್ತು ಬಾಟಲಿಗಳು ಮನೆ ಬಾಗಿಲಿಗೆ. ಆಪ್ ಮೂಲಕ ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ:","ವೆಬ್‌ಸೈಟ್","Android ಆಪ್"],
+ te:["📤 స్నేహితులతో యాప్ షేర్ చేయండి","Hindustan Jal నుండి తాగునీరు తెప్పించుకోండి: ఠాణేలో 20 లీటర్ జార్లు, బాటిళ్లు ఇంటి వద్దకే. యాప్‌తో ఒక్క నిమిషంలో ఆర్డర్ చేయండి:","వెబ్‌సైట్","Android యాప్"],
+ mr:["📤 मित्रांसोबत ॲप शेअर करा","Hindustan Jal कडून पिण्याचे पाणी मागवा: ठाण्यात 20 लिटर जार आणि बाटल्या थेट घरी. ॲपने एका मिनिटात ऑर्डर करा:","वेबसाइट","Android ॲप"]};
+function shL(){return SH_L[lang]||SH_L.en}
+function shareText(){var L=shL();return L[1]+"\n\n🌐 "+L[2]+": "+SH_SITE+"\n📱 "+L[3]+": "+SH_APK}
+function shareApp(){
+  var txt=shareText();
+  if(!window.PaaniWater&&navigator.share){navigator.share({title:"Hindustan Jal",text:txt}).catch(function(){});return}
+  window.location.href="https://wa.me/?text="+encodeURIComponent(txt);
+}
+function shareDraw(){["shareApp","shareApp2"].forEach(function(id){var b=$(id);if(!b)return;b.textContent=shL()[0];b.onclick=shareApp})}
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});
@@ -6409,7 +6588,7 @@ function applyLang(){
   if(typeof revH!=="undefined"&&revH){renderRevHome();if($("v-perf").classList.contains("on"))renderPerf();if($("v-sacct").classList.contains("on"))renderSacct()}
   $("owQ").placeholder=t("ow_find_ph");$("baQ").placeholder=t("ba_ph");$("baQ").setAttribute("aria-label",t("ba_ph"));$("owQ").setAttribute("aria-label",t("ow_find"));
   $("lang").value=lang;$("lang2").value=lang;if(authOn){renderAuth();if(curUser)$("acctTxt").textContent=t("hello")+", "+(curUser.displayName||curUser.email)}
-  renderProducts();renderCart();renderOrders();renderWater();renderRem();remApply();renderHealth();tabsApply();renderAlert();alApply();mealApply();famNative();showLoc("b");showLoc("c");showLoc("s");homeShow();planRender();if(isOwner)renderDash();if($("v-report").classList.contains("on"))renderRep();renderDto("b");renderDto("c");renderDto("s");
+  ruRender();shareDraw();renderProducts();renderCart();renderOrders();renderWater();renderRem();remApply();renderHealth();tabsApply();renderAlert();alApply();mealApply();famNative();showLoc("b");showLoc("c");showLoc("s");homeShow();planRender();if(isOwner)renderDash();if($("v-report").classList.contains("on"))renderRep();renderDto("b");renderDto("c");renderDto("s");
 }
 
 document.addEventListener("click",function(e){
