@@ -337,6 +337,9 @@ details.wd summary{font-weight:700;color:var(--blue2);padding:8px 0;cursor:point
 .stdue{font-size:22px;font-weight:700;margin:6px 0}.stred{color:#c0392b}
 .stf{display:flex;gap:8px;margin:10px 0 4px}.stf select{flex:1;min-width:0;padding:10px 6px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit}.stf select:disabled{opacity:.45}
 .stt tr.stnd td{color:var(--mute)}.stnote{font-size:11.5px;color:var(--mute);margin:-6px 0 12px}
+.dueban{display:flex;gap:8px;align-items:flex-start;background:#fff8e6;border:1px solid #f0c75e;border-radius:14px;padding:12px 8px 12px 14px;margin:10px 0}
+.dueban .grow>div{margin:3px 0 9px;font-size:14px}
+.dueban .dbx{background:none;border:0;font-size:24px;line-height:1;color:var(--mute);padding:0 6px;min-width:34px;min-height:34px;cursor:pointer}
 .stn{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;font:inherit;font-weight:700;cursor:pointer}
 #chatFab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;background:#1f9d55;color:#fff;font-weight:700;border-radius:24px;padding:11px 16px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #billBox{position:fixed;inset:0;z-index:45;background:rgba(10,30,50,.55);display:none;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -583,6 +586,7 @@ a.btn.full{display:flex}
 
 <main>
   <section class="view on" id="v-home">
+    <div id="dueBan" class="dueban" role="status" hidden></div>
     <div class="brandcard"><img src="img/banner.webp" alt="Hindustan Jal" width="1000" height="320"></div>
     <div class="hero">
       <h2 data-t="tagline"></h2>
@@ -1207,7 +1211,7 @@ function orderLine(o){
 function renderOrders(){
   var box=$("ordList");box.textContent="";
   var a=loadOrders();
-  renderStaff();acctMine(ordOnline?a.filter(function(o){return o.oid&&ordOnline[o.oid]}):a);stmtMineDraw();   // the boxes count what the statement counts
+  renderStaff();acctMine(ordOnline?a.filter(function(o){return o.oid&&ordOnline[o.oid]}):a);stmtMineDraw();dueBanner();   // the boxes count what the statement counts
   if(stF.y)a=a.filter(function(o){return stMatch(o.dt||o.t)});
   if(!a.length){box.appendChild(mk("div","empty",stF.y?stFL()[5]:t("ord_empty")));return}
   a.forEach(function(o){
@@ -1392,6 +1396,7 @@ function ordOnlineSave(o,x){
 function ordStop(){
   [ordUnsub,staffUnsub].forEach(function(f){if(f){try{f()}catch(e){}}});
   ordUnsub=staffUnsub=null;ordOnline=null;ordFresh=false;ordOk={};ordCodeAsk={};isStaff=false;staffOrders=[];staffHere=null;staffTries={};staffTyped={};staffName="";
+  if($("dueBan"))$("dueBan").hidden=true;
   extraStop();renderStaff();ownOpenStop();stOwn=null;stMine=null;stWho="";stAll=false;stF={y:0,m:0,d:0};if($("owStmt")){$("owStmt").textContent="";$("myStmt").textContent="";$("stFilt").textContent="";$("stFilt").hidden=true}ordRole={s:0,o:0};ordNative(true);
 }
 function ordStart(){
@@ -1895,6 +1900,38 @@ function stmtMineDraw(){
   if(FL.length)box.appendChild(stShareBtn(FL,L,stLast(L,"name"),"",false));
 }
 function stmtMine(){stmtMineDraw()}
+// ----- pending-payment reminder on the 1st of the month -----
+// the phone notifies at 10:00 on the 1st (Orders.java, with the live amount); the page shows it from the 1st to the 7th
+var DUE_L={en:["💰 Payment reminder","₹{amt} is pending on your account.","See and pay","Close",
+  "₹{amt} is pending on your Hindustan Jal account. Tap to see your statement and pay.",
+  "💰 ₹{amt} pending from {n} customers","Tap to see who has to pay, and send them a reminder on WhatsApp."],
+ hi:["💰 भुगतान रिमाइंडर","आपके खाते में ₹{amt} बाकी है।","देखें और भुगतान करें","बंद करें",
+  "आपके Hindustan Jal खाते में ₹{amt} बाकी है। अपना विवरण देखने और भुगतान करने के लिए टैप करें।",
+  "💰 {n} ग्राहकों के ₹{amt} बाकी","किसे भुगतान करना है यह देखने और WhatsApp पर रिमाइंडर भेजने के लिए टैप करें।"],
+ kn:["💰 ಪಾವತಿ ಜ್ಞಾಪನೆ","ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ₹{amt} ಬಾಕಿ ಇದೆ.","ನೋಡಿ ಮತ್ತು ಪಾವತಿಸಿ","ಮುಚ್ಚಿ",
+  "ನಿಮ್ಮ Hindustan Jal ಖಾತೆಯಲ್ಲಿ ₹{amt} ಬಾಕಿ ಇದೆ. ನಿಮ್ಮ ವಿವರ ನೋಡಲು ಮತ್ತು ಪಾವತಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "💰 {n} ಗ್ರಾಹಕರಿಂದ ₹{amt} ಬಾಕಿ","ಯಾರು ಪಾವತಿಸಬೇಕು ಎಂದು ನೋಡಲು ಮತ್ತು WhatsApp ನಲ್ಲಿ ಜ್ಞಾಪನೆ ಕಳುಹಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ."],
+ te:["💰 చెల్లింపు రిమైండర్","మీ ఖాతాలో ₹{amt} బాకీ ఉంది.","చూసి చెల్లించండి","మూసివేయండి",
+  "మీ Hindustan Jal ఖాతాలో ₹{amt} బాకీ ఉంది. మీ వివరాలు చూసి చెల్లించడానికి నొక్కండి.",
+  "💰 {n} కస్టమర్ల నుండి ₹{amt} బాకీ","ఎవరు చెల్లించాలో చూసి WhatsApp లో రిమైండర్ పంపడానికి నొక్కండి."],
+ mr:["💰 पेमेंट रिमाइंडर","तुमच्या खात्यात ₹{amt} बाकी आहे.","पहा आणि पैसे भरा","बंद करा",
+  "तुमच्या Hindustan Jal खात्यात ₹{amt} बाकी आहे. तपशील पाहण्यासाठी आणि पैसे भरण्यासाठी टॅप करा.",
+  "💰 {n} ग्राहकांचे ₹{amt} बाकी","कोणाला पैसे भरायचे आहेत ते पाहण्यासाठी आणि WhatsApp वर रिमाइंडर पाठवण्यासाठी टॅप करा."]};
+function dueL(){return DUE_L[lang]||DUE_L.en}
+// the signed-in customer's pending amount from the live orders (0 for the owner, staff, or before the orders load)
+function dueMine(){return curUser&&!isOwner&&!isStaff&&ordOnline?stSum(stMineList()).due:0}
+function dueBanner(){
+  var b=$("dueBan");if(!b)return;
+  var due=dueMine(),m=String(monKey(Date.now()));
+  if(!due||new Date().getDate()>7||lsGet("ha_due_x")===m){b.hidden=true;b.textContent="";return}
+  var L=dueL(),w=mk("div","grow");b.textContent="";b.hidden=false;
+  w.appendChild(mk("b",null,L[0]));w.appendChild(mk("div",null,L[1].replace("₹{amt}",rs2(due))));
+  var g=mk("button","btn p sm",L[2]);g.type="button";
+  g.onclick=function(){go("orders");setTimeout(function(){var e=document.querySelector("#acctBox .pendbox");if(e)e.scrollIntoView({block:"center"})},200)};
+  w.appendChild(g);
+  var x=mk("button","dbx","×");x.type="button";x.setAttribute("aria-label",L[3]);x.onclick=function(){lsSet("ha_due_x",m);b.hidden=true};
+  b.appendChild(w);b.appendChild(x);
+}
 
 // ----- owner: deliver open orders himself and record the money -----
 var dlvPick={};
@@ -3368,13 +3405,16 @@ function ordNative(signedOut){   // signedOut: only the sign-out itself clears t
   var cfg={};
   if(curUser){
     var role=isOwner?"owner":isStaff?"staff":"cust",watch=[];
+    if(role==="cust"&&!ordFresh)return;   // wait for the list from the server: an offline copy must not turn the reminder off
     if(role==="cust")loadOrders().forEach(function(o){if(o.oid&&o.kind!=="sub"&&(o.st==="open"||o.st==="out"))watch.push(o.oid)});
     cfg={uid:curUser.uid,role:role,watch:watch.slice(0,20)};
     if(role==="cust"){cfg.seen={};cfg.watch.forEach(function(id){var x=(ordOnline||{})[id];if(x)cfg.seen[id]=(x.acBy?String(x.acName||""):"")+"|"+Math.round(+x.eta||0)})}
-    if(role!=="cust"||watch.length){cfg.rt=curUser.refreshToken||"";cfg.key=FIREBASE_CONFIG.apiKey;cfg.proj=FIREBASE_CONFIG.projectId}
+    var owe=role==="cust"&&dueMine()>0;if(role==="cust")cfg.due=owe?1:0;
+    if(role!=="cust"||watch.length||owe){cfg.rt=curUser.refreshToken||"";cfg.key=FIREBASE_CONFIG.apiKey;cfg.proj=FIREBASE_CONFIG.projectId}
     cfg.tx={};["n_o_new","n_o_new_n","n_o_wait","n_o_late","n_o_acc","n_o_eta","n_o_dlv"].forEach(function(k){cfg.tx[k]=t(k)});
+    var D=dueL();cfg.dtx={due_t:D[0],due_b:D[4],due_ot:D[5],due_ob:D[6]};
   }
-  var key=JSON.stringify([cfg.uid,cfg.role,cfg.watch,cfg.seen,!!cfg.rt,lang]);
+  var key=JSON.stringify([cfg.uid,cfg.role,cfg.watch,cfg.seen,!!cfg.rt,lang,cfg.due]);
   if(key===ordNativeKey)return;ordNativeKey=key;
   try{PaaniWater.setOrders(JSON.stringify(cfg))}catch(e){}
 }
