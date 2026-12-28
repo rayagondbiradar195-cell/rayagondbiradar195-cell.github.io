@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a4d8c">
 <title>Hindustan Jal</title>
 <meta name="description" content="Order Hindustan Jal drinking water online: log in with your Hindustan Jal account.">
@@ -335,6 +335,8 @@ details.wd summary{font-weight:700;color:var(--blue2);padding:8px 0;cursor:point
 .stw{overflow-x:auto;margin:6px 0 12px}.stt{width:100%;border-collapse:collapse;background:var(--card);font-size:11px}
 .stt th,.stt td{border:1px solid var(--line);padding:6px 2px;text-align:center}.stt th{background:#0f6fc5;color:#fff;font-size:10px}.stt tfoot td{font-weight:700;background:#fff8e1;color:#12263a}.stt small{display:block;color:var(--mute);font-size:9px}
 .stdue{font-size:22px;font-weight:700;margin:6px 0}.stred{color:#c0392b}
+.stf{display:flex;gap:8px;margin:10px 0 4px}.stf select{flex:1;min-width:0;padding:10px 6px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit}.stf select:disabled{opacity:.45}
+.stt tr.stnd td{color:var(--mute)}.stnote{font-size:11.5px;color:var(--mute);margin:-6px 0 12px}
 .stn{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;font:inherit;font-weight:700;cursor:pointer}
 #chatFab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;background:#1f9d55;color:#fff;font-weight:700;border-radius:24px;padding:11px 16px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #billBox{position:fixed;inset:0;z-index:45;background:rgba(10,30,50,.55);display:none;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -650,13 +652,14 @@ a.btn.full{display:flex}
       <p class="note" id="staffLoc"></p>
       <div id="staffList"></div>
     </div>
-    <div id="myStmt"></div>
     <div id="acctWrap">
       <h3 style="margin-top:4px" data-t="ac_title"></h3>
       <div id="acctBox"></div>
       <button type="button" class="btn o full" id="acRep" style="margin-bottom:6px">📊 <span data-t="rp_mine"></span></button>
     </div>
-    <div class="hhead"><h3 data-t="ord_title"></h3><select id="acMonth"></select></div>
+    <div id="stFilt" hidden></div>
+    <div id="myStmt"></div>
+    <div class="hhead"><h3 data-t="ord_title"></h3></div>
     <p class="sub" data-t="ord_note"></p>
     <div id="ordList"></div>
   </section>
@@ -1203,9 +1206,9 @@ function orderLine(o){
 function renderOrders(){
   var box=$("ordList");box.textContent="";
   var a=loadOrders();
-  renderStaff();acctMine(a);
-  if(acMon)a=a.filter(function(o){return monKey(o.dt||o.t)===acMon});
-  if(!a.length){box.appendChild(mk("div","empty",t("ord_empty")));return}
+  renderStaff();acctMine(a);stmtMineDraw();
+  if(stF.y)a=a.filter(function(o){return stMatch(o.dt||o.t)});
+  if(!a.length){box.appendChild(mk("div","empty",stF.y?stFL()[5]:t("ord_empty")));return}
   a.forEach(function(o){
     var d=mk("div","ord"+(o.kind==="sub"?" oplan":"")),h=mk("div","ordh"),st=o.st||(o.dt?"delivered":"open");
     h.appendChild(mk("b",null,o.type==="bulk"?t("ord_bulk"):o.kind==="sub"?"🗓️ "+t("s_plan"):t("ord_order")));
@@ -1387,7 +1390,7 @@ function ordOnlineSave(o,x){
 function ordStop(){
   [ordUnsub,staffUnsub].forEach(function(f){if(f){try{f()}catch(e){}}});
   ordUnsub=staffUnsub=null;ordOnline=null;ordCodeAsk={};isStaff=false;staffOrders=[];staffHere=null;staffTries={};staffTyped={};staffName="";
-  extraStop();renderStaff();ownOpenStop();stOwn=null;stMine=null;stWho="";stAll=false;if($("owStmt")){$("owStmt").textContent="";$("myStmt").textContent=""}ordRole={s:0,o:0};ordNative(true);
+  extraStop();renderStaff();ownOpenStop();stOwn=null;stMine=null;stWho="";stAll=false;stF={y:0,m:0,d:0};if($("owStmt")){$("owStmt").textContent="";$("myStmt").textContent="";$("stFilt").textContent="";$("stFilt").hidden=true}ordRole={s:0,o:0};ordNative(true);
 }
 function ordStart(){
   ordStop();
@@ -1676,7 +1679,6 @@ function acctMine(a){
   var L=acLocal(a);
   acTop(box,L,mySub,"mine",null);
   jarMineEl(box);   // 1.0-49
-  acMon=monFill($("acMonth"),L,acMon);
 }
 // since: the first time, so the owner's report can count new customers
 function custSave(nm,ph,ad){
@@ -1749,18 +1751,47 @@ var ST_L={en:["Customers","Full dashboard","Date","Qty","Empty jars back","Price
 var stOwn=null,stMine=null,stWho="",stAll=false;
 function stL(){return ST_L[lang]||ST_L.en}
 function stList(q){return q.docs.map(function(d){var x=d.data();x.id=d.id;x.t=+x.t||0;return x}).filter(function(o){return o.status!=="cancelled"}).sort(function(a,b){return a.t-b.t})}
-function stSum(L){var r={q:0,jb:0,total:0,paid:0,due:0};L.forEach(function(o){(o.items||[]).forEach(function(it){r.q+=+it.qty||0});
-  if(o.status==="delivered"){r.total+=+o.total||0;r.jb+=+o.jb||0;r.paid+=oGot(o);r.due+=oDue(o)}});r.total=r2(r.total);r.paid=r2(r.paid);r.due=r2(r.due);return r}
+// totals count delivered orders only, so the total row adds up the rows that are not grey
+function stSum(L){var r={q:0,jb:0,total:0,paid:0,due:0};L.forEach(function(o){if(o.status!=="delivered")return;
+  (o.items||[]).forEach(function(it){r.q+=+it.qty||0});r.total+=+o.total||0;r.jb+=+o.jb||0;r.paid+=oGot(o);r.due+=oDue(o)});r.total=r2(r.total);r.paid=r2(r.paid);r.due=r2(r.due);return r}
+// ----- day / month / year filter for the account statement (and the customer's order list) -----
+var ST_F={en:["Account statement","All years","All months","All days","Total","Nothing in this period","The total row counts delivered orders only. Grey rows are not delivered yet."],
+ hi:["खाते का विवरण","सभी साल","सभी महीने","सभी दिन","कुल","इस अवधि में कुछ नहीं","कुल में सिर्फ़ डिलीवर हुए ऑर्डर गिने गए हैं। धूसर पंक्तियाँ अभी डिलीवर नहीं हुईं।"],
+ kn:["ಖಾತೆ ವಿವರ","ಎಲ್ಲಾ ವರ್ಷ","ಎಲ್ಲಾ ತಿಂಗಳು","ಎಲ್ಲಾ ದಿನ","ಒಟ್ಟು","ಈ ಅವಧಿಯಲ್ಲಿ ಏನೂ ಇಲ್ಲ","ಒಟ್ಟಿನಲ್ಲಿ ತಲುಪಿದ ಆರ್ಡರ್‌ಗಳನ್ನು ಮಾತ್ರ ಎಣಿಸಲಾಗಿದೆ. ಬೂದು ಸಾಲುಗಳು ಇನ್ನೂ ತಲುಪಿಲ್ಲ."],
+ te:["ఖాతా వివరాలు","అన్ని సంవత్సరాలు","అన్ని నెలలు","అన్ని రోజులు","మొత్తం","ఈ కాలంలో ఏమీ లేదు","మొత్తంలో డెలివరీ అయిన ఆర్డర్లు మాత్రమే లెక్కించబడ్డాయి. బూడిద రంగు వరుసలు ఇంకా డెలివరీ కాలేదు."],
+ mr:["खात्याचा तपशील","सर्व वर्षे","सर्व महिने","सर्व दिवस","एकूण","या कालावधीत काही नाही","एकूणमध्ये फक्त पोहोचलेल्या ऑर्डर मोजल्या आहेत. राखाडी ओळी अजून पोहोचल्या नाहीत."]};
+var stF={y:0,m:0,d:0};
+function stFL(){return ST_F[lang]||ST_F.en}
+// the date a row belongs to: the delivery date once delivered (as in My orders), else the order date
+function stWhen(o){return o.status==="delivered"?(tsMs(o.dt)||o.t):o.t}
+function stMatch(ms){if(!stF.y)return true;var d=new Date(ms);return d.getFullYear()===stF.y&&(!stF.m||d.getMonth()+1===stF.m)&&(!stF.d||d.getDate()===stF.d)}
+function stDay(d){function p(n){return ("0"+n).slice(-2)}return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+String(d.getFullYear()).slice(-2)}
+function stMonName(m){try{return new Date(2026,m-1,1).toLocaleDateString(lang+"-IN-u-nu-latn",{month:"long"})}catch(e){return String(m)}}
+// three lists: year, then month (once a year is chosen), then day (once a month is chosen)
+function stFilterEl(L,onChange){
+  var F=stFL(),w=mk("div","stf"),ys={};
+  L.forEach(function(o){ys[new Date(stWhen(o)).getFullYear()]=1});if(stF.y)ys[stF.y]=1;
+  function sel(label,opts,val,off){var s=mk("select");s.setAttribute("aria-label",label);var o=mk("option",null,label);o.value="0";s.appendChild(o);
+    opts.forEach(function(x){var e=mk("option",null,x[1]);e.value=String(x[0]);s.appendChild(e)});s.value=String(val||0);s.disabled=!!off;w.appendChild(s);return s}
+  var nd=stF.m?new Date(stF.y,stF.m,0).getDate():31,mo=[],da=[];for(var i=1;i<=12;i++)mo.push([i,stMonName(i)]);for(var j=1;j<=nd;j++)da.push([j,String(j)]);
+  var y=sel(F[1],Object.keys(ys).map(Number).sort(function(a,b){return b-a}).map(function(v){return [v,String(v)]}),stF.y,false);
+  var m=sel(F[2],mo,stF.m,!stF.y),d=sel(F[3],da,stF.d,!stF.m);
+  function fix(){if(!stF.y){stF.m=0;stF.d=0}if(!stF.m)stF.d=0;if(stF.d&&stF.d>new Date(stF.y,stF.m,0).getDate())stF.d=0;onChange()}
+  y.onchange=function(){stF.y=+y.value||0;fix()};m.onchange=function(){stF.m=+m.value||0;fix()};d.onchange=function(){stF.d=+d.value||0;fix()};
+  return w;
+}
 function stTable(L){
-  var H=stL(),w=mk("div","stw"),tb=mk("table","stt"),hd=mk("thead"),tr=mk("tr");
+  var H=stL(),F=stFL();
+  if(!L.length)return mk("div","note",F[5]);
+  var w=mk("div"),sc=mk("div","stw"),tb=mk("table","stt"),hd=mk("thead"),tr=mk("tr");
   [2,3,4,5,6,7,8].forEach(function(i){tr.appendChild(mk("th",null,H[i]))});hd.appendChild(tr);tb.appendChild(hd);
   var body=mk("tbody");
   L.slice().reverse().forEach(function(o){
-    var items=(o.items||[]).length?o.items:[{qty:0,price:0}],done=o.status==="delivered",n=items.length;
+    var items=(o.items||[]).length?o.items:[{qty:0,price:0}],done=o.status==="delivered",n=items.length,d=new Date(stWhen(o));
     items.forEach(function(it,i){
-      var r=mk("tr"),d=new Date(o.t);
+      var r=mk("tr",done?null:"stnd");
       function cell(v,span){var c=mk("td",null,String(v));if(span)c.rowSpan=span;r.appendChild(c);return c}
-      if(!i)cell(d.getDate()+"/"+(d.getMonth()+1),n);
+      if(!i)cell(stDay(d),n);
       var q=cell(+it.qty||0);q.appendChild(mk("small",null,prodName(it)));
       if(!i)cell(done?+o.jb||0:"-",n);
       var has=typeof it.price==="number";cell(has?"₹"+it.price:"-");cell(has?r2(it.price*(+it.qty||0)):"-");
@@ -1770,8 +1801,8 @@ function stTable(L){
   });
   tb.appendChild(body);
   var S=stSum(L),ft=mk("tfoot"),f=mk("tr");
-  ["Σ",S.q,S.jb,"",S.total,S.paid,S.due].forEach(function(v){f.appendChild(mk("td",null,String(v)))});ft.appendChild(f);tb.appendChild(ft);
-  w.appendChild(tb);return w;
+  [F[4],S.q,S.jb,"",S.total,S.paid,S.due].forEach(function(v){f.appendChild(mk("td",null,String(v)))});ft.appendChild(f);tb.appendChild(ft);
+  sc.appendChild(tb);w.appendChild(sc);w.appendChild(mk("p","stnote",F[6]));return w;
 }
 function stDueLine(due){var H=stL();return mk("div","stdue"+(due?" stred":""),H[9]+": ₹"+due)}
 function stmtOwnerDraw(){
@@ -1782,29 +1813,37 @@ function stmtOwnerDraw(){
   var by={};stOwn.forEach(function(o){if(o.uid)(by[o.uid]||(by[o.uid]=[])).push(o)});
   if(stWho&&by[stWho]){
     var L=by[stWho],back=mk("button","btn o sm","‹ "+H[11]);back.type="button";back.onclick=function(){stWho="";stmtOwnerDraw()};box.appendChild(back);
-    box.appendChild(mk("h3",null,L[L.length-1].name||"-"));box.appendChild(stDueLine(stSum(L).due));box.appendChild(stTable(L));return;
+    box.appendChild(mk("h3",null,L[L.length-1].name||"-"));box.appendChild(stDueLine(stSum(L).due));
+    box.appendChild(stFilterEl(L,stmtOwnerDraw));box.appendChild(stTable(L.filter(function(o){return stMatch(stWhen(o))})));return;
   }
   box.appendChild(mk("h3",null,H[0]));
   var ids=Object.keys(by).sort(function(a,b){return String(by[a][by[a].length-1].name||"").localeCompare(String(by[b][by[b].length-1].name||""))});
   if(!ids.length)box.appendChild(mk("div","note",H[12]));
   ids.forEach(function(k){
     var L=by[k],due=stSum(L).due,b=mk("button","stn");b.type="button";b.appendChild(mk("span",null,L[L.length-1].name||"-"));
-    b.appendChild(mk("span",due?"stred":null,due?"₹"+due:"›"));b.onclick=function(){stWho=k;stmtOwnerDraw();window.scrollTo(0,0)};box.appendChild(b);
+    b.appendChild(mk("span",due?"stred":null,due?"₹"+due:"›"));b.onclick=function(){stWho=k;stF={y:0,m:0,d:0};stmtOwnerDraw();window.scrollTo(0,0)};box.appendChild(b);
   });
 }
 function stmtOwner(){
   if(!isOwner||!fdb)return;stWho="";stmtOwnerDraw();
   fdb.collection("orders").get().then(function(q){stOwn=stList(q);stmtOwnerDraw()},function(){if(!stOwn){stOwn=false;stmtOwnerDraw()}});
 }
+// the customer's statement is drawn from the same live order list as the boxes above it and My orders,
+// so a delivery shows in all three at once (before 1.0-62 it was read once and could fall behind)
+function stMineList(){
+  if(!ordOnline)return [];
+  return Object.keys(ordOnline).map(function(id){var x=ordOnline[id],o={};for(var k in x)o[k]=x[k];o.id=id;o.t=+o.t||0;return o})
+    .filter(function(o){return o.status!=="cancelled"}).sort(function(a,b){return a.t-b.t});
+}
 function stmtMineDraw(){
-  var box=$("myStmt"),H=stL();if(!box)return;box.textContent="";
-  if(isOwner||isStaff||!curUser||!stMine||stMine.uid!==curUser.uid||!stMine.L.length)return;
-  box.appendChild(mk("h3",null,H[10]));box.appendChild(stDueLine(stSum(stMine.L).due));box.appendChild(stTable(stMine.L));
+  var box=$("myStmt"),fb=$("stFilt");if(!box||!fb)return;box.textContent="";fb.textContent="";fb.hidden=true;
+  if(isOwner||isStaff||!curUser)return;
+  var L=stMineList();if(!L.length)return;
+  fb.appendChild(stFilterEl(L,renderOrders));fb.hidden=false;
+  box.appendChild(mk("h3",null,stFL()[0]));
+  box.appendChild(stTable(L.filter(function(o){return stMatch(stWhen(o))})));
 }
-function stmtMine(){
-  if(!fdb||!curUser)return;stmtMineDraw();var me=curUser.uid;
-  fdb.collection("orders").where("uid","==",me).get().then(function(q){if(curUser&&curUser.uid===me){stMine={uid:me,L:stList(q)};stmtMineDraw()}},function(){});
-}
+function stmtMine(){stmtMineDraw()}
 
 // ----- owner: deliver open orders himself and record the money -----
 var dlvPick={};
@@ -2396,7 +2435,6 @@ function planCfgSave(){
 }
 $("plGo").onclick=planSave;
 $("plBack").onclick=function(){planEd=false;planSt=null;planRender();window.scrollTo(0,0)};
-$("acMonth").onchange=function(){acMon=+this.value||0;renderOrders()};
 $("owMon").onchange=function(){dash.mon=+this.value||0;renderCust()};
 $("owBack").onclick=function(){dash.cust=null;renderDash();window.scrollTo(0,0)};
 $("owBoyBack").onclick=function(){dash.boy=null;renderDash();window.scrollTo(0,0)};
@@ -4957,7 +4995,7 @@ function openMap(p,at){
     var start=at||loc[p]||MAP_HOME;
     var zoom=at?(at.z||17):loc[p]?17:11;
     if(!map){
-      map=L.map("map",{zoomControl:true}).setView([start.lat,start.lng],zoom);
+      map=L.map("map",{zoomControl:false}).setView([start.lat,start.lng],zoom);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
     }else{map.setView([start.lat,start.lng],zoom)}
     setTimeout(function(){map.invalidateSize()},100);
