@@ -117,7 +117,7 @@ h3{margin:18px 0 10px;font-size:18px}
 .sub{color:var(--mute);margin:-4px 0 12px;font-size:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
 .ico{flex:none;width:54px;height:54px;border-radius:14px;background:#e6f4fb;display:grid;place-items:center;font-size:26px}
-.ico img{width:100%;height:100%;object-fit:contain}
+.ico{overflow:hidden}.ico img{width:54px;height:54px;object-fit:contain}
 .grow{flex:1;min-width:0}
 .grow b{display:block}
 .price{color:var(--blue2);font-weight:700;font-size:18px}
@@ -332,6 +332,11 @@ details.wd summary{font-weight:700;color:var(--blue2);padding:8px 0;cursor:point
 .owtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .owtop h3{margin:4px 0 10px}
 #nav.n7 button{font-size:9px}
+.stw{overflow-x:auto;margin:6px 0 12px}.stt{width:100%;border-collapse:collapse;background:var(--card);font-size:11px}
+.stt th,.stt td{border:1px solid var(--line);padding:6px 2px;text-align:center}.stt th{background:#0f6fc5;color:#fff;font-size:10px}.stt tfoot td{font-weight:700;background:#fff8e1;color:#12263a}.stt small{display:block;color:var(--mute);font-size:9px}
+.stdue{font-size:22px;font-weight:700;margin:6px 0}.stred{color:#c0392b}
+.stn{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;font:inherit;font-weight:700;cursor:pointer}
+#chatFab{position:fixed;right:14px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:8;background:#1f9d55;color:#fff;font-weight:700;border-radius:24px;padding:11px 16px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #billBox{position:fixed;inset:0;z-index:45;background:rgba(10,30,50,.55);display:none;align-items:flex-start;justify-content:center;padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #billBox.on{display:flex}
 #billBox .dlg{max-width:520px;margin:auto 0;padding:14px}
@@ -588,6 +593,7 @@ a.btn.full{display:flex}
       <div class="perk"><i>💰</i><span data-t="f3"></span></div>
     </div>
     <button type="button" class="plancta" data-go="plan"><i aria-hidden="true">🗓️</i><span><b data-t="pl_home_t"></b><small data-t="pl_home_s"></small></span><em data-t="pl_see"></em></button>
+    <button type="button" class="btn o full" id="dHome" data-go="dealers" style="margin-top:12px" hidden>🏪 Choose your water dealer</button>
     <h3 data-t="products"></h3>
     <p class="pban" data-t="p_ban"></p>
     <div id="homeList"></div>
@@ -629,6 +635,12 @@ a.btn.full{display:flex}
     <button class="btn g full" style="margin-top:16px" id="bSend"></button>
   </section>
 
+  <section class="view" id="v-dlv">
+    <h3 style="margin-top:4px" id="dlvTitle"></h3>
+    <p class="sub" id="dlvCount"></p>
+    <div id="dlvList"></div>
+  </section>
+
   <section class="view" id="v-orders">
     <div id="staffBox" hidden>
       <h3 style="margin-top:4px" data-t="s_title"></h3>
@@ -638,6 +650,7 @@ a.btn.full{display:flex}
       <p class="note" id="staffLoc"></p>
       <div id="staffList"></div>
     </div>
+    <div id="myStmt"></div>
     <div id="acctWrap">
       <h3 style="margin-top:4px" data-t="ac_title"></h3>
       <div id="acctBox"></div>
@@ -676,6 +689,9 @@ a.btn.full{display:flex}
   </section>
 
   <section class="view" id="v-owner">
+    <div id="owStmt"></div>
+    <button type="button" class="btn o full" id="owMore" style="margin:10px 0"></button>
+    <div id="owAll" hidden>
     <div id="owMain">
       <div class="owtop"><h3 data-t="ow_nav"></h3><span class="rr"><button type="button" class="btn o sm" id="owRep"><span aria-hidden="true">📊</span><span data-t="rp_btn"></span></button><button type="button" class="btn o sm" id="owRef"><span aria-hidden="true">⟳</span><span data-t="ow_refresh"></span></button></span></div>
       <div class="seg" id="owPer"></div>
@@ -695,6 +711,7 @@ a.btn.full{display:flex}
       <div class="pnl"><b data-t="lb_title"></b><div id="owBoard"></div></div>
       <div class="pnl"><b data-t="rv_title"></b><div id="owRev"></div></div>
       <div class="pnl"><b data-t="ow_find"></b><input id="owQ" autocomplete="off"><div id="owFound"></div></div>
+      <div class="pnl"><b>Dealer requests</b><div id="owDealers"></div></div>
       <div class="pnl"><b data-t="ow_prods"></b><div id="owPrices"></div></div>
       <div class="pnl"><b data-t="ow_plans"></b><div id="owPlans"></div></div>
     </div>
@@ -707,6 +724,7 @@ a.btn.full{display:flex}
       <div id="owCustBox" style="margin-top:10px"></div>
       <div class="hhead"><h3 data-t="ac_hist"></h3><select id="owMon"></select></div>
       <div id="owCustList"></div>
+    </div>
     </div>
   </section>
 
@@ -876,6 +894,28 @@ a.btn.full{display:flex}
     <p class="note" data-t="w_note"></p>
   </section>
 
+  <section class="view" id="v-dealers">
+    <h3 style="margin-top:4px">Choose your water dealer</h3>
+    <p class="sub">Each dealer sets their own prices and delivers the order. Pay the dealer directly.</p>
+    <div id="dList"></div>
+    <div id="dMineWrap" hidden><h3>My dealer orders</h3><div id="dMine"></div></div>
+  </section>
+
+  <section class="view" id="v-dshop">
+    <button type="button" class="btn o sm" data-go="dealers">‹ All dealers</button>
+    <div id="dsHead"></div>
+    <div id="dsProds" style="margin-top:12px"></div>
+    <div id="dsForm" hidden>
+      <div class="tot"><span>Total</span><span id="dsTotal"></span></div>
+      <label for="dsName">Name</label><input id="dsName" maxlength="80" autocomplete="name">
+      <label for="dsPhone">Phone</label><input id="dsPhone" type="tel" maxlength="20" autocomplete="tel">
+      <label for="dsAddr">Delivery address</label><textarea id="dsAddr" maxlength="300"></textarea>
+      <button type="button" class="btn o full" id="dsLoc">📍 Use my location</button><div class="locst" id="dsLocSt"></div>
+      <label for="dsNote">Note</label><input id="dsNote" maxlength="120">
+      <button type="button" class="btn g full" style="margin-top:14px" id="dsSend">Place order</button>
+    </div>
+  </section>
+
   <section class="view" id="v-cart">
     <h3 style="margin-top:4px" data-t="cart"></h3>
     <div id="cartList"></div>
@@ -892,11 +932,13 @@ a.btn.full{display:flex}
   </section>
 </main>
 
+<a id="chatFab" aria-label="Chat on WhatsApp">💬 <span id="chatTxt">Chat</span></a>
 <nav id="nav">
   <button data-go="home" class="on"><i>🏠</i><span data-t="home"></span></button>
   <button data-go="products"><i>📦</i><span data-t="products"></span></button>
   <button data-go="bulk"><i>🎉</i><span data-t="bulk"></span></button>
   <button data-go="water"><i>💧</i><span data-t="health"></span></button>
+  <button data-go="dlv" id="navDlv" hidden><i>🛵</i><span data-t="dl_nav"></span></button>
   <button data-go="orders"><i>👤</i><span data-t="ac_nav"></span></button>
   <button data-go="owner" id="navOwner" hidden><i>📊</i><span data-t="ow_nav"></span></button>
   <button data-go="perf" id="navPerf" hidden><i>📈</i><span data-t="pf_nav"></span></button>
@@ -1005,6 +1047,8 @@ var PHONE_INTL = "919518311845";   // the one number for calls and WhatsApp orde
 var PHONE_SHOW = "+91 95183 11845";
 // Paste your Firebase web config here to turn on customer login (see README):
 var FIREBASE_CONFIG = {apiKey:"AIzaSyC9TAXMhY5ZOHTYIwbJUTq7_-HqxFpOpw4",authDomain:"hindustan-amruth.firebaseapp.com",projectId:"hindustan-amruth",storageBucket:"hindustan-amruth.firebasestorage.app",messagingSenderId:"24558846599",appId:"1:24558846599:web:17be8910fe7e98553a6e22"};
+// Delivery code: switched off for now. Set to true to ask for the 4 digit code again (and restore the database rule).
+var DCODE=false;
 var OWN = [   // price:null shows "Call for price"; mrp shows a crossed-out price; inc: home delivery included
   {id:"p200", icon:"img/p200.webp", en:"200 ml bottles, box of 48", price:250, unit:"box", pkg:1},
   {id:"p250", icon:"img/p250.webp", en:"250 ml bottles, box of 48", price:290, unit:"box", pkg:1},
@@ -1013,7 +1057,7 @@ var OWN = [   // price:null shows "Call for price"; mrp shows a crossed-out pric
   {id:"p2",   icon:"img/p2.webp", en:"2 litre bottles, box of 9", price:270, unit:"box", pkg:1},
   {id:"j5",   icon:"img/j5.webp", en:"5 litre jar", price:null, unit:"jar", pkg:1},
   {id:"j10",  icon:"img/j10.webp", en:"10 litre jar", price:null, unit:"jar", pkg:1},
-  {id:"c20",  icon:"img/c20.webp", en:"20 litre jar", price:130, unit:"jar", pkg:1, inc:1}
+  {id:"c20",  icon:"img/c20.webp", en:"Bisleri 20 litre jar", price:130, unit:"jar", pkg:1, inc:1}
 ];
 // Water tankers. price:null shows "Call for price"; put a number (e.g. price:1500) to show a fixed price.
 var TANKERS = [
@@ -1035,11 +1079,11 @@ var UNIT_L = {
  mr:{bottle:"बाटली",box:"बॉक्स",jar:"जार",can:"जार",tanker:"टँकर"}
 };
 var NAME_L = {
- en:{p200:"200 ml × 48 bottles",p250:"250 ml × 48 bottles",p500:"500 ml × 24 bottles",p1:"1 litre × 12 bottles",p2:"2 litre × 9 bottles",j5:"5 litre jar",j10:"10 litre jar",c20:"20 litre jar",t5:"Water Tanker 5,000 Litre",t10:"Water Tanker 10,000 Litre"},
- hi:{p200:"200 मि.ली. × 48 बोतल",p250:"250 मि.ली. × 48 बोतल",p500:"500 मि.ली. × 24 बोतल",p1:"1 लीटर × 12 बोतल",p2:"2 लीटर × 9 बोतल",j5:"5 लीटर जार",j10:"10 लीटर जार",c20:"20 लीटर जार",t5:"पानी का टैंकर 5,000 लीटर",t10:"पानी का टैंकर 10,000 लीटर"},
- kn:{p200:"200 ಮಿ.ಲೀ × 48 ಬಾಟಲ್",p250:"250 ಮಿ.ಲೀ × 48 ಬಾಟಲ್",p500:"500 ಮಿ.ಲೀ × 24 ಬಾಟಲ್",p1:"1 ಲೀಟರ್ × 12 ಬಾಟಲ್",p2:"2 ಲೀಟರ್ × 9 ಬಾಟಲ್",j5:"5 ಲೀಟರ್ ಜಾರ್",j10:"10 ಲೀಟರ್ ಜಾರ್",c20:"20 ಲೀಟರ್ ಜಾರ್",t5:"ನೀರಿನ ಟ್ಯಾಂಕರ್ 5,000 ಲೀಟರ್",t10:"ನೀರಿನ ಟ್ಯಾಂಕರ್ 10,000 ಲೀಟರ್"},
- te:{p200:"200 మి.లీ × 48 బాటిళ్లు",p250:"250 మి.లీ × 48 బాటిళ్లు",p500:"500 మి.లీ × 24 బాటిళ్లు",p1:"1 లీటర్ × 12 బాటిళ్లు",p2:"2 లీటర్లు × 9 బాటిళ్లు",j5:"5 లీటర్ల జార్",j10:"10 లీటర్ల జార్",c20:"20 లీటర్ల జార్",t5:"వాటర్ ట్యాంకర్ 5,000 లీటర్లు",t10:"వాటర్ ట్యాంకర్ 10,000 లీటర్లు"},
- mr:{p200:"200 मि.ली. × 48 बाटल्या",p250:"250 मि.ली. × 48 बाटल्या",p500:"500 मि.ली. × 24 बाटल्या",p1:"1 लिटर × 12 बाटल्या",p2:"2 लिटर × 9 बाटल्या",j5:"5 लिटर जार",j10:"10 लिटर जार",c20:"20 लिटर जार",t5:"पाण्याचा टँकर 5,000 लिटर",t10:"पाण्याचा टँकर 10,000 लिटर"}
+ en:{p200:"200 ml × 48 bottles",p250:"250 ml × 48 bottles",p500:"500 ml × 24 bottles",p1:"1 litre × 12 bottles",p2:"2 litre × 9 bottles",j5:"5 litre jar",j10:"10 litre jar",c20:"Bisleri 20 litre jar",t5:"Water Tanker 5,000 Litre",t10:"Water Tanker 10,000 Litre"},
+ hi:{p200:"200 मि.ली. × 48 बोतल",p250:"250 मि.ली. × 48 बोतल",p500:"500 मि.ली. × 24 बोतल",p1:"1 लीटर × 12 बोतल",p2:"2 लीटर × 9 बोतल",j5:"5 लीटर जार",j10:"10 लीटर जार",c20:"बिसलेरी 20 लीटर जार",t5:"पानी का टैंकर 5,000 लीटर",t10:"पानी का टैंकर 10,000 लीटर"},
+ kn:{p200:"200 ಮಿ.ಲೀ × 48 ಬಾಟಲ್",p250:"250 ಮಿ.ಲೀ × 48 ಬಾಟಲ್",p500:"500 ಮಿ.ಲೀ × 24 ಬಾಟಲ್",p1:"1 ಲೀಟರ್ × 12 ಬಾಟಲ್",p2:"2 ಲೀಟರ್ × 9 ಬಾಟಲ್",j5:"5 ಲೀಟರ್ ಜಾರ್",j10:"10 ಲೀಟರ್ ಜಾರ್",c20:"ಬಿಸ್ಲೆರಿ 20 ಲೀಟರ್ ಜಾರ್",t5:"ನೀರಿನ ಟ್ಯಾಂಕರ್ 5,000 ಲೀಟರ್",t10:"ನೀರಿನ ಟ್ಯಾಂಕರ್ 10,000 ಲೀಟರ್"},
+ te:{p200:"200 మి.లీ × 48 బాటిళ్లు",p250:"250 మి.లీ × 48 బాటిళ్లు",p500:"500 మి.లీ × 24 బాటిళ్లు",p1:"1 లీటర్ × 12 బాటిళ్లు",p2:"2 లీటర్లు × 9 బాటిళ్లు",j5:"5 లీటర్ల జార్",j10:"10 లీటర్ల జార్",c20:"బిస్లెరి 20 లీటర్ల జార్",t5:"వాటర్ ట్యాంకర్ 5,000 లీటర్లు",t10:"వాటర్ ట్యాంకర్ 10,000 లీటర్లు"},
+ mr:{p200:"200 मि.ली. × 48 बाटल्या",p250:"250 मि.ली. × 48 बाटल्या",p500:"500 मि.ली. × 24 बाटल्या",p1:"1 लिटर × 12 बाटल्या",p2:"2 लिटर × 9 बाटल्या",j5:"5 लिटर जार",j10:"10 लिटर जार",c20:"बिस्लेरी 20 लिटर जार",t5:"पाण्याचा टँकर 5,000 लिटर",t10:"पाण्याचा टँकर 10,000 लिटर"}
 };
 
 // product prices, hidden products and their order, as the owner set them in the app (Dashboard > Products and prices; pricesApply in mod3.js)
@@ -1066,29 +1110,55 @@ function addItem(id,name,price){
 function prodCard(p){
   var d=document.createElement("div");d.className="card";
   var off=p.price!=null&&p.mrp>p.price;
-  var pr=p.price==null?'<a class="callp"></a>':'<span class="price">'+(off?'<s class="mrp">₹'+p.mrp+'</s> ':'')+'₹'+p.price+' <small></small></span>'+(off?'<span class="offtag"></span>':'')+(p.inc?'<span class="inc"></span>':'');
+  var pr=p.price==null?'<a class="callp"></a>':'<span class="price">'+(off?'<s class="mrp">₹'+p.mrp+'</s> ':'')+'₹'+p.price+' <small></small></span>'+(off?'<span class="offtag"></span>':'')+(p.unit!=="tanker"?'<span class="inc"></span>':'');
   d.innerHTML='<div class="ico">'+(/\.webp$|^data:image\//.test(p.icon)?'<img src="'+p.icon+'" alt="" width="54" height="54">':p.icon)+'</div><div class="grow"><b></b>'+(p.pkg?'<span class="pk"></span>':'')+pr+'</div><button class="add"></button>';
   d.querySelector("b").textContent=ownName(p);
   if(p.pkg)d.querySelector(".pk").textContent=t("pkg");
   if(p.price==null){var a=d.querySelector(".callp");a.textContent="📞 "+t("rate_wa");a.href="tel:+"+PHONE_INTL}
   else d.querySelector("small").textContent=t("per")+" "+UNIT_L[lang][p.unit];
   if(off)d.querySelector(".offtag").textContent=t("p_save").replace("{n}",p.mrp-p.price);
-  if(p.inc)d.querySelector(".inc").textContent=t("p_deliv");
+  if(p.unit!=="tanker")d.querySelector(".inc").textContent=t("p_deliv");
   var b=d.querySelector("button");b.textContent=t("add");
   b.onclick=function(){addItem(p.id,p.en,p.price)};
   return d;
 }
 
+// the two main jars are shown first; everything else opens under "Other products"
+var TOP_IDS=["xc6lhhkfmpw","c20"],showOther=false;
+var OTHER_L={en:["Other products","Order now"],hi:["अन्य सामान","अभी ऑर्डर करें"],kn:["ಇತರ ಉತ್ಪನ್ನಗಳು","ಈಗ ಆರ್ಡರ್ ಮಾಡಿ"],te:["ఇతర ఉత్పత్తులు","ఇప్పుడే ఆర్డర్ చేయండి"],mr:["इतर वस्तू","आता ऑर्डर करा"]};
+function topCard(p){
+  var d=prodCard(p),it=cart[p.id];
+  if(it&&it.qty>0){
+    var w=mk("div","qty"),m=mk("button",null,"−"),n=mk("span",null,String(it.qty)),a=mk("button",null,"+");m.type=a.type="button";
+    m.onclick=function(){it.qty--;if(it.qty<=0)delete cart[p.id];save();renderCart()};
+    a.onclick=function(){it.qty++;save();renderCart()};
+    w.appendChild(m);w.appendChild(n);w.appendChild(a);d.replaceChild(w,d.querySelector("button.add"));
+  }
+  return d;
+}
 function renderProducts(){
+  var L=OTHER_L[lang]||OTHER_L.en;
   ["homeList","prodList"].forEach(function(id){
     var box=$(id);box.textContent="";
-    OWN.forEach(function(p){if(!p.hide)box.appendChild(prodCard(p))});
+    var vis=OWN.filter(function(p){return !p.hide}),top=[],rest=[];
+    TOP_IDS.forEach(function(k){vis.forEach(function(p){if(p.id===k)top.push(p)})});
+    vis.forEach(function(p){if(TOP_IDS.indexOf(p.id)<0)rest.push(p)});
+    if(!top.length){rest.forEach(function(p){box.appendChild(prodCard(p))});return}
+    top.forEach(function(p){box.appendChild(topCard(p))});
+    if(Object.keys(cart).some(function(k){return cart[k].qty>0})){
+      var o=mk("button","btn p full","🛒 "+L[1]);o.type="button";o.style.marginBottom="10px";o.onclick=function(){go("cart")};box.appendChild(o);
+    }
+    if(!rest.length)return;
+    var t_=mk("button","btn o full",L[0]+(showOther?" ▴":" ▾"));t_.type="button";t_.style.marginBottom="10px";
+    t_.setAttribute("aria-expanded",showOther?"true":"false");t_.onclick=function(){showOther=!showOther;renderProducts()};box.appendChild(t_);
+    if(showOther)rest.forEach(function(p){box.appendChild(prodCard(p))});
   });
   var tb=$("tankList");tb.textContent="";
   TANKERS.forEach(function(p){if(!p.hide)tb.appendChild(prodCard(p))});
 }
 
 function renderCart(){
+  renderProducts();
   var ids=Object.keys(cart).filter(function(k){return cart[k].qty>0});
   var box=$("cartList");box.textContent="";
   var n=0,total=0,hasBrand=false;
@@ -1163,7 +1233,7 @@ function renderOrders(){
       var ot=mk("div","ot");ot.appendChild(mk("span",null,t("total")));ot.appendChild(mk("span",null,"₹"+(o.total||0)+(o.brand?" +":"")));d.appendChild(ot);
       if(o.addr)d.appendChild(mk("div","meta",o.addr));
     }
-    if(o.oid&&!o.dt&&st!=="cancelled"){
+    if(DCODE&&o.oid&&!o.dt&&st!=="cancelled"){
       var cbx=mk("div","ocode");cbx.appendChild(mk("span",null,t("o_code")));cbx.appendChild(mk("b",null,o.code||"····"));
       d.appendChild(cbx);d.appendChild(mk("div","meta",t("o_code_note")));
     }
@@ -1317,7 +1387,7 @@ function ordOnlineSave(o,x){
 function ordStop(){
   [ordUnsub,staffUnsub].forEach(function(f){if(f){try{f()}catch(e){}}});
   ordUnsub=staffUnsub=null;ordOnline=null;ordCodeAsk={};isStaff=false;staffOrders=[];staffHere=null;staffTries={};staffTyped={};staffName="";
-  extraStop();renderStaff();ownOpenStop();ordRole={s:0,o:0};ordNative(true);
+  extraStop();renderStaff();ownOpenStop();stOwn=null;stMine=null;stWho="";stAll=false;if($("owStmt")){$("owStmt").textContent="";$("myStmt").textContent=""}ordRole={s:0,o:0};ordNative(true);
 }
 function ordStart(){
   ordStop();
@@ -1385,7 +1455,7 @@ function fmtDist(m){return m<1000?Math.round(m)+" m":(m/1000).toFixed(1)+" km"}
 function staffFresh(){return !!staffHere&&Date.now()-staffHere.at<5*60e3}
 function staffDeliver(id,code,btn,p){
   code=String(code||"").replace(/\D/g,"");
-  if(code.length!==4){toast(t("s_need4"));return}
+  if(DCODE&&code.length!==4){toast(t("s_need4"));return}
   if((staffTries[id]||0)>=5){toast(t("s_locked"));return}
   if(!staffFresh()){toast(t("s_noloc"));renderStaff();return}
   btn.disabled=true;
@@ -1393,7 +1463,7 @@ function staffDeliver(id,code,btn,p){
   proofSave(id,p).then(function(ph){var up={status:"delivered",dt:firebase.firestore.FieldValue.serverTimestamp(),by:curUser.uid,
     otp:code,dLat:staffHere.lat,dLng:staffHere.lng,pay:p.pay,jb:jbN,hand:p.pay!=="cash"};if(ph)up.ph=true;return fdb.collection("orders").doc(id).update(up)}).then(function(){if(so.uid)jarAdd(so.uid,c20Of(so)-jbN);delete staffTyped[id];delete stPick[id];toast(t("s_ok"))},function(e){
     btn.disabled=false;
-    if(e&&e.code==="permission-denied"){staffTries[id]=(staffTries[id]||0)+1;toast(staffTries[id]>=5?t("s_locked"):t("s_bad"))}
+    if(DCODE&&e&&e.code==="permission-denied"){staffTries[id]=(staffTries[id]||0)+1;toast(staffTries[id]>=5?t("s_locked"):t("s_bad"))}
     else toast(t("s_err"));
   });
 }
@@ -1655,7 +1725,7 @@ function subListen(me){
 function ownerCheck(me){
   fdb.collection("owner").doc(me).get().then(function(s){
     if(!curUser||curUser.uid!==me)return;
-    isOwner=!!s.exists;ownNav();ordRole.o=1;ordNative();if(isOwner)ownOpenListen();if(isOwner&&ownWant){ownWant=false;go("owner")}
+    isOwner=!!s.exists;ownNav();if(window.Dealer)Dealer.owner(isOwner);ordRole.o=1;ordNative();if(isOwner)ownOpenListen();if(isOwner&&ownWant){ownWant=false;go("owner")}
     if(isOwner&&$("v-owner").classList.contains("on")){renderDash();dashLoad()}
   },function(){ordRole.o=1;ordNative()});
 }
@@ -1664,6 +1734,138 @@ function ownNav(){
   $("nav").classList.toggle("n7",!!isOwner);
   if(!isOwner&&$("v-owner").classList.contains("on"))go("home");
   staffNav();   // 1.0-49
+  $("chatFab").style.display=isOwner?"none":"";
+  $("navDlv").hidden=!isOwner;$("navDlv").style.display=isOwner?"":"none";
+  ["products","bulk","water","cart"].forEach(function(v){var x=document.querySelector('#nav button[data-go="'+v+'"]');if(x)x.style.display=isOwner?"none":""});
+  if(!isOwner&&$("v-dlv").classList.contains("on"))go("home");
+  dlvRender();
+}
+// ----- account table: date, quantity, empty jars returned, price, total, paid, pending -----
+var ST_L={en:["Customers","Full dashboard","Date","Qty","Empty jars back","Price","Total ₹","Paid ₹","Pending ₹","Pending","My account","Back","No orders yet","Not delivered","Could not load. Check internet."],
+ hi:["ग्राहक","पूरा डैशबोर्ड","तारीख़","संख्या","खाली जार वापस","दाम","कुल ₹","दिया ₹","बाकी ₹","बाकी","मेरा हिसाब","वापस","अभी कोई ऑर्डर नहीं","डिलीवर नहीं","लोड नहीं हुआ। इंटरनेट जाँचें।"],
+ kn:["ಗ್ರಾಹಕರು","ಪೂರ್ಣ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್","ದಿನಾಂಕ","ಸಂಖ್ಯೆ","ಖಾಲಿ ಜಾರ್ ವಾಪಸ್","ದರ","ಒಟ್ಟು ₹","ಪಾವತಿ ₹","ಬಾಕಿ ₹","ಬಾಕಿ","ನನ್ನ ಖಾತೆ","ಹಿಂದೆ","ಇನ್ನೂ ಆರ್ಡರ್ ಇಲ್ಲ","ತಲುಪಿಲ್ಲ","ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ."],
+ te:["కస్టమర్లు","పూర్తి డాష్‌బోర్డ్","తేదీ","సంఖ్య","ఖాళీ జార్లు వాపస్","ధర","మొత్తం ₹","చెల్లించింది ₹","బాకీ ₹","బాకీ","నా ఖాతా","వెనక్కి","ఇంకా ఆర్డర్లు లేవు","డెలివరీ కాలేదు","లోడ్ కాలేదు. ఇంటర్నెట్ చూడండి."],
+ mr:["ग्राहक","पूर्ण डॅशबोर्ड","तारीख","संख्या","रिकामे जार परत","दर","एकूण ₹","दिले ₹","बाकी ₹","बाकी","माझा हिशोब","मागे","अजून ऑर्डर नाही","पोहोचली नाही","लोड झाले नाही. इंटरनेट तपासा."]};
+var stOwn=null,stMine=null,stWho="",stAll=false;
+function stL(){return ST_L[lang]||ST_L.en}
+function stList(q){return q.docs.map(function(d){var x=d.data();x.id=d.id;x.t=+x.t||0;return x}).filter(function(o){return o.status!=="cancelled"}).sort(function(a,b){return a.t-b.t})}
+function stSum(L){var r={q:0,jb:0,total:0,paid:0,due:0};L.forEach(function(o){(o.items||[]).forEach(function(it){r.q+=+it.qty||0});
+  if(o.status==="delivered"){r.total+=+o.total||0;r.jb+=+o.jb||0;r.paid+=oGot(o);r.due+=oDue(o)}});r.total=r2(r.total);r.paid=r2(r.paid);r.due=r2(r.due);return r}
+function stTable(L){
+  var H=stL(),w=mk("div","stw"),tb=mk("table","stt"),hd=mk("thead"),tr=mk("tr");
+  [2,3,4,5,6,7,8].forEach(function(i){tr.appendChild(mk("th",null,H[i]))});hd.appendChild(tr);tb.appendChild(hd);
+  var body=mk("tbody");
+  L.slice().reverse().forEach(function(o){
+    var items=(o.items||[]).length?o.items:[{qty:0,price:0}],done=o.status==="delivered",n=items.length;
+    items.forEach(function(it,i){
+      var r=mk("tr"),d=new Date(o.t);
+      function cell(v,span){var c=mk("td",null,String(v));if(span)c.rowSpan=span;r.appendChild(c);return c}
+      if(!i)cell(d.getDate()+"/"+(d.getMonth()+1),n);
+      var q=cell(+it.qty||0);q.appendChild(mk("small",null,prodName(it)));
+      if(!i)cell(done?+o.jb||0:"-",n);
+      var has=typeof it.price==="number";cell(has?"₹"+it.price:"-");cell(has?r2(it.price*(+it.qty||0)):"-");
+      if(!i){cell(done?oGot(o):"-",n);var c=cell(done?oDue(o):H[13],n);if(done&&oDue(o))c.className="stred"}
+      body.appendChild(r);
+    });
+  });
+  tb.appendChild(body);
+  var S=stSum(L),ft=mk("tfoot"),f=mk("tr");
+  ["Σ",S.q,S.jb,"",S.total,S.paid,S.due].forEach(function(v){f.appendChild(mk("td",null,String(v)))});ft.appendChild(f);tb.appendChild(ft);
+  w.appendChild(tb);return w;
+}
+function stDueLine(due){var H=stL();return mk("div","stdue"+(due?" stred":""),H[9]+": ₹"+due)}
+function stmtOwnerDraw(){
+  var box=$("owStmt"),H=stL();if(!box)return;box.textContent="";
+  $("owMore").textContent=H[1]+(stAll?" ▴":" ▾");$("owAll").hidden=!stAll;
+  $("owMore").onclick=function(){stAll=!stAll;stmtOwnerDraw()};
+  if(!stOwn){box.appendChild(mk("div","note",stOwn===false?H[14]:t("ow_loading")));return}
+  var by={};stOwn.forEach(function(o){if(o.uid)(by[o.uid]||(by[o.uid]=[])).push(o)});
+  if(stWho&&by[stWho]){
+    var L=by[stWho],back=mk("button","btn o sm","‹ "+H[11]);back.type="button";back.onclick=function(){stWho="";stmtOwnerDraw()};box.appendChild(back);
+    box.appendChild(mk("h3",null,L[L.length-1].name||"-"));box.appendChild(stDueLine(stSum(L).due));box.appendChild(stTable(L));return;
+  }
+  box.appendChild(mk("h3",null,H[0]));
+  var ids=Object.keys(by).sort(function(a,b){return String(by[a][by[a].length-1].name||"").localeCompare(String(by[b][by[b].length-1].name||""))});
+  if(!ids.length)box.appendChild(mk("div","note",H[12]));
+  ids.forEach(function(k){
+    var L=by[k],due=stSum(L).due,b=mk("button","stn");b.type="button";b.appendChild(mk("span",null,L[L.length-1].name||"-"));
+    b.appendChild(mk("span",due?"stred":null,due?"₹"+due:"›"));b.onclick=function(){stWho=k;stmtOwnerDraw();window.scrollTo(0,0)};box.appendChild(b);
+  });
+}
+function stmtOwner(){
+  if(!isOwner||!fdb)return;stWho="";stmtOwnerDraw();
+  fdb.collection("orders").get().then(function(q){stOwn=stList(q);stmtOwnerDraw()},function(){if(!stOwn){stOwn=false;stmtOwnerDraw()}});
+}
+function stmtMineDraw(){
+  var box=$("myStmt"),H=stL();if(!box)return;box.textContent="";
+  if(isOwner||isStaff||!curUser||!stMine||stMine.uid!==curUser.uid||!stMine.L.length)return;
+  box.appendChild(mk("h3",null,H[10]));box.appendChild(stDueLine(stSum(stMine.L).due));box.appendChild(stTable(stMine.L));
+}
+function stmtMine(){
+  if(!fdb||!curUser)return;stmtMineDraw();var me=curUser.uid;
+  fdb.collection("orders").where("uid","==",me).get().then(function(q){if(curUser&&curUser.uid===me){stMine={uid:me,L:stList(q)};stmtMineDraw()}},function(){});
+}
+
+// ----- owner: deliver open orders himself and record the money -----
+var dlvPick={};
+var DL_L={en:["Delivery boy","{n} orders to deliver","No orders to deliver","Amount collected (₹)","Amount is more than the total","Enter the amount collected"],
+ hi:["डिलीवरी बॉय","{n} ऑर्डर पहुँचाने हैं","पहुँचाने के लिए कोई ऑर्डर नहीं","मिली हुई रकम (₹)","रकम कुल से ज़्यादा है","मिली हुई रकम डालें"],
+ kn:["ಡೆಲಿವರಿ ಬಾಯ್","{n} ಆರ್ಡರ್ ತಲುಪಿಸಬೇಕು","ತಲುಪಿಸಲು ಆರ್ಡರ್ ಇಲ್ಲ","ಪಡೆದ ಹಣ (₹)","ಹಣ ಒಟ್ಟು ಮೊತ್ತಕ್ಕಿಂತ ಹೆಚ್ಚಿದೆ","ಪಡೆದ ಹಣ ನಮೂದಿಸಿ"],
+ te:["డెలివరీ బాయ్","{n} ఆర్డర్లు డెలివరీ చేయాలి","డెలివరీ చేయాల్సిన ఆర్డర్లు లేవు","తీసుకున్న మొత్తం (₹)","మొత్తం బిల్లు కంటే ఎక్కువ","తీసుకున్న మొత్తం నమోదు చేయండి"],
+ mr:["डिलिव्हरी बॉय","{n} ऑर्डर पोहोचवायच्या आहेत","पोहोचवायची ऑर्डर नाही","मिळालेली रक्कम (₹)","रक्कम एकूणपेक्षा जास्त आहे","मिळालेली रक्कम टाका"]};
+function dlvCard(o){
+  var L=DL_L[lang]||DL_L.en,total=+o.total||0,d=mk("div","ord");
+  var p=dlvPick[o.id]||(dlvPick[o.id]={pay:"",amt:total?String(total):"",jb:"0"});
+  d.appendChild(mk("b",null,"👤 "+(o.name||"-")));
+  d.appendChild(mk("div","meta","🕒 "+(+o.t?fmt(+o.t):"-")));
+  d.appendChild(mk("div","meta","📍 "+(o.addr||"-")));
+  d.appendChild(mk("div",null,itemsTxt(o)));
+  if(o.note)d.appendChild(mk("div","meta","📝 "+o.note));
+  var ot=mk("div","ot");ot.appendChild(mk("span",null,t("total")));ot.appendChild(mk("span",null,"₹"+total+(o.brand?" +":"")));d.appendChild(ot);
+  sdActs(d,o,locOf(o));
+  d.appendChild(mk("label",null,t("s_pay")));
+  var pg=mk("div","plgrid three"),al=mk("label",null,L[3]),ai=mk("input");
+  ai.type="number";ai.min="0";ai.inputMode="decimal";ai.value=p.amt;ai.oninput=function(){p.amt=ai.value};
+  al.hidden=ai.hidden=p.pay==="pending";
+  [["cash","💵 ","s_cash"],["upi","📱 ","s_upi"],["pending","⏳ ","s_pend"]].forEach(function(x){
+    var b=mk("button","tog"+(p.pay===x[0]?" on":""),x[1]+t(x[2]));b.type="button";
+    b.onclick=function(){p.pay=x[0];Array.prototype.forEach.call(pg.children,function(c){c.classList.remove("on")});b.classList.add("on");al.hidden=ai.hidden=x[0]==="pending"};
+    pg.appendChild(b);
+  });
+  d.appendChild(pg);d.appendChild(al);d.appendChild(ai);
+  if(c20Of(o)){
+    var jl=mk("label",null,t("s_jb")),ji=mk("input");ji.type="number";ji.min="0";ji.max="99";ji.inputMode="numeric";ji.value=p.jb;ji.oninput=function(){p.jb=ji.value};
+    d.appendChild(jl);d.appendChild(ji);
+  }
+  var go_=mk("button","btn p full","✓ "+t("s_mark"));go_.type="button";go_.style.marginTop="10px";
+  go_.onclick=function(){
+    if(!p.pay){toast(t("s_need_pay"));return}
+    var a=r2(+p.amt||0);
+    if(p.pay!=="pending"&&total){
+      if(!(a>0)){toast(L[5]);return}
+      if(a>total&&!o.brand){toast(L[4]);return}
+    }
+    tap2(go_,"own"+o.id,function(){dlvSave(o,p,a,total,go_)});
+  };
+  d.appendChild(go_);
+  return d;
+}
+function dlvSave(o,p,a,total,b){
+  var jb=Math.max(0,Math.min(99,parseInt(p.jb,10)||0));
+  var up={status:"delivered",dt:fsNow(),by:curUser.uid,otp:"",pay:p.pay,jb:jb,hand:true};
+  if(p.pay!=="pending"&&total&&a<total){up.pay="part";up.paid=a;up.pays=[{a:a,m:p.pay,t:Date.now()}]}
+  b.disabled=true;
+  fdb.collection("orders").doc(o.id).update(up).then(function(){
+    if(o.uid&&c20Of(o))jarAdd(o.uid,c20Of(o)-jb);delete dlvPick[o.id];toast(t("s_ok"));
+  },function(){b.disabled=false;toast(t("s_err"))});
+}
+function dlvRender(){
+  var box=$("dlvList");if(!box)return;var L=DL_L[lang]||DL_L.en;
+  $("dlvTitle").textContent=L[0];box.textContent="";
+  if(!isOwner||!ownOpen){$("dlvCount").textContent=isOwner?t("ow_loading"):"";return}
+  var list=ownOpen.slice().sort(function(a,b){return (+a.t||0)-(+b.t||0)});
+  $("dlvCount").textContent=list.length?L[1].replace("{n}",list.length):L[2];
+  list.forEach(function(o){box.appendChild(dlvCard(o))});
 }
 function extraStop(){
   [cfgUnsub,subUnsub,stSubUnsub,stDayUnsub].forEach(function(f){if(f){try{f()}catch(e){}}});
@@ -1710,7 +1912,7 @@ function stForm(d,key,sub,done){
   var cl=t(sub?"pl_code":"s_code"),inp=mk("input");
   inp.inputMode="numeric";inp.maxLength=4;inp.autocomplete="off";inp.value=staffTyped[key]||"";
   inp.setAttribute("aria-label",cl);inp.oninput=function(){staffTyped[key]=inp.value};
-  d.appendChild(mk("label",null,cl));d.appendChild(inp);
+  if(DCODE){d.appendChild(mk("label",null,cl));d.appendChild(inp)}
   d.appendChild(mk("label",null,t("s_pay")));
   var pg=mk("div","plgrid three");
   [["cash","💵 ","s_cash"],["upi","📱 ","s_upi"],["pending","⏳ ","s_pend"]].forEach(function(x){
@@ -1732,7 +1934,8 @@ function stForm(d,key,sub,done){
   d.appendChild(jg);d.appendChild(n3);
   proofBox(d,p);   // 1.0-49
   var go2=mk("button","btn big","✓ "+t("s_mark"));go2.type="button";go2.style.marginTop="12px";
-  go2.onclick=function(){if(!p.pay){toast(t("s_need_pay"));return}if(p.pay==="upi"&&!p.upiOk){toast(t("uq_need"));return}done(inp.value,go2,p)};
+  go2.onclick=function(){if(!p.pay){toast(t("s_need_pay"));return}if(p.pay==="upi"&&!p.upiOk){toast(t("uq_need"));return}
+    if(DCODE)done(inp.value,go2,p);else tap2(go2,"dlv"+key,function(){done("",go2,p)})};
   inp.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go2.click()}};
   d.appendChild(go2);
 }
@@ -1759,7 +1962,7 @@ function stSubCard(s){
 function staffSubDeliver(s,code,btn,p){
   var key="s_"+s.uid;
   code=String(code||"").replace(/\D/g,"");
-  if(code.length!==4){toast(t("s_need4"));return}
+  if(DCODE&&code.length!==4){toast(t("s_need4"));return}
   if((staffTries[key]||0)>=5){toast(t("s_locked"));return}
   if(!staffFresh()){toast(t("s_noloc"));renderStaff();return}
   var day=ymd(new Date()),pr=(planOf(s.plan)||{}).price,price=priceOk(pr)?+pr:null,jb=p.jb===3?p.n3:p.jb;
@@ -1771,7 +1974,7 @@ function staffSubDeliver(s,code,btn,p){
     jarAdd(s.uid,p.qty-jb);delete staffTyped[key];delete stPick[key];stSubDone[s.uid]=1;toast(t("s_ok"));renderStaff();
   },function(e){
     btn.disabled=false;
-    if(e&&e.code==="permission-denied"){staffTries[key]=(staffTries[key]||0)+1;toast(staffTries[key]>=5?t("s_locked"):t("s_bad"))}
+    if(DCODE&&e&&e.code==="permission-denied"){staffTries[key]=(staffTries[key]||0)+1;toast(staffTries[key]>=5?t("s_locked"):t("s_bad"))}
     else toast(t("s_err"));
   });
 }
@@ -1870,7 +2073,7 @@ function planMine(box){
   h.appendChild(hl);h.appendChild(mk("span","pill "+(s.status==="paused"?"amb":"grn"),t(s.status==="paused"?"pl_paused":"pl_active")));c.appendChild(h);
   c.appendChild(mk("div","meta","📅 "+wkSort(s.days||[]).map(wdName).join(", ")+" · "+t(s.slot==="e"?"pl_e":"pl_m")));
   if(s.addr)c.appendChild(mk("div","meta","📍 "+s.addr));
-  if(mySubCode){var cb=mk("div","ocode");cb.appendChild(mk("span",null,t("pl_code")));cb.appendChild(mk("b",null,mySubCode));c.appendChild(cb);c.appendChild(mk("div","note",t("pl_code_note")))}
+  if(DCODE&&mySubCode){var cb=mk("div","ocode");cb.appendChild(mk("span",null,t("pl_code")));cb.appendChild(mk("b",null,mySubCode));c.appendChild(cb);c.appendChild(mk("div","note",t("pl_code_note")))}
   var nx=planNext(s,1)[0];
   if(s.status==="active"&&nx)c.appendChild(mk("div","dlvd","🚚 "+tf("pl_next",{d:dLabel(nx)})));
   c.appendChild(rowEl(t("pl_this")+" · "+t("pl_dlvd"),tf("pl_xy",{x:st.mx,y:st.my})));
@@ -3092,7 +3295,7 @@ function ownOpenListen(){
   if(ownOpenUnsub||!fdb||!isOwner)return;
   ownOpenUnsub=fdb.collection("orders").where("status","in",["open","out"]).onSnapshot(function(q){
     ownOpen=q.docs.map(function(d){var x=d.data();x.id=d.id;return x}).filter(function(o){return o.kind!=="sub"});
-    ownNowRender();
+    ownNowRender();dlvRender();
     ordAlertCheck(ownOpen.filter(function(o){return !o.acBy}).map(function(o){return {id:o.id,o:o}}));
   },function(){ownOpenUnsub=null});
 }
@@ -4902,6 +5105,7 @@ function onUser(u){
   if(u&&!authRole())lsSet("ha_role","customer");   // already logged in from an older version
   if(u&&!lsGet("ha_start"))lsSet("ha_start","1");
   curUser=u;clearArm=false;famAuthKnown=true;
+  if(window.Dealer)Dealer.user(u);
   bookLoad();renderDto("b");renderDto("c");renderDto("s");if(u)bookPull();
   if(u)famInit();else{famStop();ordStop();famNative()}
   renderOrders();renderWater();renderHealth();renderAlert();alApply();
@@ -5419,11 +5623,11 @@ var TP = {en:{p_save:"Save ₹{n}"},hi:{p_save:"₹{n} की बचत"},kn:{p_
 ["en","hi","kn","te","mr"].forEach(function(l){var s=TP[l];for(var k in s)T[l][k]=s[k]});
 // Hindustan Jal price list
 var TJ = {
-en:{pkg:"Packaged drinking water",p_ban:"All types of mineral & packaged drinking water available — price as per brand",p_vary:"Prices may vary by brand. Please confirm with the supplier before ordering.",p_deliv:"Home delivery included",re_gone:"Some items are no longer sold, so they were left out."},
-hi:{pkg:"पैकेज्ड पेयजल",p_ban:"सभी प्रकार का मिनरल और पैकेज्ड पेयजल उपलब्ध — दाम ब्रांड के अनुसार",p_vary:"दाम ब्रांड के अनुसार बदल सकते हैं। ऑर्डर से पहले सप्लायर से पुष्टि करें।",p_deliv:"होम डिलीवरी शामिल",re_gone:"कुछ चीज़ें अब नहीं बिकतीं, इसलिए छोड़ दी गईं।"},
-kn:{pkg:"ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು",p_ban:"ಎಲ್ಲಾ ರೀತಿಯ ಮಿನರಲ್ ಮತ್ತು ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು ಲಭ್ಯ — ಬೆಲೆ ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ",p_vary:"ಬೆಲೆ ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ ಬದಲಾಗಬಹುದು. ಆರ್ಡರ್ ಮಾಡುವ ಮೊದಲು ಪೂರೈಕೆದಾರರೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",p_deliv:"ಮನೆ ಡೆಲಿವರಿ ಸೇರಿದೆ",re_gone:"ಕೆಲವು ವಸ್ತುಗಳು ಈಗ ಮಾರಾಟದಲ್ಲಿಲ್ಲ, ಹಾಗಾಗಿ ಬಿಡಲಾಗಿದೆ."},
-te:{pkg:"ప్యాకేజ్డ్ తాగునీరు",p_ban:"అన్ని రకాల మినరల్ & ప్యాకేజ్డ్ తాగునీరు లభ్యం — ధర బ్రాండ్‌ను బట్టి",p_vary:"ధరలు బ్రాండ్‌ను బట్టి మారవచ్చు. ఆర్డర్ చేసే ముందు సరఫరాదారుతో నిర్ధారించుకోండి.",p_deliv:"హోమ్ డెలివరీ కలిపి",re_gone:"కొన్ని వస్తువులు ఇప్పుడు అమ్మడం లేదు, అందుకే వదిలేశాం."},
-mr:{pkg:"पॅकेज्ड पिण्याचे पाणी",p_ban:"सर्व प्रकारचे मिनरल आणि पॅकेज्ड पिण्याचे पाणी उपलब्ध — दर ब्रँडनुसार",p_vary:"दर ब्रँडनुसार बदलू शकतात. ऑर्डर करण्यापूर्वी पुरवठादाराकडून खात्री करा.",p_deliv:"घरपोच डिलिव्हरी समाविष्ट",re_gone:"काही वस्तू आता विकल्या जात नाहीत, म्हणून त्या वगळल्या."}
+en:{pkg:"Packaged drinking water",p_ban:"All types of mineral & packaged drinking water available — price as per brand",p_vary:"Prices may vary by brand. Please confirm with the supplier before ordering.",p_deliv:"Free home delivery",re_gone:"Some items are no longer sold, so they were left out."},
+hi:{pkg:"पैकेज्ड पेयजल",p_ban:"सभी प्रकार का मिनरल और पैकेज्ड पेयजल उपलब्ध — दाम ब्रांड के अनुसार",p_vary:"दाम ब्रांड के अनुसार बदल सकते हैं। ऑर्डर से पहले सप्लायर से पुष्टि करें।",p_deliv:"मुफ़्त होम डिलीवरी",re_gone:"कुछ चीज़ें अब नहीं बिकतीं, इसलिए छोड़ दी गईं।"},
+kn:{pkg:"ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು",p_ban:"ಎಲ್ಲಾ ರೀತಿಯ ಮಿನರಲ್ ಮತ್ತು ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು ಲಭ್ಯ — ಬೆಲೆ ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ",p_vary:"ಬೆಲೆ ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ ಬದಲಾಗಬಹುದು. ಆರ್ಡರ್ ಮಾಡುವ ಮೊದಲು ಪೂರೈಕೆದಾರರೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",p_deliv:"ಉಚಿತ ಮನೆ ಡೆಲಿವರಿ",re_gone:"ಕೆಲವು ವಸ್ತುಗಳು ಈಗ ಮಾರಾಟದಲ್ಲಿಲ್ಲ, ಹಾಗಾಗಿ ಬಿಡಲಾಗಿದೆ."},
+te:{pkg:"ప్యాకేజ్డ్ తాగునీరు",p_ban:"అన్ని రకాల మినరల్ & ప్యాకేజ్డ్ తాగునీరు లభ్యం — ధర బ్రాండ్‌ను బట్టి",p_vary:"ధరలు బ్రాండ్‌ను బట్టి మారవచ్చు. ఆర్డర్ చేసే ముందు సరఫరాదారుతో నిర్ధారించుకోండి.",p_deliv:"ఉచిత హోమ్ డెలివరీ",re_gone:"కొన్ని వస్తువులు ఇప్పుడు అమ్మడం లేదు, అందుకే వదిలేశాం."},
+mr:{pkg:"पॅकेज्ड पिण्याचे पाणी",p_ban:"सर्व प्रकारचे मिनरल आणि पॅकेज्ड पिण्याचे पाणी उपलब्ध — दर ब्रँडनुसार",p_vary:"दर ब्रँडनुसार बदलू शकतात. ऑर्डर करण्यापूर्वी पुरवठादाराकडून खात्री करा.",p_deliv:"मोफत घरपोच डिलिव्हरी",re_gone:"काही वस्तू आता विकल्या जात नाहीत, म्हणून त्या वगळल्या."}
 };
 ["en","hi","kn","te","mr"].forEach(function(l){var s=TJ[l];for(var k in s)T[l][k]=s[k]});
 // reminder sound and voice (the v_ lines are said aloud; n_ are notification titles)
@@ -5489,6 +5693,14 @@ var TS = {"en":{"pl_home_t":"Monthly water plan","pl_home_s":"20 L jars on the d
 "te":{"pl_home_t":"నెలవారీ నీటి ప్లాన్","pl_home_s":"మీరు ఎంచుకున్న రోజుల్లో 20 లీ జార్. నెలాఖరులో ప్రతి జార్‌కు చెల్లింపు.","pl_see":"ప్లాన్‌లు చూడండి","pl_title":"నెలవారీ నీటి ప్లాన్","pl_sub":"మీరు ఎంచుకున్న రోజుల్లో 20 లీటర్ జార్ డెలివరీ. డెలివరీ అయిన జార్‌లకు మాత్రమే చెల్లింపు, నెలాఖరులో, నగదు లేదా UPI ద్వారా.","pl_jars":"{n} జార్లు / నెల","pl_pj":"ఒక్కో జార్ ₹{p}","pl_pm":"నెలకు సుమారు ₹{m}","pl_soon":"ధర త్వరలో","pl_pop":"ప్రముఖం","pl_dep":"తిరిగి వచ్చే జార్ డిపాజిట్ ₹{d}","pl_days":"డెలివరీ రోజులు","pl_slot":"డెలివరీ సమయం","pl_m":"ఉదయం","pl_e":"సాయంత్రం","pl_go":"సబ్‌స్క్రైబ్ చేయండి","pl_save":"మార్పులు సేవ్ చేయండి","pl_back":"వెనక్కి","pl_need_plan":"ఒక ప్లాన్ ఎంచుకోండి","pl_need_day":"కనీసం ఒక డెలివరీ రోజు ఎంచుకోండి","pl_no_price":"ఈ ప్లాన్ ధర ఇంకా నిర్ణయించలేదు. దయచేసి మాకు కాల్ చేయండి.","pl_started":"మీ నెలవారీ ప్లాన్ మొదలైంది","pl_saved":"ప్లాన్ సేవ్ అయింది","pl_err":"సేవ్ కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.","pl_mine":"మీ ప్లాన్","pl_active":"యాక్టివ్","pl_paused":"ఆపబడింది","pl_code":"ప్లాన్ డెలివరీ కోడ్","pl_code_note":"జార్ వచ్చినప్పుడు ఈ కోడ్‌ను డెలివరీ బాయ్‌కి చెప్పండి.","pl_next":"తదుపరి డెలివరీ: {d}","pl_this":"ఈ నెల","pl_dlvd":"డెలివరీ అయినవి","pl_xy":"{y} లో {x} జార్లు","pl_due":"చెల్లించాల్సిన మొత్తం","pl_pay_rule":"డెలివరీ అయిన ప్రతి జార్‌కు · నెలాఖరులో చెల్లింపు","pl_pause":"ఆపండి","pl_resume":"మళ్లీ ప్రారంభించండి","pl_skip":"ఒక రోజు వదిలేయండి","pl_skip_t":"వదిలేయాల్సిన రోజుపై ట్యాప్ చేయండి. వదిలేసిన జార్‌లకు ఛార్జ్ లేదు.","pl_skipped":"వదిలేశారు","pl_change":"ప్లాన్ మార్చండి","pl_cancel":"ప్లాన్ రద్దు చేయండి","pl_again":"నిర్ధారించడానికి మళ్లీ ట్యాప్ చేయండి","pl_cancelled":"ప్లాన్ రద్దయింది","s_subs":"ఈరోజు నెలవారీ ప్లాన్ డెలివరీలు","s_plan":"నెలవారీ ప్లాన్","s_qty":"డెలివరీ చేసిన జార్లు","s_pay":"చెల్లింపు","s_cash":"నగదు అందింది","s_upi":"UPI అందింది","s_pend":"బాకీ","s_jb":"తిరిగి తీసుకున్న ఖాళీ జార్లు","s_mark":"డెలివరీ అయింది అని గుర్తించండి","s_need_pay":"ముందు చెల్లింపు ఎంచుకోండి","s_way":"దారిలో ఉంది","s_orders":"ఆర్డర్లు","st_open":"ఆర్డర్ చేశారు","st_out":"డెలివరీకి బయలుదేరింది","st_dlv":"డెలివరీ అయింది","st_can":"రద్దయింది","py_cash":"నగదు చెల్లించారు","py_upi":"UPI చెల్లించారు","py_pend":"బాకీ","jb_n":"{n} జార్లు తిరిగి ఇచ్చారు","o_cancel":"ఆర్డర్ రద్దు చేయండి","o_cancelled":"ఆర్డర్ రద్దయింది","ac_nav":"ఖాతా","ac_title":"నా ఖాతా","ac_orders":"ఆర్డర్లు","ac_jars":"డెలివరీ అయిన జార్లు","ac_paid":"చెల్లించిన మొత్తం","ac_pend":"బాకీ","ac_with":"మీ దగ్గర జార్లు","ac_ret":"{n} తిరిగి ఇచ్చారు","ac_dep":"జార్ డిపాజిట్","ac_hist":"ఆర్డర్ చరిత్ర","ac_all":"అన్ని నెలలు","ac_upi":"UPI ద్వారా చెల్లించండి","ac_cash":"నేను నగదు ఇస్తాను","ac_pay_note":"డబ్బు అందిన తర్వాత యజమాని చెల్లించినట్లు గుర్తిస్తారు.","ow_nav":"డ్యాష్‌బోర్డ్","ow_today":"ఈరోజు","ow_week":"వారం","ow_month":"నెల","ow_sold":"అమ్మిన జార్లు / ప్యాక్‌లు","ow_recv":"అందిన మొత్తం","ow_pend":"బాకీ చెల్లింపు","ow_dlv":"డెలివరీ అయిన ఆర్డర్లు","ow_chart":"అమ్మకాలు – గత 7 రోజులు","ow_tap":"ఆ రోజు చూడటానికి బార్‌పై ట్యాప్ చేయండి","ow_day":"{d}: ₹{a} · {n} జార్లు / ప్యాక్‌లు","ow_prod":"ఉత్పత్తి వారీగా","ow_pendl":"బాకీ చెల్లింపులు","ow_cash":"డెలివరీ బాయ్‌ల దగ్గర నగదు","ow_got":"అందింది","ow_find":"కస్టమర్‌ను వెతకండి","ow_find_ph":"పేరు లేదా ఫోన్","ow_back":"వెనక్కి","ow_mark":"చెల్లించినట్లు గుర్తించండి:","ow_all":"అన్నీ చెల్లించినట్లు గుర్తించండి:","ow_cash_b":"నగదు","ow_upi_b":"UPI","ow_plans":"ప్లాన్‌లు మరియు ధరలు","ow_pname":"పేరు","ow_pjars":"జార్లు / నెల","ow_pprice":"ఒక్కో జార్ ధర (₹)","ow_dep":"తిరిగి వచ్చే జార్ డిపాజిట్ (₹)","ow_upi":"చెల్లింపుల కోసం UPI ID","ow_save":"సేవ్ చేయండి","ow_saved":"సేవ్ అయింది","ow_bad":"సంఖ్యలు సరిచూడండి","ow_none":"ఇంకా ఏమీ లేదు","ow_subs":"యాక్టివ్ నెలవారీ ప్లాన్‌లు: {n}","ow_refresh":"రిఫ్రెష్","ow_err":"లోడ్ కాలేదు. ఇంటర్నెట్ చూడండి.","ow_loading":"లోడ్ అవుతోంది…","ow_staff":"డెలివరీ బాయ్","ow_blank":"\"ధర త్వరలో\" చూపించడానికి ధరను ఖాళీగా వదిలేయండి.","py_part":"పాక్షికంగా చెల్లించారు {p} · {d} బాకీ","py_claim_me":"మీరు చెల్లించినట్లు చెప్పారు · యజమాని నిర్ధారణ కోసం","py_claim_ow":"{m} ద్వారా చెల్లించినట్లు చెప్పారు · నిర్ధారించండి","py_by_owner":"యజమాని స్వీకరించారు","ac_claimed":"మీరు చెల్లిస్తున్నట్లు యజమానికి చెప్పారు. యజమానికి డబ్బు అందిన తర్వాత ఇది చెల్లించినట్లు చూపిస్తుంది.","ow_rcv":"అందినట్లు నమోదు చేయండి","ow_rcv_note":"కస్టమర్ ఇచ్చిన మొత్తాన్ని రాయండి. పూర్తి మొత్తంతో అన్నీ తీరిపోతాయి; తక్కువ మొత్తం ముందుగా పాత ఆర్డర్లకు వెళ్తుంది.","ow_amt":"అందిన మొత్తం (₹)","ow_rcv_save":"చెల్లింపు సేవ్ చేయండి","ow_amt_bad":"{d} వరకు మొత్తాన్ని రాయండి","ow_claimed":"చెల్లించినట్లు చెప్పారు","rp_btn":"రిపోర్ట్","rp_mine":"నా రిపోర్ట్","bl_view":"బిల్ చూడండి","bl_title":"బిల్","bl_no":"సం.","bl_ordered":"ఆర్డర్ చేసింది","bl_to":"కస్టమర్","bl_date":"తేదీ","bl_item":"వస్తువు","bl_qty":"సంఖ్య","bl_rate":"ధర","bl_amt":"మొత్తం","bl_onphone":"ధర ఫోన్‌లో","bl_dlv":"ఇంటి వద్ద డెలివరీ","bl_inc":"కలిపి ఉంది","bl_total":"బిల్లు మొత్తం","bl_paid":"చెల్లించింది","bl_due":"బాకీ మొత్తం","bl_status":"చెల్లింపు","bl_topay":"డెలివరీ సమయంలో చెల్లింపు","bl_brand":"+ ధర ఫోన్‌లో నిర్ణయించే వస్తువులు మొత్తంలో లేవు.","bl_thanks":"హిందుస్తాన్ జల్‌ను ఎంచుకున్నందుకు ధన్యవాదాలు.","bl_share":"PDF పంపండి","bl_save":"PDF సేవ్ చేయండి","bl_mail":"ఈ బిల్‌ను నాకు ఇమెయిల్ చేయండి","bl_close":"మూసివేయండి","bl_making":"PDF తయారవుతోంది…","bl_pdf_err":"PDF తయారు కాలేదు. మళ్లీ ప్రయత్నించండి.","bl_saved":"Downloads లో సేవ్ అయింది","bl_mail_ok":"బిల్ {e} కి పంపబడింది","bl_mail_bad":"బిల్ ఇమెయిల్ పంపలేకపోయాం. తర్వాత మళ్లీ ప్రయత్నించండి.","bl_mail_sent":"బిల్ ఇమెయిల్ అయింది","bl_mail_fail":"బిల్ ఇమెయిల్ కాలేదు","rp_title_c":"ఖాతా వివరాలు","rp_title_o":"వ్యాపార రిపోర్ట్","rp_customer":"కస్టమర్","rp_orders":"ఆర్డర్లు","rp_jars":"డెలివరీ అయిన 20 లీటర్ జార్లు","rp_jb":"తిరిగి ఇచ్చిన ఖాళీ జార్లు","rp_value":"డెలివరీ అయిన ఆర్డర్ల విలువ","rp_paid":"చెల్లించింది","rp_pend":"ఈ ఆర్డర్లపై బాకీ","rp_list":"ఈ కాలంలోని ఆర్డర్లు","rp_gen":"{d} న హిందుస్తాన్ జల్ యాప్‌లో తయారు చేయబడింది","rp_recv":"అందింది","rp_pend_now":"ఇప్పుడు బాకీ, అందరు కస్టమర్లు","rp_new":"కొత్త కస్టమర్లు","rp_plans":"యాక్టివ్ నెలవారీ ప్లాన్లు","rp_plans_new":"{n} కొత్తవి","rp_pdl":"ప్లాన్ డెలివరీలు","rp_chart_d":"రోజువారీ అమ్మకాలు","rp_chart_w":"వారపు అమ్మకాలు","rp_today":"ఈరోజు","rp_7":"7 రోజులు","rp_month":"ఈ నెల","rp_3m":"3 నెలలు","rp_custom":"తేదీలు","rp_from":"నుండి","rp_to":"వరకు","rp_apply":"రిపోర్ట్ చూపించండి","rp_bad_range":"ప్రారంభ తేదీని చివరి తేదీకి ముందు లేదా అదే రోజు ఎంచుకోండి, గరిష్టంగా ఒక సంవత్సరం.","ow_bills":"బిల్లులు మరియు ఇమెయిల్","ow_baddr":"బిల్‌పై చిరునామా","ow_murl":"బిల్ ఇమెయిల్: వెబ్ యాప్ లింక్","ow_mkey":"రహస్య పదం","ow_mnote":"README (BILL EMAILS) లోని దశలతో ఒకసారి సెట్ చేయండి. తర్వాత కస్టమర్లకు ప్రతి బిల్ వారి లాగిన్ ఇమెయిల్‌కు వస్తుంది. ఇమెయిల్ ఆపడానికి లింక్‌ను ఖాళీగా వదలండి.","ow_mtest":"నాకు టెస్ట్ బిల్ పంపండి","ow_murl_bad":"/exec తో ముగిసే Apps Script వెబ్ యాప్ లింక్‌ను పెట్టండి","rp_best":"అత్యధికం: {d} · {v}","bl_rcpt":"బిల్ / రసీదు","bl_st_paid":"చెల్లించబడింది","bl_st_due":"బాకీ","bl_billno":"బిల్ నం.","bl_orderno":"ఆర్డర్ నం.","bl_dbox":"డెలివరీ","bl_dby":"డెలివరీ చేసినవారు","bl_code":"డెలివరీ కోడ్","bl_ok":"✓ ధృవీకరించబడింది","bl_stat":"స్థితి","bl_plan":"ప్లాన్","bl_sub":"ఉప మొత్తం","bl_free":"ఉచితం","bl_ysave":"మీకు ఆదా","bl_prev":"గత బాకీ","bl_thx":"{b} ను ఎంచుకున్నందుకు ధన్యవాదాలు 💧 · హిందుస్తాన్ జల్ యాప్‌లో 1 ట్యాప్‌తో మళ్లీ ఆర్డర్ చేయండి","bl_cg":"ఇది కంప్యూటర్‌లో తయారైన బిల్. సహాయం కోసం {p} కు కాల్ చేయండి.","ow_pp":"ఉత్పత్తుల ధరలు","ow_pp_prod":"ఉత్పత్తి","ow_pp_price":"ధర ₹","ow_pp_mrp":"పాత ధర ₹","ow_pp_note":"యాప్‌లో ప్రతి కస్టమర్‌కు ఇవే ధరలు కనిపిస్తాయి. \"ధర కోసం కాల్ చేయండి\" చూపించడానికి ధరను ఖాళీగా వదలండి. పాత ధర ఐచ్ఛికం: అది ఆదాతో పాటు కొట్టివేసినట్టు కనిపిస్తుంది.","ow_pp_save":"ధరలు సేవ్ చేయండి","ow_pp_bad":"ధరలు సరిచూడండి. పాత ధర, ధర కంటే ఎక్కువగా ఉండాలి.","tm_30":"30 నిమిషాల్లో","tm_60":"1 గంటలో","tm_120":"2 గంటల్లో","tm_pick":"లేదా సమయం ఎంచుకోండి","tm_ok":"సరే","tm_bad":"సమయం ఎంచుకోండి","tm_min":"{n} నిమి","tm_hm":"{h} గం {m} ని","ac_btn":"ఈ ఆర్డర్ తీసుకోండి","ac_when":"ఎప్పుడు డెలివరీ చేస్తారు?","ac_ok":"ఆర్డర్ మీది. {time} లోగా డెలివరీ చేయండి.","ac_taken":"ఈ ఆర్డర్‌ను మరో డెలివరీ బాయ్ తీసుకున్నారు.","ac_moved":"డెలివరీ సమయం {time}కి మార్చబడింది.","ac_wait":"{t} నుండి వేచి ఉంది","ac_late":"{t} ఆలస్యం ({time} సమయం)","ac_by":"{time} లోగా డెలివరీ","ac_change":"సమయం మార్చండి","ac_new":"కొత్త డెలివరీ సమయం","ac_newh":"కొత్త ఆర్డర్లు","ac_mine":"నా డెలివరీలు","ac_others":"ఇతరులు తీసుకున్నవి","ac_notif":"యాప్ మూసి ఉన్నా కొత్త ఆర్డర్లు వినడానికి నోటిఫికేషన్లు ఆన్ చేయండి.","ac_notif_on":"ఆన్ చేయండి","ac_alert":"కొత్త ఆర్డర్","ac_alert_n":"{n} కొత్త ఆర్డర్లు","ac_see":"చూడండి","ac_freed":"ఆర్డర్ వదిలివేయబడింది. ఇప్పుడు ఏ డెలివరీ బాయ్ అయినా తీసుకోవచ్చు.","ac_cust":"{name} ఆర్డర్ తీసుకున్నారు · {time} లోగా డెలివరీ","ac_cust0":"{name} ఆర్డర్ తీసుకున్నారు","ow_now":"ఇప్పటి ఆర్డర్లు","ow_now_wait":"వేచి ఉన్నవి","ow_now_took":"తీసుకున్నవి","ow_now_late":"ఆలస్యం","ow_now_none":"తెరిచిన ఆర్డర్లు లేవు.","ow_now_nobody":"ఇంకా ఎవరూ తీసుకోలేదు · {t}","ow_free":"ఆర్డర్ విడిపించండి","ow_boys":"డెలివరీ బాయ్స్","ow_prods":"ఉత్పత్తులు మరియు ధరలు","pr_hidden":"దాచబడింది","pr_show":"చూపించు","pr_hide":"దాచు","pr_up":"పైకి జరపండి","pr_down":"కిందికి జరపండి","pr_edit":"మార్చండి","pr_note":"దాచిన ఉత్పత్తులు కస్టమర్లకు కనిపించవు. ↑ ↓ ఆర్డర్ పేజీలో క్రమం మారుస్తాయి. అమలు చేయడానికి సేవ్ నొక్కండి.","pr_add":"కొత్త ఉత్పత్తి జోడించండి","pr_add_t":"కొత్త ఉత్పత్తి","pr_edit_t":"ఉత్పత్తి మార్చండి","pr_name":"పేరు (ఇంగ్లీష్‌లో)","pr_more":"ఇతర భాషల్లో పేర్లు","pr_more_note":"ఖాళీగా వదిలితే ఇంగ్లీష్ పేరు కనిపిస్తుంది.","pr_unit":"ఏ లెక్కన అమ్ముతారు","pr_pic":"చిత్రం","pr_photo":"ఫోన్ నుండి ఫోటో వాడండి","pr_pic_bad":"ఈ చిత్రాన్ని వాడలేకపోయాం. మరో ఫోటో ప్రయత్నించండి.","pr_save":"ఉత్పత్తి సేవ్ చేయండి","pr_del":"ఉత్పత్తి తొలగించండి","pr_need_name":"ఉత్పత్తి పేరు రాయండి.","pr_saved":"ఉత్పత్తి సేవ్ అయింది.","pr_deleted":"ఉత్పత్తి తొలగించబడింది.","by_none":"ఇంకా డెలివరీ బాయ్స్ లేరు.","by_dlv":"{n} డెలివరీ","by_q":"{n} వస్తువులు","by_open":"{n} మిగిలినవి","by_late":"{n} ఆలస్యం","by_t_dlv":"డెలివరీ చేసినవి","by_t_cash":"తీసుకున్న నగదు","by_t_upi":"UPI ద్వారా తీసుకున్నది","by_t_unpaid":"ఇంకా చెల్లించని ఆర్డర్లు","by_t_ok":"సమయానికి","by_t_late":"ఆలస్యంగా","by_t_hold":"ఇంకా అతని దగ్గర ఉన్న నగదు","by_t_open":"ఇప్పుడు అతని దగ్గర ఉన్న ఆర్డర్లు","by_rep":"డెలివరీ రిపోర్ట్ (PDF)","by_now":"ఇప్పుడు అతని దగ్గర ఉన్న ఆర్డర్లు","by_list":"అతని డెలివరీలు","by_unpaid":"ఇంకా చెల్లించలేదు","by_ontime":"సమయానికి","by_was_late":"{t} ఆలస్యం","rp_title_s":"డెలివరీ రిపోర్ట్","al_loud":"సైలెంట్‌లో కూడా మోగాలి","n_o_new":"🔔 కొత్త ఆర్డర్","n_o_new_n":"🔔 {n} కొత్త ఆర్డర్లు","n_o_wait":"⏳ ఆర్డర్ {id}ను ఇంకా ఎవరూ తీసుకోలేదు","n_o_late":"⚠️ ఆర్డర్ {id} ఆలస్యం ({name})","n_o_acc":"✅ {name} మీ ఆర్డర్ తీసుకున్నారు","n_o_eta":"{time} లోగా డెలివరీ","n_o_dlv":"🕒 కొత్త డెలివరీ సమయం: {time}","v_o_new":"కొత్త ఆర్డర్: {what}, {area}.","v_o_new_n":"{n} కొత్త ఆర్డర్లు వచ్చాయి.","ba_add":"డెలివరీ బాయ్‌ని చేర్చండి","ba_how":"యాప్ తెరిచి \"నేను డెలివరీ బాయ్‌ని\", తర్వాత \"ఖాతా సృష్టించండి\" నొక్కి తన సొంత ఇమెయిల్‌తో ఖాతా చేయమని అతనికి చెప్పండి. తర్వాత అతన్ని ఇక్కడ వెతికి \"డెలివరీ బాయ్‌గా చేయండి\" నొక్కండి.","ba_ph":"ఇమెయిల్ లేదా పేరుతో వెతకండి","ba_new":"కొత్త లాగిన్‌లు","ba_none":"లాగిన్ ఏదీ కనిపించలేదు. ముందుగా కొత్త యాప్‌లో ఖాతా సృష్టించమని అతనికి చెప్పండి.","ba_make":"డెలివరీ బాయ్‌గా చేయండి","ba_q":"{e} ను డెలివరీ బాయ్‌గా చేయాలా?","ba_name":"అతని పేరు (కస్టమర్లు చూస్తారు)","ba_save":"సేవ్ చేయండి","ba_cancel":"రద్దు చేయండి","ba_done":"{n} ఇప్పుడు డెలివరీ బాయ్.","ba_rm":"డెలివరీ బాయ్‌ని తొలగించండి","ba_rm_q":"{n} ను తొలగించాలా? అతనికి ఇక ఆర్డర్లు రావు, డెలివరీ కూడా చేయలేడు. అతను ఇప్పటికే తీసుకున్న ఆర్డర్లు మీరు విడిపించే వరకు అతని వద్దే ఉంటాయి.","ba_rm_yes":"అవును, తొలగించండి","ba_rm_done":"{n} ఇక డెలివరీ బాయ్ కాదు.","sd_nav":"డెలివరీలు","pf_nav":"పనితీరు","sa_title":"నా ఖాతా","sa_role":"డెలివరీ సిబ్బంది, హిందుస్తాన్ జల్","sa_call":"యజమానికి కాల్ చేయండి","sa_lang":"భాషను స్క్రీన్ పైభాగంలోని మెనూ నుండి మార్చండి.","pf_only":"ఈ పేజీని డెలివరీ సిబ్బంది మాత్రమే చూడగలరు.","pf_title":"నా పనితీరు","pf_jars":"అందించిన జార్లు","pf_orders":"అందించిన ఆర్డర్లు","pf_cash":"వసూలు చేసిన నగదు","pf_pend":"కస్టమర్ల నుండి బాకీ","pf_empty":"తీసుకున్న ఖాళీ జార్లు","pf_ontime":"సమయానికి","pf_rating":"కస్టమర్ రేటింగ్","pf_norate":"ఇంకా రేటింగ్‌లు లేవు","pf_tgt_d":"ఈరోజు లక్ష్యం: {n} జార్లు","pf_tgt_p":"లక్ష్యం: {n} జార్లు","pf_tgt_of":"{b} లో {a} జార్లు","pf_notgt":"యజమాని ఇంకా రోజువారీ లక్ష్యం పెట్టలేదు.","pf_target":"లక్ష్యం","ch_title":"యజమానికి ఇవ్వాల్సిన నగదు","ch_coll":"వసూలు చేసిన నగదు","ch_given":"యజమానికి ఇచ్చింది","ch_with":"ఇంకా నా దగ్గర (అన్ని రోజులు)","ch_btn":"నేను {a} యజమానికి ఇచ్చాను","ch_wait":"యజమాని నిర్ధారణ కోసం వేచి ఉంది: {a} ({time} పంపారు)","ch_none":"ఇవ్వాల్సిన నగదు లేదు.","ch_note":"యజమాని తమ యాప్‌లో నగదును నిర్ధారిస్తారు.","ch_sent":"యజమానికి పంపబడింది","ch_asked":"నగదు ఇచ్చానని చెబుతున్నారు","ch_ask_own":"{a} ఇచ్చానని చెబుతున్నారు ({time})","eod_btn":"ఈరోజు సారాంశం","eod_title":"ఈరోజు సారాంశం","eod_orders":"అందించిన ఆర్డర్లు","eod_jars":"అందించిన జార్లు","eod_empty":"తీసుకున్న ఖాళీ జార్లు","eod_cash":"వసూలు చేసిన నగదు","eod_upi":"UPI ద్వారా వచ్చింది","eod_pend":"కస్టమర్ల నుండి బాకీ","eod_hold":"ఇంకా నా దగ్గర నగదు","eod_late":"ఆలస్యమైన డెలివరీలు","eod_prob":"తెలిపిన సమస్యలు","dy_start":"డ్యూటీ ప్రారంభించండి","dy_end":"డ్యూటీ ముగించండి","dy_off":"డ్యూటీలో లేరు","dy_since":"{a} నుండి డ్యూటీలో","dy_ended":"డ్యూటీ {a} – {b}","dy_started":"డ్యూటీ ప్రారంభమైంది","dy_ended_t":"డ్యూటీ ముగిసింది","dy_title":"ఈరోజు డ్యూటీ","dy_not":"ప్రారంభించలేదు","lb_title":"ఈ నెల లీడర్‌బోర్డ్","lb_you":"మీరు","lb_line":"{q} జార్లు · {n} ఆర్డర్లు","lb_none":"ఈ నెల ఇంకా డెలివరీలు లేవు.","sd_time":"సమయం ప్రకారం","sd_near":"దగ్గరివి ముందు","sd_need_loc":"దూరం ప్రకారం అమర్చడానికి పైన ఉన్న లొకేషన్ బటన్ నొక్కండి.","sd_call":"కాల్","sd_go":"దారి చూపించు","sd_stop":"స్టాప్ {n}","jr_at":"ఈ ఇంట్లో మా ఖాళీ జార్లు: {n}","jr_mine":"మీ దగ్గర మా ఖాళీ జార్లు: {n}","jr_bal":"ఇంట్లో ఖాళీ జార్లు","jr_less":"ఒక జార్ తక్కువ","jr_more":"ఒక జార్ ఎక్కువ","jr_save":"సేవ్ చేయండి","jr_note":"20 లీటర్ జార్లు ఇచ్చినప్పుడు పెరుగుతుంది, ఖాళీ జార్లు తిరిగి వచ్చినప్పుడు తగ్గుతుంది.","pb_btn":"సమస్య","pb_what":"సమస్య ఏమిటి?","pb_away":"కస్టమర్ ఇంట్లో లేరు","pb_addr":"తప్పు చిరునామా","pb_refuse":"కస్టమర్ తిరస్కరించారు","pb_pay":"చెల్లింపు సమస్య","pb_leak":"జార్ కారుతోంది","pb_vehicle":"వాహన సమస్య","pb_other":"ఇతర","pb_note":"నోట్ రాయండి (ఐచ్ఛికం)","pb_send":"యజమానికి పంపండి","pb_hint":"యజమాని దీన్ని డాష్‌బోర్డ్‌లో చూస్తారు.","pb_pick":"ముందు సమస్యను ఎంచుకోండి","pb_sent":"యజమానికి పంపబడింది","pb_title":"తెలిపిన సమస్యలు","pb_none":"తెరిచి ఉన్న సమస్యలు లేవు","pb_done":"పరిష్కరించబడింది","uq_amt":"మొత్తం (₹)","uq_noid":"యజమాని ఇంకా UPI ID జోడించలేదు.","uq_need_amt":"QR కోడ్ చూపడానికి మొత్తం నమోదు చేయండి.","uq_scan":"{a} కోసం UPI QR కోడ్","uq_to":"{u} కి చెల్లింపు","uq_how":"ఏదైనా UPI యాప్‌తో స్కాన్ చేయమని కస్టమర్‌కు చెప్పండి, తర్వాత వారి స్క్రీన్‌పై చెల్లింపు విజయవంతమైందో చూడండి.","uq_ok":"కస్టమర్ ఫోన్‌లో “చెల్లింపు విజయవంతం” చూశాను","uq_need":"చెల్లింపు విజయవంతం చూసిన తర్వాత బాక్స్ టిక్ చేయండి","ph_take":"డెలివరీ ఫోటో","ph_opt":"ఐచ్ఛికం, ఉదా. కస్టమర్ ఇంట్లో లేనప్పుడు","ph_rm":"ఫోటో తీసివేయండి","ph_alt":"డెలివరీ ఫోటో","ph_bad":"ఈ ఫోటోను ఉపయోగించలేకపోయాం. మళ్లీ ప్రయత్నించండి.","ph_fail":"ఫోటో సేవ్ కాలేదు; డెలివరీ నమోదైంది.","ph_view":"డెలివరీ ఫోటో","ph_none":"ఫోటో కనబడలేదు.","ph_close":"మూసివేయండి","o_note":"డెలివరీ చేసేవారికి నోట్ (ఐచ్ఛికం)","o_note_ph":"ఉదా. 3వ అంతస్తు, లిఫ్ట్ లేదు","rv_title":"సమీక్షలు","rv_count":"{n} సమీక్షలు","rv_count1":"1 సమీక్ష","rv_none":"ఇంకా సమీక్షలు లేవు.","rv_more":"మరిన్ని సమీక్షలు","rv_less":"తక్కువ సమీక్షలు","rv_cust":"కస్టమర్","rv_ask":"మీ డెలివరీ ఎలా ఉంది?","rv_rate":"ఈ డెలివరీకి రేటింగ్ ఇవ్వండి","rv_later":"ఇప్పుడు కాదు","rv_pick":"1 నుండి 5 స్టార్లు ఎంచుకోండి","rv_aria":"5 లో {n} స్టార్లు","rv_ph":"మరింత చెప్పండి (ఐచ్ఛికం)","rv_public":"మీ మొదటి పేరు, ప్రాంతం, స్టార్లు మరియు అభిప్రాయం అందరికీ కనిపిస్తాయి. మీ ఫోన్ నంబర్, చిరునామా కనిపించవు.","rv_send":"సమీక్ష పంపండి","rv_thanks":"మీ సమీక్షకు ధన్యవాదాలు","rv_err":"పంపలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.","rv_you":"మీ రేటింగ్: {s}","rv_sum":"{n} సమీక్షల సగటు {a} ★","rv_manage":"సమీక్షలు చూడండి మరియు నిర్వహించండి","rv_hidden":"దాచబడింది","rv_hide":"దాచండి","rv_show":"మళ్లీ చూపించండి","rv_reply":"జవాబు ఇవ్వండి","rv_edit":"జవాబు మార్చండి","rv_rsave":"జవాబు సేవ్ చేయండి","rv_rdone":"జవాబు సేవ్ అయింది","rv_hid_ok":"సమీక్ష దాచబడింది","rv_show_ok":"సమీక్ష మళ్లీ చూపబడింది","ow_tgt":"ప్రతి డెలివరీ వ్యక్తికి రోజువారీ లక్ష్యం (జార్లు)"},
 "mr":{"pl_home_t":"मासिक पाणी प्लॅन","pl_home_s":"तुम्ही निवडलेल्या दिवशी 20 लिटर जार. महिन्याच्या शेवटी प्रत्येक जारचे पैसे.","pl_see":"प्लॅन पाहा","pl_title":"मासिक पाणी प्लॅन","pl_sub":"तुम्ही निवडलेल्या दिवशी 20 लिटर जारची डिलिव्हरी. फक्त डिलिव्हर झालेल्या जारचे पैसे, महिन्याच्या शेवटी, रोख किंवा UPI ने.","pl_jars":"{n} जार / महिना","pl_pj":"₹{p} प्रति जार","pl_pm":"सुमारे ₹{m} महिना","pl_soon":"किंमत लवकरच","pl_pop":"लोकप्रिय","pl_dep":"परत मिळणारी जार डिपॉझिट ₹{d}","pl_days":"डिलिव्हरीचे दिवस","pl_slot":"डिलिव्हरीची वेळ","pl_m":"सकाळ","pl_e":"संध्याकाळ","pl_go":"सबस्क्राइब करा","pl_save":"बदल सेव्ह करा","pl_back":"मागे","pl_need_plan":"एक प्लॅन निवडा","pl_need_day":"किमान एक डिलिव्हरी दिवस निवडा","pl_no_price":"या प्लॅनची किंमत अजून ठरलेली नाही. कृपया आम्हाला कॉल करा.","pl_started":"तुमचा मासिक प्लॅन सुरू झाला","pl_saved":"प्लॅन सेव्ह झाला","pl_err":"सेव्ह झाले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.","pl_mine":"तुमचा प्लॅन","pl_active":"चालू","pl_paused":"थांबवलेला","pl_code":"प्लॅन डिलिव्हरी कोड","pl_code_note":"जार आल्यावर हा कोड डिलिव्हरी बॉयला सांगा.","pl_next":"पुढील डिलिव्हरी: {d}","pl_this":"या महिन्यात","pl_dlvd":"डिलिव्हर झाले","pl_xy":"{y} पैकी {x} जार","pl_due":"देय रक्कम","pl_pay_rule":"प्रत्येक डिलिव्हर जारचे · महिन्याच्या शेवटी पैसे","pl_pause":"थांबवा","pl_resume":"पुन्हा सुरू करा","pl_skip":"एक दिवस वगळा","pl_skip_t":"वगळायच्या दिवसावर टॅप करा. वगळलेल्या जारचे पैसे लागत नाहीत.","pl_skipped":"वगळले","pl_change":"प्लॅन बदला","pl_cancel":"प्लॅन रद्द करा","pl_again":"खात्री करण्यासाठी पुन्हा टॅप करा","pl_cancelled":"प्लॅन रद्द झाला","s_subs":"आजच्या मासिक प्लॅन डिलिव्हरी","s_plan":"मासिक प्लॅन","s_qty":"डिलिव्हर केलेले जार","s_pay":"पेमेंट","s_cash":"रोख मिळाले","s_upi":"UPI मिळाले","s_pend":"बाकी","s_jb":"रिकामे जार परत घेतले","s_mark":"डिलिव्हर झाले म्हणून नोंदवा","s_need_pay":"आधी पेमेंट निवडा","s_way":"वाटेत आहे","s_orders":"ऑर्डर","st_open":"ऑर्डर केली","st_out":"डिलिव्हरीसाठी निघाले","st_dlv":"डिलिव्हर झाले","st_can":"रद्द","py_cash":"रोख दिले","py_upi":"UPI ने दिले","py_pend":"बाकी","jb_n":"{n} जार परत केले","o_cancel":"ऑर्डर रद्द करा","o_cancelled":"ऑर्डर रद्द झाली","ac_nav":"खाते","ac_title":"माझे खाते","ac_orders":"ऑर्डर","ac_jars":"डिलिव्हर झालेले जार","ac_paid":"दिलेली रक्कम","ac_pend":"बाकी","ac_with":"तुमच्याकडील जार","ac_ret":"{n} परत केले","ac_dep":"जार डिपॉझिट","ac_hist":"ऑर्डर इतिहास","ac_all":"सर्व महिने","ac_upi":"UPI ने भरा","ac_cash":"मी रोख देईन","ac_pay_note":"पैसे मिळाल्यावर मालक ते भरले म्हणून नोंदवतील.","ow_nav":"डॅशबोर्ड","ow_today":"आज","ow_week":"आठवडा","ow_month":"महिना","ow_sold":"विकलेले जार / पॅक","ow_recv":"मिळालेली रक्कम","ow_pend":"बाकी पेमेंट","ow_dlv":"डिलिव्हर ऑर्डर","ow_chart":"विक्री – मागील 7 दिवस","ow_tap":"तो दिवस पाहण्यासाठी बारवर टॅप करा","ow_day":"{d}: ₹{a} · {n} जार / पॅक","ow_prod":"उत्पादनानुसार","ow_pendl":"बाकी पेमेंट","ow_cash":"डिलिव्हरी बॉयकडील रोख","ow_got":"मिळाले","ow_find":"ग्राहक शोधा","ow_find_ph":"नाव किंवा फोन","ow_back":"मागे","ow_mark":"भरले म्हणून नोंदवा:","ow_all":"सर्व भरले म्हणून नोंदवा:","ow_cash_b":"रोख","ow_upi_b":"UPI","ow_plans":"प्लॅन आणि किंमती","ow_pname":"नाव","ow_pjars":"जार / महिना","ow_pprice":"प्रति जार किंमत (₹)","ow_dep":"परत मिळणारी जार डिपॉझिट (₹)","ow_upi":"पेमेंटसाठी UPI ID","ow_save":"सेव्ह करा","ow_saved":"सेव्ह झाले","ow_bad":"आकडे तपासा","ow_none":"अजून काही नाही","ow_subs":"चालू मासिक प्लॅन: {n}","ow_refresh":"रिफ्रेश","ow_err":"लोड झाले नाही. इंटरनेट तपासा.","ow_loading":"लोड होत आहे…","ow_staff":"डिलिव्हरी बॉय","ow_blank":"\"किंमत लवकरच\" दाखवण्यासाठी किंमत रिकामी ठेवा.","py_part":"अंशतः भरले {p} · {d} बाकी","py_claim_me":"तुम्ही पैसे भरल्याचे सांगितले · मालकाची खात्री बाकी","py_claim_ow":"{m} ने भरल्याचे सांगितले · खात्री करा","py_by_owner":"मालकाने स्वीकारले","ac_claimed":"तुम्ही पैसे भरत असल्याचे मालकाला सांगितले. मालकाला पैसे मिळाल्यावर ते भरले म्हणून दिसेल.","ow_rcv":"मिळाले नोंदवा","ow_rcv_note":"ग्राहकाने जितके दिले ते लिहा. पूर्ण रक्कम दिल्यास सर्व भरले जाते; कमी रक्कम आधी सर्वात जुन्या ऑर्डरला लागते.","ow_amt":"मिळालेली रक्कम (₹)","ow_rcv_save":"पेमेंट सेव्ह करा","ow_amt_bad":"{d} पर्यंतची रक्कम लिहा","ow_claimed":"भरल्याचे सांगितले","rp_btn":"रिपोर्ट","rp_mine":"माझा रिपोर्ट","bl_view":"बिल पहा","bl_title":"बिल","bl_no":"क्र.","bl_ordered":"ऑर्डर केले","bl_to":"ग्राहक","bl_date":"तारीख","bl_item":"वस्तू","bl_qty":"संख्या","bl_rate":"दर","bl_amt":"रक्कम","bl_onphone":"दर फोनवर","bl_dlv":"होम डिलिव्हरी","bl_inc":"समाविष्ट","bl_total":"एकूण","bl_paid":"भरले","bl_due":"बाकी रक्कम","bl_status":"पेमेंट","bl_topay":"डिलिव्हरीवेळी पैसे","bl_brand":"+ ज्या वस्तूंचा दर फोनवर ठरेल त्या एकूणमध्ये नाहीत.","bl_thanks":"हिंदुस्तान जल निवडल्याबद्दल धन्यवाद.","bl_share":"PDF पाठवा","bl_save":"PDF सेव्ह करा","bl_mail":"हे बिल मला ईमेल करा","bl_close":"बंद करा","bl_making":"PDF तयार होत आहे…","bl_pdf_err":"PDF तयार झाली नाही. पुन्हा प्रयत्न करा.","bl_saved":"Downloads मध्ये सेव्ह झाले","bl_mail_ok":"बिल {e} वर पाठवले","bl_mail_bad":"बिल ईमेल झाले नाही. नंतर पुन्हा प्रयत्न करा.","bl_mail_sent":"बिल ईमेल झाले","bl_mail_fail":"बिल ईमेल झाले नाही","rp_title_c":"खाते विवरण","rp_title_o":"व्यवसाय रिपोर्ट","rp_customer":"ग्राहक","rp_orders":"ऑर्डर","rp_jars":"डिलिव्हर झालेले 20 लिटर जार","rp_jb":"परत आलेले रिकामे जार","rp_value":"डिलिव्हर ऑर्डरची किंमत","rp_paid":"भरले","rp_pend":"या ऑर्डरवर बाकी","rp_list":"या कालावधीतील ऑर्डर","rp_gen":"{d} रोजी हिंदुस्तान जल ॲपमध्ये तयार केले","rp_recv":"मिळाले","rp_pend_now":"आता बाकी, सर्व ग्राहक","rp_new":"नवीन ग्राहक","rp_plans":"चालू मासिक प्लॅन","rp_plans_new":"{n} नवीन","rp_pdl":"प्लॅन डिलिव्हरी","rp_chart_d":"दररोजची विक्री","rp_chart_w":"आठवड्याची विक्री","rp_today":"आज","rp_7":"7 दिवस","rp_month":"हा महिना","rp_3m":"3 महिने","rp_custom":"तारखा","rp_from":"पासून","rp_to":"पर्यंत","rp_apply":"रिपोर्ट दाखवा","rp_bad_range":"सुरुवातीची तारीख शेवटच्या तारखेच्या आधी किंवा त्याच दिवशी निवडा, जास्तीत जास्त एक वर्ष.","ow_bills":"बिल आणि ईमेल","ow_baddr":"बिलावरचा पत्ता","ow_murl":"बिल ईमेल: वेब ॲप लिंक","ow_mkey":"गुप्त शब्द","ow_mnote":"README (BILL EMAILS) मधील पायऱ्यांनी एकदा सेट करा. मग ग्राहकांना प्रत्येक बिल त्यांच्या लॉगिन ईमेलवर मिळेल. ईमेल बंद करण्यासाठी लिंक रिकामी ठेवा.","ow_mtest":"मला टेस्ट बिल पाठवा","ow_murl_bad":"/exec ने संपणारी Apps Script वेब ॲप लिंक टाका","rp_best":"सर्वाधिक: {d} · {v}","bl_rcpt":"बिल / पावती","bl_st_paid":"भरले","bl_st_due":"बाकी","bl_billno":"बिल क्र.","bl_orderno":"ऑर्डर क्र.","bl_dbox":"डिलिव्हरी","bl_dby":"डिलिव्हरी करणारे","bl_code":"डिलिव्हरी कोड","bl_ok":"✓ तपासला","bl_stat":"स्थिती","bl_plan":"प्लॅन","bl_sub":"उप-एकूण","bl_free":"मोफत","bl_ysave":"तुमची बचत","bl_prev":"मागील बाकी","bl_thx":"{b} निवडल्याबद्दल धन्यवाद 💧 · हिंदुस्तान जल ॲपमधून 1 टॅपमध्ये पुन्हा ऑर्डर करा","bl_cg":"हे संगणकाने तयार केलेले बिल आहे. मदतीसाठी {p} वर कॉल करा.","ow_pp":"उत्पादनांच्या किंमती","ow_pp_prod":"उत्पादन","ow_pp_price":"किंमत ₹","ow_pp_mrp":"जुनी किंमत ₹","ow_pp_note":"अ‍ॅपमध्ये प्रत्येक ग्राहकाला याच किंमती दिसतात. \"दरासाठी कॉल करा\" दाखवण्यासाठी किंमत रिकामी ठेवा. जुनी किंमत ऐच्छिक आहे: ती बचतीसह खोडलेली दिसते.","ow_pp_save":"किंमती सेव्ह करा","ow_pp_bad":"किंमती तपासा. जुनी किंमत, किंमतीपेक्षा जास्त असावी.","tm_30":"30 मिनिटांत","tm_60":"1 तासात","tm_120":"2 तासांत","tm_pick":"किंवा वेळ निवडा","tm_ok":"ठीक","tm_bad":"वेळ निवडा","tm_min":"{n} मिनिटे","tm_hm":"{h} ता {m} मि","ac_btn":"ही ऑर्डर घ्या","ac_when":"तुम्ही कधी डिलिव्हरी कराल?","ac_ok":"ऑर्डर तुमची आहे. {time} पर्यंत डिलिव्हरी करा.","ac_taken":"ही ऑर्डर दुसऱ्या डिलिव्हरी बॉयने घेतली आहे.","ac_moved":"डिलिव्हरीची वेळ {time} केली.","ac_wait":"{t} पासून वाट पाहत आहे","ac_late":"{t} उशीर ({time} वेळ होती)","ac_by":"{time} पर्यंत डिलिव्हरी करा","ac_change":"वेळ बदला","ac_new":"नवीन डिलिव्हरी वेळ","ac_newh":"नवीन ऑर्डर","ac_mine":"माझ्या डिलिव्हरी","ac_others":"इतरांनी घेतलेल्या","ac_notif":"अॅप बंद असतानाही नवीन ऑर्डर ऐकू येण्यासाठी सूचना चालू करा.","ac_notif_on":"चालू करा","ac_alert":"नवीन ऑर्डर","ac_alert_n":"{n} नवीन ऑर्डर","ac_see":"पाहा","ac_freed":"ऑर्डर मोकळी केली. आता कोणताही डिलिव्हरी बॉय ती घेऊ शकतो.","ac_cust":"{name} यांनी ऑर्डर घेतली · {time} पर्यंत डिलिव्हरी","ac_cust0":"{name} यांनी ऑर्डर घेतली","ow_now":"आत्ताच्या ऑर्डर","ow_now_wait":"वाट पाहत","ow_now_took":"घेतलेल्या","ow_now_late":"उशिरा","ow_now_none":"उघडी ऑर्डर नाही.","ow_now_nobody":"अजून कोणीही घेतली नाही · {t}","ow_free":"ऑर्डर मोकळी करा","ow_boys":"डिलिव्हरी बॉय","ow_prods":"उत्पादने आणि किंमती","pr_hidden":"लपवलेले","pr_show":"दाखवा","pr_hide":"लपवा","pr_up":"वर हलवा","pr_down":"खाली हलवा","pr_edit":"बदला","pr_note":"लपवलेली उत्पादने ग्राहकांना दिसत नाहीत. ↑ ↓ ऑर्डर पानावरील क्रम बदलतात. लागू करण्यासाठी सेव्ह दाबा.","pr_add":"नवीन उत्पादन जोडा","pr_add_t":"नवीन उत्पादन","pr_edit_t":"उत्पादन बदला","pr_name":"नाव (इंग्रजीत)","pr_more":"इतर भाषांमध्ये नाव","pr_more_note":"रिकामे ठेवल्यास इंग्रजी नाव दिसेल.","pr_unit":"कशाच्या हिशोबाने विकले जाते","pr_pic":"चित्र","pr_photo":"फोनमधील फोटो वापरा","pr_pic_bad":"हे चित्र वापरता आले नाही. दुसरा फोटो वापरून पाहा.","pr_save":"उत्पादन सेव्ह करा","pr_del":"उत्पादन काढा","pr_need_name":"उत्पादनाचे नाव लिहा.","pr_saved":"उत्पादन सेव्ह झाले.","pr_deleted":"उत्पादन काढले.","by_none":"अजून डिलिव्हरी बॉय नाहीत.","by_dlv":"{n} डिलिव्हर","by_q":"{n} वस्तू","by_open":"{n} बाकी","by_late":"{n} उशिरा","by_t_dlv":"डिलिव्हर केल्या","by_t_cash":"रोख घेतले","by_t_upi":"UPI ने घेतले","by_t_unpaid":"अजून पैसे न दिलेल्या ऑर्डर","by_t_ok":"वेळेवर","by_t_late":"उशिरा","by_t_hold":"त्याच्याकडे अजून असलेली रोख","by_t_open":"आत्ता त्याच्याकडील ऑर्डर","by_rep":"डिलिव्हरी अहवाल (PDF)","by_now":"आत्ता त्याच्याकडील ऑर्डर","by_list":"त्याच्या डिलिव्हरी","by_unpaid":"अजून पैसे नाहीत","by_ontime":"वेळेवर","by_was_late":"{t} उशिरा","rp_title_s":"डिलिव्हरी अहवाल","al_loud":"सायलेंटवरही वाजू द्या","n_o_new":"🔔 नवीन ऑर्डर","n_o_new_n":"🔔 {n} नवीन ऑर्डर","n_o_wait":"⏳ ऑर्डर {id} अजून कोणीही घेतली नाही","n_o_late":"⚠️ ऑर्डर {id} ला उशीर ({name})","n_o_acc":"✅ {name} यांनी तुमची ऑर्डर घेतली","n_o_eta":"{time} पर्यंत डिलिव्हरी","n_o_dlv":"🕒 नवीन डिलिव्हरी वेळ: {time}","v_o_new":"नवीन ऑर्डर: {what}, {area}.","v_o_new_n":"{n} नवीन ऑर्डर आल्या आहेत.","ba_add":"डिलिव्हरी बॉय जोडा","ba_how":"त्याला ॲप उघडून \"मी डिलिव्हरी बॉय आहे\" आणि मग \"खाते तयार करा\" दाबून स्वतःच्या ईमेलने खाते तयार करायला सांगा. मग त्याला इथे शोधा आणि \"डिलिव्हरी बॉय बनवा\" दाबा.","ba_ph":"ईमेल किंवा नावाने शोधा","ba_new":"नवे लॉगिन","ba_none":"कोणताही लॉगिन सापडला नाही. आधी त्याला नव्या ॲपमध्ये खाते तयार करायला सांगा.","ba_make":"डिलिव्हरी बॉय बनवा","ba_q":"{e} ला डिलिव्हरी बॉय बनवायचे?","ba_name":"त्याचे नाव (ग्राहक पाहतील)","ba_save":"सेव्ह करा","ba_cancel":"रद्द करा","ba_done":"{n} आता डिलिव्हरी बॉय आहे.","ba_rm":"डिलिव्हरी बॉय काढा","ba_rm_q":"{n} ला काढायचे? त्याला यापुढे ऑर्डर मिळणार नाहीत आणि तो डिलिव्हरी करू शकणार नाही. त्याने आधी घेतलेल्या ऑर्डर तुम्ही मोकळ्या करेपर्यंत त्याच्याकडेच राहतील.","ba_rm_yes":"हो, काढा","ba_rm_done":"{n} आता डिलिव्हरी बॉय नाही.","sd_nav":"डिलिव्हरी","pf_nav":"कामगिरी","sa_title":"माझे खाते","sa_role":"डिलिव्हरी कर्मचारी, हिंदुस्तान जल","sa_call":"मालकांना कॉल करा","sa_lang":"भाषा स्क्रीनच्या वरच्या मेनूमधून बदला.","pf_only":"हे पान फक्त डिलिव्हरी कर्मचारी पाहू शकतात.","pf_title":"माझी कामगिरी","pf_jars":"जार पोहोचवले","pf_orders":"ऑर्डर पोहोचवल्या","pf_cash":"रोख घेतली","pf_pend":"ग्राहकांकडून बाकी","pf_empty":"रिकामे जार घेतले","pf_ontime":"वेळेवर","pf_rating":"ग्राहक रेटिंग","pf_norate":"अजून रेटिंग नाही","pf_tgt_d":"आजचे लक्ष्य: {n} जार","pf_tgt_p":"लक्ष्य: {n} जार","pf_tgt_of":"{b} पैकी {a} जार","pf_notgt":"मालकांनी अजून रोजचे लक्ष्य ठरवलेले नाही.","pf_target":"लक्ष्य","ch_title":"मालकांना द्यायची रोख","ch_coll":"रोख घेतली","ch_given":"मालकांना दिली","ch_with":"अजून माझ्याकडे (सर्व दिवस)","ch_btn":"मी {a} मालकांना दिले","ch_wait":"मालकांच्या खात्रीची वाट: {a} ({time} पाठवले)","ch_none":"द्यायला रोख नाही.","ch_note":"मालक त्यांच्या ॲपमध्ये रोखेची खात्री करतात.","ch_sent":"मालकांना पाठवले","ch_asked":"रोख दिली असे सांगतो","ch_ask_own":"{a} दिले असे सांगतो ({time})","eod_btn":"आजचा सारांश","eod_title":"आजचा सारांश","eod_orders":"ऑर्डर पोहोचवल्या","eod_jars":"जार पोहोचवले","eod_empty":"रिकामे जार घेतले","eod_cash":"रोख घेतली","eod_upi":"UPI ने मिळाले","eod_pend":"ग्राहकांकडून बाकी","eod_hold":"अजून माझ्याकडे रोख","eod_late":"उशिरा डिलिव्हरी","eod_prob":"सांगितलेल्या अडचणी","dy_start":"ड्युटी सुरू करा","dy_end":"ड्युटी संपवा","dy_off":"ड्युटीवर नाही","dy_since":"{a} पासून ड्युटीवर","dy_ended":"ड्युटी {a} – {b}","dy_started":"ड्युटी सुरू झाली","dy_ended_t":"ड्युटी संपली","dy_title":"आजची ड्युटी","dy_not":"सुरू केली नाही","lb_title":"या महिन्याचा लीडरबोर्ड","lb_you":"तुम्ही","lb_line":"{q} जार · {n} ऑर्डर","lb_none":"या महिन्यात अजून डिलिव्हरी नाही.","sd_time":"वेळेनुसार","sd_near":"जवळचे आधी","sd_need_loc":"अंतरानुसार लावण्यासाठी वरचे लोकेशन बटण दाबा.","sd_call":"कॉल","sd_go":"रस्ता दाखवा","sd_stop":"थांबा {n}","jr_at":"या घरी आमचे रिकामे जार: {n}","jr_mine":"तुमच्याकडे आमचे रिकामे जार: {n}","jr_bal":"घरी रिकामे जार","jr_less":"एक जार कमी","jr_more":"एक जार जास्त","jr_save":"सेव्ह करा","jr_note":"20 लिटर जार दिल्यावर वाढते आणि रिकामे जार परत आल्यावर कमी होते.","pb_btn":"अडचण","pb_what":"काय अडचण आहे?","pb_away":"ग्राहक घरी नाहीत","pb_addr":"चुकीचा पत्ता","pb_refuse":"ग्राहकांनी नकार दिला","pb_pay":"पैशाची अडचण","pb_leak":"जार गळत आहे","pb_vehicle":"गाडीची अडचण","pb_other":"इतर","pb_note":"नोंद लिहा (ऐच्छिक)","pb_send":"मालकांना पाठवा","pb_hint":"मालक हे डॅशबोर्डवर पाहतात.","pb_pick":"आधी अडचण निवडा","pb_sent":"मालकांना पाठवले","pb_title":"सांगितलेल्या अडचणी","pb_none":"कोणतीही उघडी अडचण नाही","pb_done":"सोडवली","uq_amt":"रक्कम (₹)","uq_noid":"मालकांनी अजून UPI ID जोडलेला नाही.","uq_need_amt":"QR कोड दाखवण्यासाठी रक्कम लिहा.","uq_scan":"{a} साठी UPI QR कोड","uq_to":"{u} ला पैसे जातील","uq_how":"ग्राहकांना कोणत्याही UPI ॲपने स्कॅन करायला सांगा, मग त्यांच्या स्क्रीनवर पेमेंट यशस्वी झाले का ते पाहा.","uq_ok":"मी ग्राहकांच्या फोनवर “पेमेंट यशस्वी” पाहिले","uq_need":"पेमेंट यशस्वी पाहिल्यावर बॉक्सवर टिक करा","ph_take":"डिलिव्हरी फोटो","ph_opt":"ऐच्छिक, उदा. ग्राहक घरी नसताना","ph_rm":"फोटो काढा","ph_alt":"डिलिव्हरी फोटो","ph_bad":"हा फोटो वापरता आला नाही. पुन्हा प्रयत्न करा.","ph_fail":"फोटो सेव्ह झाला नाही; डिलिव्हरीची नोंद झाली आहे.","ph_view":"डिलिव्हरी फोटो","ph_none":"फोटो सापडला नाही.","ph_close":"बंद करा","o_note":"डिलिव्हरी करणाऱ्यासाठी नोंद (ऐच्छिक)","o_note_ph":"उदा. तिसरा मजला, लिफ्ट नाही","rv_title":"अभिप्राय","rv_count":"{n} अभिप्राय","rv_count1":"1 अभिप्राय","rv_none":"अजून अभिप्राय नाहीत.","rv_more":"आणखी अभिप्राय","rv_less":"कमी अभिप्राय","rv_cust":"ग्राहक","rv_ask":"तुमची डिलिव्हरी कशी झाली?","rv_rate":"या डिलिव्हरीला रेटिंग द्या","rv_later":"आत्ता नको","rv_pick":"1 ते 5 स्टार निवडा","rv_aria":"5 पैकी {n} स्टार","rv_ph":"आणखी सांगा (ऐच्छिक)","rv_public":"तुमचे पहिले नाव, भाग, स्टार आणि मत सर्वांना दिसेल. तुमचा फोन नंबर आणि पत्ता नाही.","rv_send":"अभिप्राय पाठवा","rv_thanks":"तुमच्या अभिप्रायाबद्दल धन्यवाद","rv_err":"पाठवता आले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.","rv_you":"तुमचे रेटिंग: {s}","rv_sum":"{n} अभिप्रायांवरून सरासरी {a} ★","rv_manage":"अभिप्राय पाहा आणि सांभाळा","rv_hidden":"लपवलेला","rv_hide":"लपवा","rv_show":"पुन्हा दाखवा","rv_reply":"उत्तर द्या","rv_edit":"उत्तर बदला","rv_rsave":"उत्तर सेव्ह करा","rv_rdone":"उत्तर सेव्ह झाले","rv_hid_ok":"अभिप्राय लपवला","rv_show_ok":"अभिप्राय पुन्हा दाखवला","ow_tgt":"प्रत्येक डिलिव्हरी करणाऱ्याचे रोजचे लक्ष्य (जार)"}};
 ["en","hi","kn","te","mr"].forEach(function(l){var s=TS[l];for(var k in s)T[l][k]=s[k]});
+T.en.dl_nav="Delivery boy";T.hi.dl_nav="डिलीवरी बॉय";T.kn.dl_nav="ಡೆಲಿವರಿ ಬಾಯ್";T.te.dl_nav="డెలివరీ బాయ్";T.mr.dl_nav="डिलिव्हरी बॉय";
+// with the delivery code off, the delivery screen must not ask for one
+var NOCODE={en:["Open orders. At the address, tap Check my location, then mark it delivered.","At the address, tap Check my location to mark it delivered.","You are {d} away. You can mark it delivered within 200 m of the address."],
+ hi:["खुले ऑर्डर। पते पर पहुँचकर 'मेरी लोकेशन जाँचें' दबाएँ, फिर डिलीवर हुआ दबाएँ।","पते पर पहुँचकर 'मेरी लोकेशन जाँचें' दबाएँ।","आप {d} दूर हैं। पते के 200 मीटर के अंदर डिलीवर हुआ दबा सकेंगे।"],
+ kn:["ಬಾಕಿ ಆರ್ಡರ್‌ಗಳು. ವಿಳಾಸ ತಲುಪಿ 'ನನ್ನ ಸ್ಥಳ ಪರಿಶೀಲಿಸಿ' ಒತ್ತಿ, ನಂತರ ಡೆಲಿವರಿ ಆಗಿದೆ ಎಂದು ಗುರುತಿಸಿ.","ವಿಳಾಸ ತಲುಪಿ 'ನನ್ನ ಸ್ಥಳ ಪರಿಶೀಲಿಸಿ' ಒತ್ತಿ.","ನೀವು {d} ದೂರದಲ್ಲಿದ್ದೀರಿ. ವಿಳಾಸದ 200 ಮೀ ಒಳಗೆ ಡೆಲಿವರಿ ಗುರುತಿಸಬಹುದು."],
+ te:["పెండింగ్ ఆర్డర్లు. చిరునామా వద్ద 'నా లొకేషన్ చెక్ చేయండి' నొక్కి, డెలివరీ అయినట్లు గుర్తించండి.","చిరునామా వద్ద 'నా లొకేషన్ చెక్ చేయండి' నొక్కండి.","మీరు {d} దూరంలో ఉన్నారు. చిరునామాకు 200 మీ లోపల డెలివరీ గుర్తించవచ్చు."],
+ mr:["बाकी ऑर्डर. पत्त्यावर पोहोचल्यावर 'माझे स्थान तपासा' दाबा, मग डिलिव्हर झाले दाबा.","पत्त्यावर पोहोचल्यावर 'माझे स्थान तपासा' दाबा.","तुम्ही {d} दूर आहात. पत्त्याच्या 200 मीटरच्या आत डिलिव्हर झाले दाबता येईल."]};
+if(!DCODE)Object.keys(NOCODE).forEach(function(l){T[l].s_sub=NOCODE[l][0];T[l].s_noloc=NOCODE[l][1];T[l].s_far=NOCODE[l][2]});
 
 var TABS="ha_tabs", hc=null, hcAsked=false, aiBusy=false, aiTaps=0, aiTapT=0;
 var HM=/^([01]\d|2[0-3]):[0-5]\d$/;
@@ -6039,8 +6251,10 @@ function go(v){
   if(v==="plan"){dtoAuto("s");planRender()}
   if(v==="owner"){if(!rep.keep){dash.cust=null;dash.boy=null}rep.keep=false;renderDash();if(!dash.data)dashLoad()}
   if(v==="report")renderRep();
+  if(v==="owner")stmtOwner();if(v==="orders")stmtMine();
   if(v==="perf")perfOpen();if(v==="sacct"){dutyLoad();renderSacct()}if(v==="home")renderRevHome();
   if(v==="cart"&&$("cNote")&&!$("cNote").value)$("cNote").value=lsGet("ha_cnote")||"";
+  if(window.Dealer)Dealer.go(v);
   window.scrollTo(0,0);
 }
 
@@ -6051,6 +6265,8 @@ function applyLang(){
   $("callA").href="tel:+"+PHONE_INTL;
   $("waA").textContent="💬 "+t("wa");
   $("waA").href="https://wa.me/"+PHONE_INTL;
+  $("chatFab").href="https://wa.me/"+PHONE_INTL+"?text="+encodeURIComponent("Hello Hindustan Jal, ");
+  $("chatTxt").textContent={hi:"चैट",kn:"ಚಾಟ್",te:"చాట్",mr:"चॅट"}[lang]||"Chat";
   $("bSend").textContent=t("send");
   $("fbText").placeholder=t("fb_ph");
   $("cSend").textContent=t("place");if($("cNote"))$("cNote").placeholder=t("o_note_ph");
@@ -6072,6 +6288,183 @@ $("bSend").onclick=sendBulk;
 load();applyLang();authInit();hcRefresh();homeStart();
 if(window.PaaniWater&&typeof PaaniWater.checkUpdate==="function"){try{PaaniWater.checkUpdate()}catch(e){}}
 if(location.hash.length>1){var hv=location.hash.slice(1);if(document.getElementById("v-"+hv))go(hv)}
+</script>
+<script>
+// ===== Water dealers: the customer's side and the admin's approvals =====
+// Dealers run their own app ("Hindustan Jal Dealers", web-dealers/index.html); both use the same database.
+// Dealer orders are in dorders/, apart from Hindustan Jal's own orders (firestore.rules).
+var Dealer=(function(){
+  var DAY=864e5,MONTH=30*DAY;
+  var me=null,admin=false,conf={fee:0,upi:""},list=[],subs=[],gen=0;
+  var mine=[],all=[],codes={},cart={},cur=null,ordLoc=null,shopSub=null,shopProds=[];
+  function db(){return fdb}
+  function live(s){return !!s&&s.status==="approved"&&(+s.paidUntil||0)>Date.now()}
+  function on(v){var e=$("v-"+v);return !!e&&e.classList.contains("on")}
+  function img(u){return /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u||"")?u:""}
+  function btn(txt,cls,fn){var b=mk("button","btn "+cls,txt);b.type="button";if(fn)b.onclick=function(){fn(b)};return b}
+  function field(box,label,val,type,max){var l=mk("label",null,label),i=mk(type==="area"?"textarea":"input");if(type&&type!=="area")i.type=type;i.value=val||"";i.maxLength=max||120;l.appendChild(i);box.appendChild(l);return i}
+  function pnl(title){var d=mk("div","pnl");if(title)d.appendChild(mk("b",null,title));return d}
+  function money(n){return "₹"+(Math.round((+n||0)*100)/100).toLocaleString("en-IN")}
+  function num(v){var x=Math.round(parseFloat(v)*100)/100;return x>0&&x<=100000?x:null}
+  function fail(e){toast(e&&e.code==="permission-denied"?"Not allowed. Please try again later.":"Could not save. Check internet.")}
+  function link(txt,href){var a=mk("a","btn o",txt);a.href=href;return a}
+  function watch(q,fn){var g=gen;subs.push(q.onSnapshot(function(s){if(g===gen)fn(s)},function(){}))}
+  function rows(s){return s.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return (+b.t||0)-(+a.t||0)})}
+  function lines(o){return (o.items||[]).map(function(i){return i.qty+" × "+i.name}).join(", ")}
+  function words(s){return {open:"New",out:"On the way",delivered:"Delivered",cancelled:"Cancelled"}[s]||s}
+  function here(done){
+    if(!navigator.geolocation){toast("Location is not available on this phone");return}
+    toast("Finding your location…");
+    navigator.geolocation.getCurrentPosition(function(p){done({lat:p.coords.latitude,lng:p.coords.longitude})},function(){toast("Turn on location and try again")},{enableHighAccuracy:true,timeout:20000});
+  }
+
+  function stop(){
+    gen++;subs.forEach(function(f){try{f()}catch(e){}});subs=[];shopStop();
+    me=null;admin=false;list=[];mine=[];all=[];codes={};cart={};cur=null;ordLoc=null;home();
+  }
+  function user(u){
+    if(u&&me&&me.uid===u.uid)return;
+    stop();if(!u)return;me=u;var g=gen;
+    dbLoad(function(d){
+      if(!d||g!==gen)return;
+      watch(d.collection("dealers").where("status","==","approved"),function(s){list=rows(s);home();if(on("dealers"))renderList()});
+      watch(d.collection("dorders").where("uid","==",u.uid),function(s){
+        mine=rows(s);mine.forEach(function(o){if(!codes[o.id]&&(o.status==="open"||o.status==="out"))d.collection("dotp").doc(o.id).get().then(function(c){if(c.exists){codes[o.id]=c.data().code;renderMine()}},function(){})});renderMine()});
+    });
+  }
+  function owner(yes){
+    if(!yes||admin||!me)return;admin=true;
+    var g=gen;
+    db().collection("dconf").doc("app").get().then(function(s){if(g!==gen)return;var x=s.exists?s.data():{};conf={fee:+x.fee||0,upi:String(x.upi||"")};renderAdmin()},function(){});
+    watch(db().collection("dealers"),function(s){all=rows(s);renderAdmin()});
+  }
+
+  // ----- home card and the list of dealers (customers) -----
+  function liveList(){return list.filter(live)}
+  function home(){
+    var b=$("dHome");if(!b)return;
+    b.hidden=!me||(!liveList().length&&!mine.length);
+    $("dMineWrap").hidden=!mine.length;
+  }
+  function renderList(){
+    var box=$("dList");box.textContent="";
+    var own=mk("div","card");own.innerHTML='<div class="ico">💧</div><div class="grow"><b>Hindustan Jal</b><span class="note">By Hindustan Enterprises · Thane</span></div>';
+    own.appendChild(btn("Order","p sm",function(){go("products")}));box.appendChild(own);
+    var at=ordLoc;
+    var L=liveList().filter(function(s){return !me||s.id!==me.uid});
+    if(at)L.sort(function(a,b){return distM(at,a)-distM(at,b)});
+    L.forEach(function(s){
+      var c=mk("div","card"),g=mk("div","grow");c.appendChild(mk("div","ico","🏪"));
+      g.appendChild(mk("b",null,s.name));g.appendChild(mk("span","note",s.area+(at?" · "+fmtDist(distM(at,s)):"")));
+      c.appendChild(g);c.appendChild(btn("View","o sm",function(){openShop(s)}));box.appendChild(c);
+    });
+    var nb=btn("📍 Show nearest first","o full",function(){here(function(l){ordLoc=l;renderList()})});box.appendChild(nb);
+  }
+  function shopStop(){if(shopSub){try{shopSub()}catch(e){}}shopSub=null}
+  // the dealer's own items go first; the copied Hindustan Jal list (ids "<dealer>_...") goes below
+  function ownFirst(a){function hj(p){return String(p.id).indexOf(p.dealer+"_")===0?1:0}return a.sort(function(x,y){return hj(x)-hj(y)})}
+  function openShop(s){
+    shopStop();cur=s;cart={};shopProds=[];go("dshop");renderDshop();
+    shopSub=db().collection("dprod").where("dealer","==",s.id).onSnapshot(function(q){shopProds=ownFirst(rows(q));renderDshop()},function(){});
+  }
+  function renderDshop(){
+    if(!cur)return;
+    var head=$("dsHead");head.textContent="";
+    head.appendChild(mk("h3",null,cur.name));head.appendChild(mk("p","sub",cur.area+" · "+cur.addr));
+    head.appendChild(link("📞 Call dealer","tel:"+cur.phone));
+    var box=$("dsProds");box.textContent="";
+    var total=0,n=0;
+    if(!shopProds.length)box.appendChild(mk("div","empty","No products yet"));
+    shopProds.forEach(function(p){
+      var c=mk("div","card"),ic=mk("div","ico"),g=mk("div","grow");
+      if(img(p.img)){var im=mk("img");im.src=p.img;im.alt="";ic.appendChild(im)}else ic.textContent="💧";
+      g.appendChild(mk("b",null,p.name));
+      var pr=mk("span","price");if(p.mrp>p.price){pr.appendChild(mk("s","mrp","₹"+p.mrp));pr.appendChild(document.createTextNode(" "))}pr.appendChild(document.createTextNode(money(p.price)));g.appendChild(pr);
+      c.appendChild(ic);c.appendChild(g);
+      if(!p.stock){delete cart[p.id];c.appendChild(mk("span","note","Out of stock"))}
+      else{
+        var q=cart[p.id]||0,w=mk("div","qty");
+        w.appendChild(btnQ("−",function(){if(q>0)cart[p.id]=q-1;renderDshop()}));w.appendChild(mk("span",null,String(q)));
+        w.appendChild(btnQ("+",function(){if(q<500)cart[p.id]=q+1;renderDshop()}));c.appendChild(w);
+        total+=q*p.price;n+=q;
+      }
+      box.appendChild(c);
+    });
+    $("dsForm").hidden=!n;$("dsTotal").textContent=money(total);
+    if(n){
+      if(!$("dsName").value)$("dsName").value=$("cName").value||me.displayName||"";
+      if(!$("dsPhone").value)$("dsPhone").value=$("cPhone").value||lsGet("ha_phone_"+me.uid)||"";
+      if(!$("dsAddr").value)$("dsAddr").value=$("cAddr").value||"";
+    }
+    $("dsLocSt").textContent=ordLoc?"✓ Location added":"";
+  }
+  function btnQ(t_,fn){var b=mk("button",null,t_);b.type="button";b.onclick=fn;return b}
+  function place(b){
+    var nm=$("dsName").value.trim(),ph=$("dsPhone").value.trim(),ad=$("dsAddr").value.trim();
+    if(!nm||!ph||!ad){toast("Enter name, phone and address");return}
+    if(!ordLoc){toast("Tap “Use my location” first");return}
+    var items=shopProds.filter(function(p){return p.stock&&cart[p.id]>0}).slice(0,50).map(function(p){return {id:p.id,name:p.name,price:p.price,qty:cart[p.id]}});
+    if(!items.length)return;
+    var total=items.reduce(function(a,i){return a+i.price*i.qty},0),d=db(),ref=d.collection("dorders").doc(),code=otpNew(),w=d.batch();
+    w.set(d.collection("dotp").doc(ref.id),{uid:me.uid,code:code});
+    w.set(ref,{uid:me.uid,dealer:cur.id,dname:cur.name,dphone:cur.phone,t:Date.now(),items:items,total:Math.round(total*100)/100,name:nm,phone:ph,addr:ad,
+      lat:ordLoc.lat,lng:ordLoc.lng,note:$("dsNote").value.trim().slice(0,120),status:"open",boy:"",boyName:"",pay:"",dt:0,otp:""});
+    b.disabled=true;
+    w.commit().then(function(){b.disabled=false;codes[ref.id]=code;cart={};$("dsNote").value="";toast("Order sent to "+cur.name);go("dealers");renderMine()},function(e){b.disabled=false;fail(e)});
+  }
+  function renderMine(){
+    home();var box=$("dMine");if(!box)return;box.textContent="";
+    mine.slice(0,20).forEach(function(o){
+      var d=mk("div","ord"),h=mk("div","ordh");h.appendChild(mk("b",null,o.dname||"Dealer"));h.appendChild(mk("span",null,fmt(o.t)));d.appendChild(h);
+      d.appendChild(mk("div","meta",lines(o)));
+      var tot=mk("div","ot");tot.appendChild(mk("span",null,words(o.status)));tot.appendChild(mk("span",null,money(o.total)));d.appendChild(tot);
+      if((o.status==="open"||o.status==="out")&&DCODE&&codes[o.id]){var c=mk("div","ocode");c.appendChild(mk("span",null,"Tell this code to the delivery boy only when you get the water"));c.appendChild(mk("b",null,codes[o.id]));d.appendChild(c)}
+      if(o.status==="open"||o.status==="out")d.appendChild(link("📞 Call dealer","tel:"+o.dphone));
+      if(o.status==="open")d.appendChild(btn("Cancel order","o full",function(b){tap2(b,"dc"+o.id,function(){db().collection("dorders").doc(o.id).update({status:"cancelled"}).catch(fail)})}));
+      box.appendChild(d);
+    });
+  }
+
+  // ----- admin: dealer requests, fee -----
+  function renderAdmin(){
+    var box=$("owDealers");if(!box)return;
+    if(box.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+    box.textContent="";var d=db();
+    var up=function(s,x){d.collection("dealers").doc(s.id).update(x).then(function(){toast("Saved")},fail)};
+    if(!all.length)box.appendChild(mk("p","note","No dealer has registered yet."));
+    all.forEach(function(s){
+      var c=mk("div","ord"),h=mk("div","ordh");h.appendChild(mk("b",null,s.name));h.appendChild(mk("span",null,s.status==="pending"?"New request":s.status==="blocked"?"Blocked":live(s)?"Open till "+dShort(s.paidUntil):"Fee due"));c.appendChild(h);
+      c.appendChild(mk("div","meta",s.owner+" · "+s.phone));c.appendChild(mk("div","meta",s.addr+" · delivers: "+s.area));
+      c.appendChild(mk("div","meta","FSSAI "+s.fssai+" · BIS "+s.bis));
+      var pics=mk("div");
+      c.appendChild(btn("View licences","o full",function(b){b.disabled=true;d.collection("dlic").doc(s.id).get().then(function(l){pics.textContent="";var x=l.data()||{};[x.fssai,x.bis].forEach(function(u){if(img(u)){var im=mk("img");im.src=u;im.alt="Licence";im.style.width="100%";im.style.marginTop="8px";pics.appendChild(im)}})},fail)}));
+      c.appendChild(pics);
+      c.appendChild(link("🗺️ Shop on map",mapsUrl({lat:+s.lat,lng:+s.lng})));
+      var r=mk("div","btn2");
+      if(s.status!=="approved")r.appendChild(btn("Approve","g",function(b){tap2(b,"ap"+s.id,function(){up(s,{status:"approved",paidUntil:Math.max(+s.paidUntil||0,Date.now()+MONTH)})})}));
+      else r.appendChild(btn("Mark fee paid (+30 days)","p",function(b){tap2(b,"fp"+s.id,function(){up(s,{paidUntil:Math.max(+s.paidUntil||0,Date.now())+MONTH})})}));
+      if(s.status!=="blocked")r.appendChild(btn(s.status==="pending"?"Reject":"Block","o",function(b){tap2(b,"bk"+s.id,function(){up(s,{status:"blocked"})})}));
+      c.appendChild(r);box.appendChild(c);
+    });
+    var p=pnl("Monthly fee for dealers");
+    var fee=field(p,"Fee per month (₹)",conf.fee||"","number",6),upi=field(p,"Your UPI ID (dealers pay here)",conf.upi,"",60);
+    p.appendChild(btn("Save","p full",function(){
+      var f=Math.round(+fee.value||0),u=upi.value.trim();
+      if(f<0||f>100000||(u&&!UPI_RE.test(u))){toast("Check the fee and UPI ID");return}
+      d.collection("dconf").doc("app").set({fee:f,upi:u,t:Date.now()}).then(function(){conf={fee:f,upi:u};document.activeElement.blur();toast("Saved")},fail);
+    }));
+    box.appendChild(p);
+  }
+
+  function view(v){
+    if(v==="dealers"){renderList();renderMine()}
+    if(v!=="dshop")shopStop();
+    if(v==="owner"&&admin)renderAdmin();
+  }
+  $("dsLoc").onclick=function(){here(function(l){ordLoc=l;$("dsLocSt").textContent="✓ Location added"})};
+  $("dsSend").onclick=function(){place(this)};
+  return {user:user,owner:owner,go:view};
+})();
 </script>
 <script>
 /* website only: a delivery boy's account is signed out here with a note to use the Android app (the owner stays signed in) */
