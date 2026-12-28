@@ -1120,7 +1120,7 @@ function prodCard(p){
   if(p.price==null){var a=d.querySelector(".callp");a.textContent="📞 "+t("rate_wa");a.href="tel:+"+PHONE_INTL}
   else d.querySelector("small").textContent=t("per")+" "+UNIT_L[lang][p.unit];
   if(off)d.querySelector(".offtag").textContent=t("p_save").replace("{n}",p.mrp-p.price);
-  if(p.unit!=="tanker")d.querySelector(".inc").textContent=t("p_deliv");
+  var ic=d.querySelector(".inc");if(ic)ic.textContent=t("p_deliv");   // only priced cards have it
   var b=d.querySelector("button");b.textContent=t("add");
   b.onclick=function(){addItem(p.id,p.en,p.price)};
   return d;
@@ -1139,6 +1139,7 @@ function topCard(p){
   }
   return d;
 }
+function cardIn(box,f,p){try{box.appendChild(f(p))}catch(e){console.error("product card",p&&p.id,e)}}
 function renderProducts(){
   var L=OTHER_L[lang]||OTHER_L.en;
   ["homeList","prodList"].forEach(function(id){
@@ -1146,18 +1147,18 @@ function renderProducts(){
     var vis=OWN.filter(function(p){return !p.hide}),top=[],rest=[];
     TOP_IDS.forEach(function(k){vis.forEach(function(p){if(p.id===k)top.push(p)})});
     vis.forEach(function(p){if(TOP_IDS.indexOf(p.id)<0)rest.push(p)});
-    if(!top.length){rest.forEach(function(p){box.appendChild(prodCard(p))});return}
-    top.forEach(function(p){box.appendChild(topCard(p))});
+    if(!top.length){rest.forEach(function(p){cardIn(box,prodCard,p)});return}
+    top.forEach(function(p){cardIn(box,topCard,p)});
     if(Object.keys(cart).some(function(k){return cart[k].qty>0})){
       var o=mk("button","btn p full","🛒 "+L[1]);o.type="button";o.style.marginBottom="10px";o.onclick=function(){go("cart")};box.appendChild(o);
     }
     if(!rest.length)return;
     var t_=mk("button","btn o full",L[0]+(showOther?" ▴":" ▾"));t_.type="button";t_.style.marginBottom="10px";
     t_.setAttribute("aria-expanded",showOther?"true":"false");t_.onclick=function(){showOther=!showOther;renderProducts()};box.appendChild(t_);
-    if(showOther)rest.forEach(function(p){box.appendChild(prodCard(p))});
+    if(showOther)rest.forEach(function(p){cardIn(box,prodCard,p)});
   });
   var tb=$("tankList");tb.textContent="";
-  TANKERS.forEach(function(p){if(!p.hide)tb.appendChild(prodCard(p))});
+  TANKERS.forEach(function(p){if(!p.hide)cardIn(tb,prodCard,p)});
 }
 
 function renderCart(){
@@ -1206,7 +1207,7 @@ function orderLine(o){
 function renderOrders(){
   var box=$("ordList");box.textContent="";
   var a=loadOrders();
-  renderStaff();acctMine(a);stmtMineDraw();
+  renderStaff();acctMine(ordOnline?a.filter(function(o){return o.oid&&ordOnline[o.oid]}):a);stmtMineDraw();   // the boxes count what the statement counts
   if(stF.y)a=a.filter(function(o){return stMatch(o.dt||o.t)});
   if(!a.length){box.appendChild(mk("div","empty",stF.y?stFL()[5]:t("ord_empty")));return}
   a.forEach(function(o){
@@ -1367,6 +1368,7 @@ function sendBulk(){
 // otp/{id}    = {uid,code}  the 4-digit delivery code; only the customer can read it. The database accepts
 //               "delivered" only when the code the delivery person types matches it.
 // staff/{uid} = {name}      delivery staff, added by the owner in the Firebase console (README).
+var ordFresh=false,ordOk={};   // the list came from the server (not the offline copy); orders the server has confirmed
 var ordOnline=null,ordUnsub=null,ordCodeAsk={},isStaff=false,staffUnsub=null,staffOrders=[],staffHere=null,staffTries={},staffTyped={};
 var NEAR_M=200;
 function ordShort(id){return String(id||"").slice(0,6).toUpperCase()}
@@ -1389,7 +1391,7 @@ function ordOnlineSave(o,x){
 }
 function ordStop(){
   [ordUnsub,staffUnsub].forEach(function(f){if(f){try{f()}catch(e){}}});
-  ordUnsub=staffUnsub=null;ordOnline=null;ordCodeAsk={};isStaff=false;staffOrders=[];staffHere=null;staffTries={};staffTyped={};staffName="";
+  ordUnsub=staffUnsub=null;ordOnline=null;ordFresh=false;ordOk={};ordCodeAsk={};isStaff=false;staffOrders=[];staffHere=null;staffTries={};staffTyped={};staffName="";
   extraStop();renderStaff();ownOpenStop();stOwn=null;stMine=null;stWho="";stAll=false;stF={y:0,m:0,d:0};if($("owStmt")){$("owStmt").textContent="";$("myStmt").textContent="";$("stFilt").textContent="";$("stFilt").hidden=true}ordRole={s:0,o:0};ordNative(true);
 }
 function ordStart(){
@@ -1397,7 +1399,8 @@ function ordStart(){
   if(!fdb||!curUser)return;
   var me=curUser.uid;
   ordUnsub=fdb.collection("orders").where("uid","==",me).onSnapshot(function(q){
-    ordOnline={};q.docs.forEach(function(d){ordOnline[d.id]=d.data()});ordMerge();
+    ordOnline={};ordOk={};q.docs.forEach(function(d){ordOnline[d.id]=d.data();if(!d.metadata.hasPendingWrites)ordOk[d.id]=1});
+    ordFresh=!q.metadata.fromCache;ordMerge();
   },function(){});
   cfgListen();subListen(me);ownerCheck(me);peopleSave(curUser);
   fdb.collection("staff").doc(me).get().then(function(s){
@@ -1426,13 +1429,21 @@ function ordSync(o,x){
   return f()!==b;
 }
 // this phone's order list follows the database: "Delivered" set by the delivery person, orders from another phone
+// orders saved on this phone before 1.0-64 have no "confirmed" mark; those the database had once count as confirmed
+function svSince(){var v=+lsGet("ha_sv_since");if(!v){v=Date.now();lsSet("ha_sv_since",String(v))}return v}
 function ordMerge(){
   if(!ordOnline)return;
   var a=loadOrders(),seen={},changed=false;
   a.forEach(function(o){
     if(!o.oid)return;seen[o.oid]=1;var x=ordOnline[o.oid];
     if(x&&ordSync(o,x))changed=true;
+    if(x&&ordOk[o.oid]&&!o.sv){o.sv=1;changed=true}
   });
+  // an order the database had confirmed and no longer has was deleted there: it goes from this phone too.
+  // Only from a list fresh from the server; an order still on its way (no network yet) stays.
+  if(ordFresh){var n0=a.length,since=svSince();
+    a=a.filter(function(o){return !o.oid||ordOnline[o.oid]||!(o.sv||("acName" in o)&&o.t<since)});
+    if(a.length!==n0)changed=true}
   Object.keys(ordOnline).forEach(function(id){
     if(seen[id])return;var x=ordOnline[id];changed=true;
     var n={t:+x.t||0,type:"order",items:Array.isArray(x.items)?x.items:[],total:+x.total||0,brand:!!x.brand,addr:String(x.addr||""),oid:id};
@@ -1555,7 +1566,7 @@ function acStats(L,sub){
     if(o.st==="cancelled")return;
     s.n++;
     if(o.type==="bulk"||o.st!=="delivered")return;
-    var j=0;o.items.forEach(function(it){if(it.id==="c20")j+=+it.qty||0});
+    var j=jar20Qty(o.items);
     s.jars+=j;s.back+=o.jb;
     var due=oDue(o);s.paid+=oGot(o);s.pend+=due;
     if(due>0){s.dueL.push(o);if(o.claim){s.claimed++;if(o.claimAt>=s.claimAt){s.claim=o.claim;s.claimAt=o.claimAt}}}
@@ -2996,7 +3007,7 @@ function repCustBlocks(L,who,R){
   var s={jars:0,jb:0,val:0,cash:0,upi:0,due:0};
   inP.forEach(function(o){
     if(o.st!=="delivered")return;
-    o.items.forEach(function(it){if(it.id==="c20")s.jars+=+it.qty||0});
+    s.jars+=jar20Qty(o.items);
     s.jb+=+o.jb||0;s.val+=+o.total||0;s.due+=oDue(o);
     oRcpts(o).forEach(function(r){s[r.m]+=r.a});
   });
@@ -3027,7 +3038,7 @@ function repOwnBlocks(D,R){
   var s={val:0,jars:0,jb:0,cash:0,upi:0,dueP:0,dueAll:0,pdl:0};
   dl.forEach(function(o){
     s.val+=+o.total||0;s.jb+=+o.jb||0;s.dueP+=oDue(o);if(o.kind==="sub")s.pdl++;
-    (o.items||[]).forEach(function(it){if(it.id==="c20")s.jars+=+it.qty||0});
+    s.jars+=jar20Qty(o.items);
   });
   D.rec.forEach(function(o){if(o.status==="delivered")oRcpts(o).forEach(function(r){if(inR(r.t))s[r.m]+=r.a})});
   D.pend.forEach(function(o){s.dueAll+=oDue(o)});
@@ -4201,7 +4212,14 @@ function sdActs(d,o,at){
   if(o.phone)d.appendChild(mk("div","meta","📞 "+o.phone));
 }
 // empty jars at the customer's home
-function c20Of(o){var n=0;(Array.isArray(o.items)?o.items:[]).forEach(function(it){if(it.id==="c20")n+=+it.qty||0});return n}
+// 20 litre jars: the Bisleri jar and any product of type jar named 20 litre (like the "20-liter jar")
+function isJar20(it){
+  if(!it)return false;if(it.id==="c20")return true;
+  var p=OWN.filter(function(q){return q.id===it.id})[0],n=String(p&&p.en||it.name||"");
+  return (p?p.unit==="jar":/jar/i.test(n))&&/(^|\D)20\s*-?\s*(l\b|lit|ltr)/i.test(n);
+}
+function jar20Qty(items){var n=0;(Array.isArray(items)?items:[]).forEach(function(it){if(isJar20(it))n+=+it.qty||0});return n}
+function c20Of(o){return jar20Qty(o.items)}
 function jarGet(uid,cb){
   if(typeof jarC[uid]==="number"){cb(jarC[uid]);return}
   if(!fdb){cb(0);return}
