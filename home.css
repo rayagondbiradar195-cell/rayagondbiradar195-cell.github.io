@@ -248,7 +248,8 @@ footer a{color:#fff}
 /* poster under the hero (2026-12-29) */
 .poster{background:var(--water);padding:56px 0}
 .poster .wrap{display:flex;flex-direction:column;align-items:center;gap:24px}
-.pcard{margin:0;width:min(520px,92vw);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(11,42,74,.55);background:#fff}
+.pcard{margin:0;width:100%;max-width:1072px;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(11,42,74,.55);background:#fff}
 .pcard img{display:block;width:100%;height:auto}
+@media (max-width:760px){.pcard{max-width:520px}}
 .pacts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 @media (max-width:600px){.poster{padding:32px 0}.pacts .btn{flex:1 1 100%}}
