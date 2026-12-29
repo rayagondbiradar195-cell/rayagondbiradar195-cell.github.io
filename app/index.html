@@ -267,6 +267,7 @@ details.wd summary{font-weight:700;color:var(--blue2);padding:8px 0;cursor:point
 .tab li.done label{color:var(--mute);text-decoration:line-through}
 .ai #hAiOut{white-space:pre-line;font-size:15px;line-height:1.5;margin:10px 0 4px}
 .ai #hAiOut:empty{display:none}
+.ai #hAiRep{margin:4px 0 8px}
 #aiBox{position:fixed;inset:0;z-index:40;background:rgba(10,30,50,.55);display:none;align-items:center;justify-content:center;padding:18px}
 #aiBox.on{display:flex}
 /* 2.1: monthly plan, account, delivery payment, owner dashboard */
@@ -338,6 +339,7 @@ details.wd summary{font-weight:700;color:var(--blue2);padding:8px 0;cursor:point
 .stf{display:flex;gap:8px;margin:10px 0 4px}.stf select{flex:1;min-width:0;padding:10px 6px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit}.stf select:disabled{opacity:.45}
 .stt tr.stnd td{color:var(--mute)}.stnote{font-size:11.5px;color:var(--mute);margin:-6px 0 12px}
 .dueban{display:flex;gap:8px;align-items:flex-start;background:#fff8e6;border:1px solid #f0c75e;border-radius:14px;padding:12px 8px 12px 14px;margin:10px 0}
+.dueban[hidden]{display:none}
 .dueban .grow>div{margin:3px 0 9px;font-size:14px}
 .dueban .dbx{background:none;border:0;font-size:24px;line-height:1;color:var(--mute);padding:0 6px;min-width:34px;min-height:34px;cursor:pointer}
 .stn{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;font:inherit;font-weight:700;cursor:pointer}
@@ -898,6 +900,7 @@ a.btn.full{display:flex}
       <p class="sub" data-t="h_ai_sub"></p>
       <button type="button" class="btn p full" id="hAiGo" data-t="h_ai_go"></button>
       <p id="hAiOut" aria-live="polite"></p>
+      <button type="button" class="btn o" id="hAiRep" hidden data-t="h_ai_report"></button>
       <p class="note" data-t="h_ai_note"></p>
       <button type="button" class="lnk" id="hAiKey" data-t="h_ai_keyset"></button>
     </div>
@@ -5893,7 +5896,7 @@ en:{health:"Health",w_title:"Water & health",tank_title:"Water tanker",tank_sub:
  h_food:"Food log",h_food_sub:"Note your meals and calories for today.",h_food_name:"Meal or food",h_food_kcal:"Calories (kcal)",h_food_none:"No meals added today.",
  h_food_total:"Today: {n} kcal",h_food_bad:"Enter the meal and calories between 1 and 5000",
  h_ai:"Analyze my day with AI",h_ai_sub:"Claude reads today's water, steps, tablets and meals and gives a few tips.",h_ai_go:"Analyze my day",h_ai_wait:"Thinking...",
- h_ai_note:"AI tips are general wellness ideas, not medical advice.",h_ai_keyt:"Claude API key",
+ h_ai_note:"AI tips are general wellness ideas, not medical advice.",h_ai_report:"⚑ Report this answer",h_ai_rep_msg:"I want to report this AI answer in the Hindustan Jal app:",h_ai_keyt:"Claude API key",
  h_ai_keysub:"Paste your Anthropic API key from console.anthropic.com. It is stored only on this phone and sent only to Anthropic. Each analysis costs about 1 to 2 US cents.",
  h_ai_keyset:"Change or remove API key",h_ai_remove:"Remove key",h_ai_bad_key:"This doesn't look like an Anthropic API key (it starts with sk-ant-).",
  h_ai_saved:"API key saved",h_ai_removed:"API key removed",h_ai_e_key:"The API key was rejected. Check it and save it again.",h_ai_e_perm:"This API key is not allowed to use Claude.",
@@ -5912,7 +5915,7 @@ hi:{health:"सेहत",w_title:"पानी और सेहत",tank_title:
  h_food:"खाने का रिकॉर्ड",h_food_sub:"आज का खाना और कैलोरी लिखें।",h_food_name:"खाना",h_food_kcal:"कैलोरी (kcal)",h_food_none:"आज अभी कोई खाना नहीं जोड़ा।",
  h_food_total:"आज: {n} kcal",h_food_bad:"खाने का नाम और 1 से 5000 के बीच कैलोरी लिखें",
  h_ai:"AI से मेरे दिन का विश्लेषण",h_ai_sub:"Claude आज का पानी, कदम, टैबलेट और खाना देखकर कुछ सुझाव देता है।",h_ai_go:"मेरे दिन का विश्लेषण करें",h_ai_wait:"सोच रहा है...",
- h_ai_note:"AI सुझाव सामान्य सेहत के विचार हैं, डॉक्टरी सलाह नहीं।",h_ai_keyt:"Claude API key",
+ h_ai_note:"AI सुझाव सामान्य सेहत के विचार हैं, डॉक्टरी सलाह नहीं।",h_ai_report:"⚑ इस जवाब की शिकायत करें",h_ai_rep_msg:"Hindustan Jal ऐप के इस AI जवाब की शिकायत:",h_ai_keyt:"Claude API key",
  h_ai_keysub:"console.anthropic.com से अपनी Anthropic API key पेस्ट करें। यह सिर्फ़ इसी फ़ोन में रहती है और सिर्फ़ Anthropic को भेजी जाती है। हर विश्लेषण का खर्च लगभग 1 से 2 US सेंट है।",
  h_ai_keyset:"API key बदलें या हटाएँ",h_ai_remove:"Key हटाएँ",h_ai_bad_key:"यह Anthropic API key नहीं लगती (यह sk-ant- से शुरू होती है)।",
  h_ai_saved:"API key सहेजी गई",h_ai_removed:"API key हटा दी गई",h_ai_e_key:"API key अस्वीकार हुई। जाँचकर फिर से सहेजें।",h_ai_e_perm:"इस API key से Claude इस्तेमाल करने की अनुमति नहीं है।",
@@ -5931,7 +5934,7 @@ kn:{health:"ಆರೋಗ್ಯ",w_title:"ನೀರು ಮತ್ತು ಆರೋ�
  h_food:"ಆಹಾರ ದಾಖಲೆ",h_food_sub:"ಇಂದಿನ ಊಟ ಮತ್ತು ಕ್ಯಾಲೊರಿಗಳನ್ನು ಬರೆಯಿರಿ.",h_food_name:"ಊಟ ಅಥವಾ ಆಹಾರ",h_food_kcal:"ಕ್ಯಾಲೊರಿ (kcal)",h_food_none:"ಇಂದು ಇನ್ನೂ ಯಾವುದೇ ಊಟ ಸೇರಿಸಿಲ್ಲ.",
  h_food_total:"ಇಂದು: {n} kcal",h_food_bad:"ಊಟದ ಹೆಸರು ಮತ್ತು 1 ರಿಂದ 5000 ನಡುವಿನ ಕ್ಯಾಲೊರಿ ನಮೂದಿಸಿ",
  h_ai:"AI ಮೂಲಕ ನನ್ನ ದಿನದ ವಿಶ್ಲೇಷಣೆ",h_ai_sub:"Claude ಇಂದಿನ ನೀರು, ಹೆಜ್ಜೆಗಳು, ಮಾತ್ರೆಗಳು ಮತ್ತು ಊಟವನ್ನು ನೋಡಿ ಕೆಲವು ಸಲಹೆಗಳನ್ನು ನೀಡುತ್ತದೆ.",h_ai_go:"ನನ್ನ ದಿನವನ್ನು ವಿಶ್ಲೇಷಿಸಿ",h_ai_wait:"ಯೋಚಿಸುತ್ತಿದೆ...",
- h_ai_note:"AI ಸಲಹೆಗಳು ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಸಲಹೆಗಳು, ವೈದ್ಯಕೀಯ ಸಲಹೆ ಅಲ್ಲ.",h_ai_keyt:"Claude API key",
+ h_ai_note:"AI ಸಲಹೆಗಳು ಸಾಮಾನ್ಯ ಆರೋಗ್ಯ ಸಲಹೆಗಳು, ವೈದ್ಯಕೀಯ ಸಲಹೆ ಅಲ್ಲ.",h_ai_report:"⚑ ಈ ಉತ್ತರವನ್ನು ವರದಿ ಮಾಡಿ",h_ai_rep_msg:"Hindustan Jal ಆಪ್‌ನ ಈ AI ಉತ್ತರದ ಬಗ್ಗೆ ದೂರು:",h_ai_keyt:"Claude API key",
  h_ai_keysub:"console.anthropic.com ನಿಂದ ನಿಮ್ಮ Anthropic API key ಅಂಟಿಸಿ. ಇದು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ ಮತ್ತು Anthropic ಗೆ ಮಾತ್ರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ಪ್ರತಿ ವಿಶ್ಲೇಷಣೆಗೆ ಸುಮಾರು 1 ರಿಂದ 2 US ಸೆಂಟ್ ಖರ್ಚಾಗುತ್ತದೆ.",
  h_ai_keyset:"API key ಬದಲಿಸಿ ಅಥವಾ ತೆಗೆಯಿರಿ",h_ai_remove:"Key ತೆಗೆಯಿರಿ",h_ai_bad_key:"ಇದು Anthropic API key ಎಂದು ಕಾಣುತ್ತಿಲ್ಲ (ಅದು sk-ant- ನಿಂದ ಆರಂಭವಾಗುತ್ತದೆ).",
  h_ai_saved:"API key ಉಳಿಸಲಾಗಿದೆ",h_ai_removed:"API key ತೆಗೆಯಲಾಗಿದೆ",h_ai_e_key:"API key ತಿರಸ್ಕರಿಸಲಾಗಿದೆ. ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಉಳಿಸಿ.",h_ai_e_perm:"ಈ API key ಗೆ Claude ಬಳಸಲು ಅನುಮತಿ ಇಲ್ಲ.",
@@ -5950,13 +5953,13 @@ te:{health:"ఆరోగ్యం",w_title:"నీరు & ఆరోగ్యం
  h_food:"ఆహార నమోదు",h_food_sub:"ఈ రోజు భోజనం, కేలరీలు రాయండి.",h_food_name:"భోజనం లేదా ఆహారం",h_food_kcal:"కేలరీలు (kcal)",h_food_none:"ఈ రోజు ఇంకా భోజనం జోడించలేదు.",
  h_food_total:"ఈ రోజు: {n} kcal",h_food_bad:"భోజనం పేరు, 1 నుండి 5000 మధ్య కేలరీలు నమోదు చేయండి",
  h_ai:"AI తో నా రోజు విశ్లేషణ",h_ai_sub:"Claude ఈ రోజు నీరు, అడుగులు, మాత్రలు, భోజనాన్ని చూసి కొన్ని సూచనలు ఇస్తుంది.",h_ai_go:"నా రోజును విశ్లేషించండి",h_ai_wait:"ఆలోచిస్తోంది...",
- h_ai_note:"AI సూచనలు సాధారణ ఆరోగ్య సలహాలు మాత్రమే, వైద్య సలహా కాదు.",h_ai_keyt:"Claude API key",
+ h_ai_note:"AI సూచనలు సాధారణ ఆరోగ్య సలహాలు మాత్రమే, వైద్య సలహా కాదు.",h_ai_report:"⚑ ఈ సమాధానాన్ని రిపోర్ట్ చేయండి",h_ai_rep_msg:"Hindustan Jal యాప్‌లోని ఈ AI సమాధానంపై ఫిర్యాదు:",h_ai_keyt:"Claude API key",
  h_ai_keysub:"console.anthropic.com నుండి మీ Anthropic API key పేస్ట్ చేయండి. ఇది ఈ ఫోన్‌లో మాత్రమే ఉంటుంది, Anthropic కు మాత్రమే పంపబడుతుంది. ప్రతి విశ్లేషణకు సుమారు 1 నుండి 2 US సెంట్లు ఖర్చవుతుంది.",
  h_ai_keyset:"API key మార్చండి లేదా తొలగించండి",h_ai_remove:"Key తొలగించండి",h_ai_bad_key:"ఇది Anthropic API key లా లేదు (అది sk-ant- తో మొదలవుతుంది).",
  h_ai_saved:"API key సేవ్ అయింది",h_ai_removed:"API key తొలగించబడింది",h_ai_e_key:"API key తిరస్కరించబడింది. చూసి మళ్లీ సేవ్ చేయండి.",h_ai_e_perm:"ఈ API key తో Claude ఉపయోగించడానికి అనుమతి లేదు.",
  h_ai_e_rate:"చాలా అభ్యర్థనలు. ఒక నిమిషం తర్వాత ప్రయత్నించండి.",h_ai_e_busy:"Claude ఇప్పుడు బిజీగా ఉంది. కొంతసేపటి తర్వాత ప్రయత్నించండి.",h_ai_e_net:"ఇంటర్నెట్ లేదు. మళ్లీ ప్రయత్నించండి.",
  h_ai_e_refused:"Claude ఈసారి సమాధానం ఇవ్వలేకపోయింది. తర్వాత ప్రయత్నించండి.",h_ai_e_other:"ఏదో పొరపాటు జరిగింది:"},
-mr:{"health":"आरोग्य","w_title":"पाणी आणि आरोग्य","tank_title":"पाण्याचा टँकर","tank_sub":"घरे, अपार्टमेंट, बांधकाम साइट आणि समारंभांसाठी. दर आणि डिलिव्हरीची वेळ WhatsApp वर निश्चित केली जाईल.","brand_note":"“दरासाठी कॉल करा” असलेल्या वस्तूंचा दर डिलिव्हरीपूर्वी फोन किंवा WhatsApp वर सांगितला जाईल.","h_hc":"Health Connect मधून पावले","h_hc_sub":"तुमच्या फोनमधील Health Connect मधून आजची पावले आणि इतर ॲप्समध्ये नोंदवलेले पाणी पहा.","h_steps":"आजची पावले","h_hc_water":"मि.ली. पाणी (इतर ॲप्स)","h_hc_connect":"Health Connect जोडा","h_hc_install":"Health Connect इंस्टॉल करा","h_hc_installmsg":"आधी Play Store मधून Health Connect इंस्टॉल किंवा अपडेट करा.","h_hc_need":"तुमची पावले आणि पाणी वाचण्यासाठी Hindustan Jal ला परवानगी द्या. हे तुमच्या फोनमध्येच राहते.","h_hc_open":"Health Connect सेटिंग्ज उघडा","h_hc_denied":"परवानगी मिळाली नाही. तुम्ही Health Connect सेटिंग्जमध्ये परवानगी देऊ शकता.","h_hc_refresh":"पुन्हा पहा","h_hc_err":"Health Connect वाचता आले नाही. पुन्हा प्रयत्न करा.","h_tabs":"गोळ्यांचे रिमाइंडर","h_tabs_sub":"तुमच्या गोळ्या जोडा आणि रोज त्यांच्या वेळी रिमाइंडर मिळवा. घेतल्यावर टिक करा.","h_tab_name":"गोळीचे नाव","h_tab_time":"वेळ","h_tab_add":"गोळी जोडा","h_tab_none":"अजून कोणतीही गोळी जोडलेली नाही.","h_tab_need":"गोळीचे नाव टाका","h_tab_saved":"गोळीचा रिमाइंडर जोडला","h_tab_taken":"घेतली","h_tab_note":"हा फक्त रिमाइंडर आहे. औषधे डॉक्टरांच्या सल्ल्यानुसारच घ्या. काही फोनमध्ये रिमाइंडर काही मिनिटे उशिरा येऊ शकतात.","h_tab_notif_t":"गोळी घेण्याची वेळ 💊","h_tab_notif_b":"{name}: आता घ्या, मग Hindustan Jal मध्ये टिक करा.","h_food":"आहार नोंद","h_food_sub":"आजचे जेवण आणि कॅलरी लिहा.","h_food_name":"जेवण किंवा पदार्थ","h_food_kcal":"कॅलरी (kcal)","h_food_none":"आज अजून कोणतेही जेवण जोडलेले नाही.","h_food_total":"आज: {n} kcal","h_food_bad":"जेवणाचे नाव आणि 1 ते 5000 दरम्यान कॅलरी टाका","h_ai":"AI ने माझ्या दिवसाचे विश्लेषण","h_ai_sub":"Claude आजचे पाणी, पावले, गोळ्या आणि जेवण पाहून काही सूचना देतो.","h_ai_go":"माझ्या दिवसाचे विश्लेषण करा","h_ai_wait":"विचार करत आहे...","h_ai_note":"AI सूचना या सामान्य आरोग्यविषयक कल्पना आहेत, वैद्यकीय सल्ला नाही.","h_ai_keyt":"Claude API key","h_ai_keysub":"console.anthropic.com वरून तुमची Anthropic API key पेस्ट करा. ती फक्त याच फोनमध्ये साठवली जाते आणि फक्त Anthropic ला पाठवली जाते. प्रत्येक विश्लेषणाचा खर्च सुमारे 1 ते 2 US सेंट आहे.","h_ai_keyset":"API key बदला किंवा काढा","h_ai_remove":"Key काढा","h_ai_bad_key":"ही Anthropic API key वाटत नाही (ती sk-ant- ने सुरू होते).","h_ai_saved":"API key जतन केली","h_ai_removed":"API key काढली","h_ai_e_key":"API key नाकारली गेली. तपासून पुन्हा जतन करा.","h_ai_e_perm":"या API key ला Claude वापरण्याची परवानगी नाही.","h_ai_e_rate":"खूप जास्त विनंत्या. एका मिनिटाने पुन्हा प्रयत्न करा.","h_ai_e_busy":"Claude सध्या व्यस्त आहे. थोड्या वेळाने प्रयत्न करा.","h_ai_e_net":"इंटरनेट कनेक्शन नाही. पुन्हा प्रयत्न करा.","h_ai_e_refused":"Claude या वेळी उत्तर देऊ शकला नाही. नंतर प्रयत्न करा.","h_ai_e_other":"काहीतरी चुकले:"}
+mr:{"health":"आरोग्य","w_title":"पाणी आणि आरोग्य","tank_title":"पाण्याचा टँकर","tank_sub":"घरे, अपार्टमेंट, बांधकाम साइट आणि समारंभांसाठी. दर आणि डिलिव्हरीची वेळ WhatsApp वर निश्चित केली जाईल.","brand_note":"“दरासाठी कॉल करा” असलेल्या वस्तूंचा दर डिलिव्हरीपूर्वी फोन किंवा WhatsApp वर सांगितला जाईल.","h_hc":"Health Connect मधून पावले","h_hc_sub":"तुमच्या फोनमधील Health Connect मधून आजची पावले आणि इतर ॲप्समध्ये नोंदवलेले पाणी पहा.","h_steps":"आजची पावले","h_hc_water":"मि.ली. पाणी (इतर ॲप्स)","h_hc_connect":"Health Connect जोडा","h_hc_install":"Health Connect इंस्टॉल करा","h_hc_installmsg":"आधी Play Store मधून Health Connect इंस्टॉल किंवा अपडेट करा.","h_hc_need":"तुमची पावले आणि पाणी वाचण्यासाठी Hindustan Jal ला परवानगी द्या. हे तुमच्या फोनमध्येच राहते.","h_hc_open":"Health Connect सेटिंग्ज उघडा","h_hc_denied":"परवानगी मिळाली नाही. तुम्ही Health Connect सेटिंग्जमध्ये परवानगी देऊ शकता.","h_hc_refresh":"पुन्हा पहा","h_hc_err":"Health Connect वाचता आले नाही. पुन्हा प्रयत्न करा.","h_tabs":"गोळ्यांचे रिमाइंडर","h_tabs_sub":"तुमच्या गोळ्या जोडा आणि रोज त्यांच्या वेळी रिमाइंडर मिळवा. घेतल्यावर टिक करा.","h_tab_name":"गोळीचे नाव","h_tab_time":"वेळ","h_tab_add":"गोळी जोडा","h_tab_none":"अजून कोणतीही गोळी जोडलेली नाही.","h_tab_need":"गोळीचे नाव टाका","h_tab_saved":"गोळीचा रिमाइंडर जोडला","h_tab_taken":"घेतली","h_tab_note":"हा फक्त रिमाइंडर आहे. औषधे डॉक्टरांच्या सल्ल्यानुसारच घ्या. काही फोनमध्ये रिमाइंडर काही मिनिटे उशिरा येऊ शकतात.","h_tab_notif_t":"गोळी घेण्याची वेळ 💊","h_tab_notif_b":"{name}: आता घ्या, मग Hindustan Jal मध्ये टिक करा.","h_food":"आहार नोंद","h_food_sub":"आजचे जेवण आणि कॅलरी लिहा.","h_food_name":"जेवण किंवा पदार्थ","h_food_kcal":"कॅलरी (kcal)","h_food_none":"आज अजून कोणतेही जेवण जोडलेले नाही.","h_food_total":"आज: {n} kcal","h_food_bad":"जेवणाचे नाव आणि 1 ते 5000 दरम्यान कॅलरी टाका","h_ai":"AI ने माझ्या दिवसाचे विश्लेषण","h_ai_sub":"Claude आजचे पाणी, पावले, गोळ्या आणि जेवण पाहून काही सूचना देतो.","h_ai_go":"माझ्या दिवसाचे विश्लेषण करा","h_ai_wait":"विचार करत आहे...","h_ai_note":"AI सूचना या सामान्य आरोग्यविषयक कल्पना आहेत, वैद्यकीय सल्ला नाही.","h_ai_report":"⚑ या उत्तराची तक्रार करा","h_ai_rep_msg":"Hindustan Jal ॲपमधील या AI उत्तराबद्दल तक्रार:","h_ai_keyt":"Claude API key","h_ai_keysub":"console.anthropic.com वरून तुमची Anthropic API key पेस्ट करा. ती फक्त याच फोनमध्ये साठवली जाते आणि फक्त Anthropic ला पाठवली जाते. प्रत्येक विश्लेषणाचा खर्च सुमारे 1 ते 2 US सेंट आहे.","h_ai_keyset":"API key बदला किंवा काढा","h_ai_remove":"Key काढा","h_ai_bad_key":"ही Anthropic API key वाटत नाही (ती sk-ant- ने सुरू होते).","h_ai_saved":"API key जतन केली","h_ai_removed":"API key काढली","h_ai_e_key":"API key नाकारली गेली. तपासून पुन्हा जतन करा.","h_ai_e_perm":"या API key ला Claude वापरण्याची परवानगी नाही.","h_ai_e_rate":"खूप जास्त विनंत्या. एका मिनिटाने पुन्हा प्रयत्न करा.","h_ai_e_busy":"Claude सध्या व्यस्त आहे. थोड्या वेळाने प्रयत्न करा.","h_ai_e_net":"इंटरनेट कनेक्शन नाही. पुन्हा प्रयत्न करा.","h_ai_e_refused":"Claude या वेळी उत्तर देऊ शकला नाही. नंतर प्रयत्न करा.","h_ai_e_other":"काहीतरी चुकले:"}
 };
 ["en","hi","kn","te","mr"].forEach(function(l){var s=TH[l];for(var k in s)T[l][k]=s[k]});
 
@@ -6614,7 +6617,12 @@ window.onAi=function(s){
   var r={};try{r=JSON.parse(s)}catch(e){r={ok:false,reason:"error"}}
   aiBusy=false;var b=$("hAiGo");b.disabled=false;b.textContent=t("h_ai_go");
   var map={key:"h_ai_e_key",nokey:"h_ai_e_key",perm:"h_ai_e_perm",rate:"h_ai_e_rate",busy:"h_ai_e_busy",net:"h_ai_e_net",refused:"h_ai_e_refused",empty:"h_ai_e_refused"};
+  $("hAiRep").hidden=!r.ok;
   $("hAiOut").textContent=r.ok?r.text:(map[r.reason]?t(map[r.reason]):t("h_ai_e_other")+" "+(r.detail||r.reason||""));
+};
+$("hAiRep").onclick=function(){
+  var a=$("hAiOut").textContent.trim().slice(0,700);
+  window.location.href="https://wa.me/"+PHONE_INTL+"?text="+encodeURIComponent(t("h_ai_rep_msg")+"\n\n"+a);
 };
 function aiOpen(){$("aiKeyIn").value="";$("aiErr").textContent="";$("aiClear").hidden=!aiHas();$("aiBox").classList.add("on")}
 function aiClose(){$("aiKeyIn").value="";$("aiBox").classList.remove("on")}
@@ -6633,7 +6641,7 @@ $("hHcBtn").onclick=function(){
 };
 $("hAiGo").onclick=function(){
   if(aiBusy||!window.PaaniAI)return;
-  aiBusy=true;var b=$("hAiGo");b.disabled=true;b.textContent=t("h_ai_wait");$("hAiOut").textContent="";
+  aiBusy=true;var b=$("hAiGo");b.disabled=true;b.textContent=t("h_ai_wait");$("hAiOut").textContent="";$("hAiRep").hidden=true;
   try{PaaniAI.analyze(dayLog(),lang)}catch(e){window.onAi(JSON.stringify({ok:false,reason:"error"}))}
 };
 $("wTitle").onclick=function(){
@@ -6667,14 +6675,17 @@ function go(v){
 }
 
 // ----- share the app with friends: the website (works on any phone) and the Android app download -----
-var SH_SITE="https://rayagondbiradar195-cell.github.io/",SH_APK="https://github.com/rayagondbiradar195-cell/paanidoot-download/releases/latest/download/PaaniDoot.apk";
+var SH_SITE="https://rayagondbiradar195-cell.github.io/",SH_APK="https://github.com/rayagondbiradar195-cell/paanidoot-download/releases/latest/download/PaaniDoot.apk",
+    SH_PLAY="https://play.google.com/store/apps/details?id=com.paanidoot.app";
+// installed from Google Play: share the Play link, never the APK (see Updates.fromPlay)
+function shPlay(){try{return !!(window.PaaniWater&&typeof PaaniWater.fromPlay==="function"&&PaaniWater.fromPlay())}catch(e){return false}}
 var SH_L={en:["📤 Share the app with friends","Order drinking water from Hindustan Jal: 20 litre jars and bottles delivered to your door in Thane. Order in a minute with the app:","Website","Android app"],
  hi:["📤 दोस्तों के साथ ऐप शेयर करें","Hindustan Jal से पीने का पानी मँगाइए: ठाणे में 20 लीटर जार और बोतलें सीधे घर तक। ऐप से एक मिनट में ऑर्डर करें:","वेबसाइट","Android ऐप"],
  kn:["📤 ಸ್ನೇಹಿತರೊಂದಿಗೆ ಆಪ್ ಹಂಚಿಕೊಳ್ಳಿ","Hindustan Jal ನಿಂದ ಕುಡಿಯುವ ನೀರು ತರಿಸಿ: ಠಾಣೆಯಲ್ಲಿ 20 ಲೀಟರ್ ಜಾರ್ ಮತ್ತು ಬಾಟಲಿಗಳು ಮನೆ ಬಾಗಿಲಿಗೆ. ಆಪ್ ಮೂಲಕ ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ:","ವೆಬ್‌ಸೈಟ್","Android ಆಪ್"],
  te:["📤 స్నేహితులతో యాప్ షేర్ చేయండి","Hindustan Jal నుండి తాగునీరు తెప్పించుకోండి: ఠాణేలో 20 లీటర్ జార్లు, బాటిళ్లు ఇంటి వద్దకే. యాప్‌తో ఒక్క నిమిషంలో ఆర్డర్ చేయండి:","వెబ్‌సైట్","Android యాప్"],
  mr:["📤 मित्रांसोबत ॲप शेअर करा","Hindustan Jal कडून पिण्याचे पाणी मागवा: ठाण्यात 20 लिटर जार आणि बाटल्या थेट घरी. ॲपने एका मिनिटात ऑर्डर करा:","वेबसाइट","Android ॲप"]};
 function shL(){return SH_L[lang]||SH_L.en}
-function shareText(){var L=shL();return L[1]+"\n\n🌐 "+L[2]+": "+SH_SITE+"\n📱 "+L[3]+": "+SH_APK}
+function shareText(){var L=shL();return L[1]+"\n\n🌐 "+L[2]+": "+SH_SITE+"\n📱 "+L[3]+": "+(shPlay()?SH_PLAY:SH_APK)}
 function shareApp(){
   var txt=shareText();
   if(!window.PaaniWater&&navigator.share){navigator.share({title:"Hindustan Jal",text:txt}).catch(function(){});return}

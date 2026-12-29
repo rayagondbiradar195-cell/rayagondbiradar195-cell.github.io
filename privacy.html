@@ -4,7 +4,7 @@
 <body>
 <p class="m"><a href="./">Hindustan Jal home</a></p>
 <h1>Privacy Policy</h1>
-<p class="m">Hindustan Jal (the "App"), operated by Hindustan Enterprises · Last updated: 26 December 2026</p>
+<p class="m">Hindustan Jal (the "App"), operated by Hindustan Enterprises · Last updated: 29 December 2026</p>
 
 <p>Hindustan Jal, a brand of Hindustan Enterprises, supplies all types of packaged drinking water (boxes of bottles, 5, 10 and 20 litre jars, and water tankers) and takes bulk orders for weddings and functions. This policy explains what information the App collects, why, and the choices you have. By using the App you agree to this policy.</p>
 
@@ -17,12 +17,28 @@
 <tr><td>Saved addresses (optional): the label you choose (Home, Work, Parents or your own name), flat / house number, address, landmark and map point</td><td>So you can pick a delivery address quickly, including a different address such as your parents' home. Up to 10 are kept on your phone and, when you are logged in, in your account (section 2) so they are there on a new phone. You can edit or delete each one at any time.</td></tr>
 <tr><td>Order details (items, quantities, event type, date)</td><td>To prepare and deliver your order or bulk enquiry.</td></tr>
 <tr><td>Feedback you choose to send (star rating and comment)</td><td>To improve our service. It is sent to us through WhatsApp only when you press send.</td></tr>
+<tr><td>Reviews you choose to post (1 to 5 stars and a comment of up to 300 characters, for an order that was delivered)</td><td>So other customers can see what people think of our service. A review is shown to everyone in the App with your first name and your area (section 2a).</td></tr>
+<tr><td>Payments: how each delivered order was paid (cash, UPI or still pending), the amounts and dates, and when you tap "I have paid"</td><td>To keep your account statement and the amount still due correct, and to send your bill (section 2a).</td></tr>
+<tr><td>Monthly plan (optional): the plan you choose, jars per delivery, delivery days and time, paused days, and your name, phone number, address and map point</td><td>To deliver your plan on the right days (section 2a).</td></tr>
+<tr><td>Jar deposit and empty jars: each refundable deposit amount received or returned, and how many of our empty jars are at your home</td><td>So you, our delivery staff and we know what deposit is held and how many jars to collect (section 2a).</td></tr>
 </table>
-<p>We do not collect your contacts, photos, files, microphone or camera data. We do not show advertisements and we do not sell your information.</p>
+<p>We do not collect your contacts, files or microphone data, and the App does not look at the photos on your phone. The camera is used only by our delivery staff for a delivery photo (section 2b) and by us for product pictures. We do not show advertisements and we do not sell your information.</p>
 
 <h2>2. How orders are sent</h2>
 <p>When you place an order or send a bulk enquiry, the App opens WhatsApp with a ready message containing your name, phone number, address, Google Maps location link, account email and the items you chose. The message is only sent when you press send in WhatsApp. It goes to our business number and is then subject to WhatsApp's own privacy policy.</p>
 <p><b>Orders and delivery code.</b> When you are logged in, each order (not bulk enquiries) is also saved in <b>Google Firebase Cloud Firestore</b> (Google LLC) with your name, phone number, address, the map location you chose, the items and total, and a random 4-digit delivery code. Your orders and the code are visible only to you; the order (but not the code) is also visible to our delivery staff so they can deliver it. When your water arrives you tell the code to the delivery person; their app sends it with the location of their phone at that moment, and the order is marked delivered only if the code matches and they are near your address. The time of delivery, the delivery person's account and that location are saved with the order. No SMS is sent.</p>
+
+<h2>2a. Your account, payments and deliveries</h2>
+<p><b>Customer list.</b> When you log in, the App saves your name, phone number, address and the date you joined in Cloud Firestore, so we can see who our customers are and contact you about your orders. Every login also saves its email address and name, which only we (the owner) can see, so we can add a delivery person's account to our staff list.</p>
+<p><b>Taking and delivering an order.</b> When a delivery person takes your order, their name and the time they expect to deliver are saved with the order and shown to you. You can cancel an order that has not left yet. We may also cancel an order and give the reason, which is shown to you.</p>
+<p><b>Payments and bills.</b> After delivery we, or the delivery person, record how the order was paid (cash, UPI or pending), the amounts received and when. If you tap "I have paid", that is saved with the order until we confirm it. If we have turned on bill emails, the App asks our own Google Apps Script (Google LLC) to email you the bill for an order at your account email address when you place it and when it is fully paid; the App sends only your sign-in proof and the order number, and the script reads that one order. Whether the email went out is saved with the order.</p>
+<p><b>Monthly plans.</b> If you choose a monthly plan, the plan, the number of jars, your delivery days and time, any days you pause, and your name, phone number, address and map point are saved in Cloud Firestore with a standing 4-digit delivery code that only you can see. Our delivery staff and we can see the plan so we can deliver it.</p>
+<p><b>Jar deposit and empty jars.</b> Each refundable jar deposit amount that we or a delivery person receive from you or return to you is saved, with the date and who recorded it, together with the total we hold. The number of our empty jars at your home is also saved. You, our delivery staff and we can see both.</p>
+<p><b>Reviews.</b> If you post a review of a delivered order, the stars, your comment, your first name, your area, the date and which delivery person delivered it are saved in Cloud Firestore. Everyone using the App can read reviews. We may reply to a review, hide it or show it again. To remove your review, contact us (section 11).</p>
+<p><b>Other water dealers.</b> The App may list other water dealers that we have approved. If you order from one of them, your name, phone number, address, map point, the items and a note you add are saved in Cloud Firestore and shared with that dealer and the delivery person they choose, so that they can deliver it. That dealer, not Hindustan Enterprises, then handles your order.</p>
+
+<h2>2b. If you are one of our delivery staff</h2>
+<p>When you start and end your duty, the times and that day's summary (orders, jars and money) are saved. Problems you report on an order, the cash you say you handed over, and the location of your phone when you deliver are also saved. You may take a small delivery photo with the phone's camera; it is saved with the order, can be seen by the customer of that order, by you and by us, and is deleted after 30 days. Only we (the owner) see your duty and cash records.</p>
 
 <h2>3. Information stored on your phone</h2>
 <p>The App keeps your shopping cart, language choice, phone number and your order history (the orders you sent, when you sent them, when they were delivered, and any feedback you gave) on your device so you do not have to enter them again. Orders placed while logged in are also saved online as described in section 2; your feedback stays on your phone unless you send it to us on WhatsApp.</p>
@@ -37,7 +53,7 @@
 <p>If you tap <b>Connect Health Connect</b> and allow it, the App reads two kinds of data from Android Health Connect: your <b>step count</b> and the <b>water (hydration)</b> logged by other apps, both for the current day only. The App shows them in the Health tab. It does not write anything to Health Connect, does not store this data, and does not upload, sell or share it, or use it for advertising. The only exception is the optional AI feature described below. You can withdraw access at any time in Health Connect settings. The App's use of information received from Health Connect follows the Health Connect Permissions policy, including its Limited Use requirements.</p>
 
 <h2>3b. Optional AI tips (Claude by Anthropic)</h2>
-<p>The "Analyze my day with AI" card is off unless an Anthropic API key is entered on the phone. When you tap it, the App sends a short text summary of today (time of day, water drunk and goal, steps and Health Connect water if connected, tablet names and whether taken, and meals with calories) to <b>Anthropic</b>, which runs the Claude AI model, and shows the tips it returns. Nothing is sent unless you tap the button. The API key is kept in the App's private storage on the phone and is sent only to Anthropic. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's Privacy Policy</a>. AI tips are general wellness suggestions, not medical advice.</p>
+<p>The "Analyze my day with AI" card is off unless an Anthropic API key is entered on the phone. When you tap it, the App sends a short text summary of today (time of day, water drunk and goal, steps and Health Connect water if connected, tablet names and whether taken, and meals with calories) to <b>Anthropic</b>, which runs the Claude AI model, and shows the tips it returns. Nothing is sent unless you tap the button. The API key is kept in the App's private storage on the phone and is sent only to Anthropic. See <a href="https://www.anthropic.com/legal/privacy">Anthropic's Privacy Policy</a>. AI tips are general wellness suggestions, not medical advice. Under each answer, <b>Report this answer</b> opens WhatsApp with a message to us containing that answer; it is sent only when you press send.</p>
 
 <h2>3c. Family sharing (optional)</h2>
 <p>Family sharing is off unless you turn it on. It lets a family member you choose (for example your son or daughter, using Hindustan Jal on their own phone) see your day and set your reminder times. It needs a login, and before anything is shared you must tick a box to agree.</p>
@@ -53,8 +69,9 @@
 <li><b>Google Maps</b> links are used so we can open your delivery point in Google Maps.</li>
 <li><b>WhatsApp</b> (Meta) is used to send your order to us, as described above.</li>
 <li><b>Anthropic</b> (Claude AI) receives today's health summary only when the optional AI card is used, as described above.</li>
-<li><b>Google Firebase Cloud Firestore</b> (Google LLC) stores your orders and delivery codes (section 2), your saved addresses when you are logged in (visible only to you), and the shared day and links only if you use family sharing (section 3c).</li>
-<li><b>GitHub</b> (GitHub, Inc.): when the App starts it reads a small version file from GitHub to tell you if a new version is available. GitHub can see your IP address; nothing about you is sent.</li>
+<li><b>Google Firebase Cloud Firestore</b> (Google LLC) stores your orders and delivery codes (section 2), your saved addresses when you are logged in (visible only to you), the information in sections 2a and 2b, and the shared day and links only if you use family sharing (section 3c).</li>
+<li><b>Google Apps Script</b> (Google LLC) sends bill emails, only if we have turned them on (section 2a).</li>
+<li><b>GitHub</b> (GitHub, Inc.): a copy of the App installed from our download link reads a small version file from GitHub when it starts, to tell you if a new version is available. GitHub can see your IP address; nothing about you is sent. A copy installed from <b>Google Play</b> gets its updates from Google Play instead.</li>
 </ul>
 
 <h2>4a. Our website</h2>
@@ -71,7 +88,7 @@
 </ul>
 
 <h2>6. How long we keep information</h2>
-<p>Account information and saved addresses are kept until you delete them or your account; deleting your account deletes your saved addresses too. Family sharing information is kept while you share and is removed when you stop sharing or delete your account; each day's status replaces the previous day's. Order messages and saved orders (including the delivery details) are kept by us only as long as needed to deliver your order, handle complaints and meet legal and accounting requirements, even if you delete your account; you can ask us to delete them when they are no longer needed for these purposes.</p>
+<p>Account information and saved addresses are kept until you delete them or your account; deleting your account deletes your saved addresses too. Family sharing information is kept while you share and is removed when you stop sharing or delete your account; each day's status replaces the previous day's. Order messages and saved orders (including the delivery details), payments, monthly plans and jar deposit records are kept by us only as long as needed to deliver your orders, handle complaints, return your deposit and meet legal and accounting requirements, even if you delete your account; you can ask us to delete them when they are no longer needed for these purposes. Reviews are kept until you ask us to remove them or we remove them. Delivery photos are deleted after 30 days.</p>
 
 <h2>7. Your choices and deleting your account</h2>
 <p>You can delete your account at any time inside the App: open <b>Home</b>, tap <b>Delete account</b>, and enter your password. You can also ask us to delete it, see <a href="delete-account.html">how to delete your account</a>. You may also ask us to correct or delete other information we hold about you.</p>
