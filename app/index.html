@@ -1067,7 +1067,7 @@ var PHONE_SHOW = "+91 95183 11845";
 var FIREBASE_CONFIG = {apiKey:"AIzaSyC9TAXMhY5ZOHTYIwbJUTq7_-HqxFpOpw4",authDomain:"hindustan-amruth.firebaseapp.com",projectId:"hindustan-amruth",storageBucket:"hindustan-amruth.firebasestorage.app",messagingSenderId:"24558846599",appId:"1:24558846599:web:17be8910fe7e98553a6e22"};
 // Delivery code: switched off for now. Set to true to ask for the 4 digit code again (and restore the database rule).
 var DCODE=false;
-var OWN = [   // price:null shows "Call for price"; mrp shows a crossed-out price; inc: home delivery included
+var OWN = [   // price:null shows "Call for price"; mrp shows a crossed-out price; inc: home delivery included; pkt: the line under the name (default "pkg")
   {id:"p200", icon:"img/p200.webp", en:"200 ml bottles, box of 48", price:250, unit:"box", pkg:1},
   {id:"p250", icon:"img/p250.webp", en:"250 ml bottles, box of 48", price:290, unit:"box", pkg:1},
   {id:"p500", icon:"img/p500.webp", en:"500 ml bottles, box of 24", price:200, mrp:240, unit:"box", pkg:1},
@@ -1075,7 +1075,7 @@ var OWN = [   // price:null shows "Call for price"; mrp shows a crossed-out pric
   {id:"p2",   icon:"img/p2.webp", en:"2 litre bottles, box of 9", price:270, unit:"box", pkg:1},
   {id:"j5",   icon:"img/j5.webp", en:"5 litre jar", price:null, unit:"jar", pkg:1},
   {id:"j10",  icon:"img/j10.webp", en:"10 litre jar", price:null, unit:"jar", pkg:1},
-  {id:"c20",  icon:"img/c20.webp", en:"Bisleri 20 litre jar", price:130, unit:"jar", pkg:1, inc:1}
+  {id:"c20",  icon:"img/bisleri20.webp", en:"Bisleri 20 litre jar", price:130, unit:"jar", pkg:1, pkt:"pkg_min", inc:1}
 ];
 // Water tankers. price:null shows "Call for price"; put a number (e.g. price:1500) to show a fixed price.
 var TANKERS = [
@@ -1131,7 +1131,7 @@ function prodCard(p){
   var pr=p.price==null?'<a class="callp"></a>':'<span class="price">'+(off?'<s class="mrp">₹'+p.mrp+'</s> ':'')+'₹'+p.price+' <small></small></span>'+(off?'<span class="offtag"></span>':'')+(p.unit!=="tanker"?'<span class="inc"></span>':'');
   d.innerHTML='<div class="ico">'+(/\.webp$|^data:image\//.test(p.icon)?'<img src="'+p.icon+'" alt="" width="54" height="54">':p.icon)+'</div><div class="grow"><b></b>'+(p.pkg?'<span class="pk"></span>':'')+pr+'</div><button class="add"></button>';
   d.querySelector("b").textContent=ownName(p);
-  if(p.pkg)d.querySelector(".pk").textContent=t("pkg");
+  if(p.pkg)d.querySelector(".pk").textContent=t(p.pkt||"pkg");
   if(p.price==null){var a=d.querySelector(".callp");a.textContent="📞 "+t("rate_wa");a.href="tel:+"+PHONE_INTL}
   else d.querySelector("small").textContent=t("per")+" "+UNIT_L[lang][p.unit];
   if(off)d.querySelector(".offtag").textContent=t("p_save").replace("{n}",p.mrp-p.price);
@@ -6030,11 +6030,11 @@ var TP = {en:{p_save:"Save ₹{n}"},hi:{p_save:"₹{n} की बचत"},kn:{p_
 ["en","hi","kn","te","mr"].forEach(function(l){var s=TP[l];for(var k in s)T[l][k]=s[k]});
 // Hindustan Jal price list
 var TJ = {
-en:{pkg:"Packaged drinking water",p_ban:"All types of mineral & packaged drinking water available — price as per brand",p_vary:"Prices may vary by brand. Please confirm with the supplier before ordering.",p_deliv:"Free home delivery",re_gone:"Some items are no longer sold, so they were left out."},
-hi:{pkg:"पैकेज्ड पेयजल",p_ban:"सभी प्रकार का मिनरल और पैकेज्ड पेयजल उपलब्ध — दाम ब्रांड के अनुसार",p_vary:"दाम ब्रांड के अनुसार बदल सकते हैं। ऑर्डर से पहले सप्लायर से पुष्टि करें।",p_deliv:"मुफ़्त होम डिलीवरी",re_gone:"कुछ चीज़ें अब नहीं बिकतीं, इसलिए छोड़ दी गईं।"},
-kn:{pkg:"ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು",p_ban:"ಎಲ್ಲಾ ರೀತಿಯ ಮಿನರಲ್ ಮತ್ತು ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು ಲಭ್ಯ — ಬೆಲೆ ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ",p_vary:"ಬೆಲೆ ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ ಬದಲಾಗಬಹುದು. ಆರ್ಡರ್ ಮಾಡುವ ಮೊದಲು ಪೂರೈಕೆದಾರರೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",p_deliv:"ಉಚಿತ ಮನೆ ಡೆಲಿವರಿ",re_gone:"ಕೆಲವು ವಸ್ತುಗಳು ಈಗ ಮಾರಾಟದಲ್ಲಿಲ್ಲ, ಹಾಗಾಗಿ ಬಿಡಲಾಗಿದೆ."},
-te:{pkg:"ప్యాకేజ్డ్ తాగునీరు",p_ban:"అన్ని రకాల మినరల్ & ప్యాకేజ్డ్ తాగునీరు లభ్యం — ధర బ్రాండ్‌ను బట్టి",p_vary:"ధరలు బ్రాండ్‌ను బట్టి మారవచ్చు. ఆర్డర్ చేసే ముందు సరఫరాదారుతో నిర్ధారించుకోండి.",p_deliv:"ఉచిత హోమ్ డెలివరీ",re_gone:"కొన్ని వస్తువులు ఇప్పుడు అమ్మడం లేదు, అందుకే వదిలేశాం."},
-mr:{pkg:"पॅकेज्ड पिण्याचे पाणी",p_ban:"सर्व प्रकारचे मिनरल आणि पॅकेज्ड पिण्याचे पाणी उपलब्ध — दर ब्रँडनुसार",p_vary:"दर ब्रँडनुसार बदलू शकतात. ऑर्डर करण्यापूर्वी पुरवठादाराकडून खात्री करा.",p_deliv:"मोफत घरपोच डिलिव्हरी",re_gone:"काही वस्तू आता विकल्या जात नाहीत, म्हणून त्या वगळल्या."}
+en:{pkg:"Packaged drinking water",pkg_min:"Packaged drinking water with added minerals",p_ban:"All types of mineral & packaged drinking water available — price as per brand",p_vary:"Prices may vary by brand. Please confirm with the supplier before ordering.",p_deliv:"Free home delivery",re_gone:"Some items are no longer sold, so they were left out."},
+hi:{pkg:"पैकेज्ड पेयजल",pkg_min:"मिनरल्स युक्त पैकेज्ड पेयजल",p_ban:"सभी प्रकार का मिनरल और पैकेज्ड पेयजल उपलब्ध — दाम ब्रांड के अनुसार",p_vary:"दाम ब्रांड के अनुसार बदल सकते हैं। ऑर्डर से पहले सप्लायर से पुष्टि करें।",p_deliv:"मुफ़्त होम डिलीवरी",re_gone:"कुछ चीज़ें अब नहीं बिकतीं, इसलिए छोड़ दी गईं।"},
+kn:{pkg:"ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು",pkg_min:"ಮಿನರಲ್ಸ್ ಸೇರಿಸಿದ ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು",p_ban:"ಎಲ್ಲಾ ರೀತಿಯ ಮಿನರಲ್ ಮತ್ತು ಪ್ಯಾಕೇಜ್ಡ್ ಕುಡಿಯುವ ನೀರು ಲಭ್ಯ — ಬೆಲೆ ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ",p_vary:"ಬೆಲೆ ಬ್ರ್ಯಾಂಡ್ ಪ್ರಕಾರ ಬದಲಾಗಬಹುದು. ಆರ್ಡರ್ ಮಾಡುವ ಮೊದಲು ಪೂರೈಕೆದಾರರೊಂದಿಗೆ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ.",p_deliv:"ಉಚಿತ ಮನೆ ಡೆಲಿವರಿ",re_gone:"ಕೆಲವು ವಸ್ತುಗಳು ಈಗ ಮಾರಾಟದಲ್ಲಿಲ್ಲ, ಹಾಗಾಗಿ ಬಿಡಲಾಗಿದೆ."},
+te:{pkg:"ప్యాకేజ్డ్ తాగునీరు",pkg_min:"మినరల్స్ కలిపిన ప్యాకేజ్డ్ తాగునీరు",p_ban:"అన్ని రకాల మినరల్ & ప్యాకేజ్డ్ తాగునీరు లభ్యం — ధర బ్రాండ్‌ను బట్టి",p_vary:"ధరలు బ్రాండ్‌ను బట్టి మారవచ్చు. ఆర్డర్ చేసే ముందు సరఫరాదారుతో నిర్ధారించుకోండి.",p_deliv:"ఉచిత హోమ్ డెలివరీ",re_gone:"కొన్ని వస్తువులు ఇప్పుడు అమ్మడం లేదు, అందుకే వదిలేశాం."},
+mr:{pkg:"पॅकेज्ड पिण्याचे पाणी",pkg_min:"मिनरल्सयुक्त पॅकेज्ड पिण्याचे पाणी",p_ban:"सर्व प्रकारचे मिनरल आणि पॅकेज्ड पिण्याचे पाणी उपलब्ध — दर ब्रँडनुसार",p_vary:"दर ब्रँडनुसार बदलू शकतात. ऑर्डर करण्यापूर्वी पुरवठादाराकडून खात्री करा.",p_deliv:"मोफत घरपोच डिलिव्हरी",re_gone:"काही वस्तू आता विकल्या जात नाहीत, म्हणून त्या वगळल्या."}
 };
 ["en","hi","kn","te","mr"].forEach(function(l){var s=TJ[l];for(var k in s)T[l][k]=s[k]});
 // reminder sound and voice (the v_ lines are said aloud; n_ are notification titles)

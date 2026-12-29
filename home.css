@@ -95,6 +95,7 @@ main .hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,104px)}
 .jars li{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:center;background:#fff;border-radius:22px;padding:22px 26px 22px 18px;border:1px solid var(--line)}
 .jars img{width:120px;height:150px;object-fit:cover;border-radius:14px;background:#e6ebef}
 .jars h3{font-size:20px;font-weight:700}
+.jars .sub{color:var(--muted);font-size:14px;line-height:1.4;margin-top:4px}
 .amt{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:10px 0 4px;font-variant-numeric:tabular-nums}
 .amt small{font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:6px}
 .inc{color:var(--muted);font-size:15px}
